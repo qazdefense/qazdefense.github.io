@@ -186,3 +186,11 @@
   .htbl td:first-child { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { .harr, .hp-start a { transition: none; } .hpn a:hover .harr, .hp-start a:hover { transform: none; } }
+
+/* Номер раздела статьи совпадает с номером на общем снимке; крупный снимок одного блока */
+.hart h3 { display: flex; align-items: center; gap: 12px; padding-top: 28px; border-top: 1px solid var(--line); margin-top: 40px; }
+.hart > h3:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.hart h3 .hno { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--h-acc); color: var(--h-acc-ink); font: 700 15px/1 var(--font); }
+.hart figure.hcrop { margin: 16px 0 20px; }
+.hcrop .hshot { box-shadow: 0 1px 0 var(--line), 0 16px 36px -24px rgba(15, 25, 45, .45); }
+.htbl td:first-child { white-space: normal; min-width: 150px; }

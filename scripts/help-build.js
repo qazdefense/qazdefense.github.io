@@ -165,7 +165,7 @@ const STEPS = [ // порядок из статьи «Обновление до 
   ['Исправления', 'патчи для новой версии'],
   ['Разблокировка', 'итог в отчете'],
 ];
-const START = ['intro', 'setup', 'bases'].map(id => BOOK.find(a => a.id === id)).filter(Boolean);
+const START = ['install', 'setup', 'bases'].map(id => BOOK.find(a => a.id === id)).filter(Boolean);
 fs.writeFileSync(path.join(out, 'index.html'), page({
   title: 'Справка Базовода',
   desc: 'Руководство Базовода: установка, список баз, обновление, резервные копии, расписание, отчеты и разбор ошибок, со снимками экрана.',

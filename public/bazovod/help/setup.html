@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Первоначальная настройка: справка Базовода</title>
-<meta name="description" content="Перед первым обновлением задайте учетные записи, каталог резервных копий и способ уведомлений.">
+<meta name="description" content="Перед первым обновлением настройте пять вещей.">
 <meta name="theme-color" content="#1F5FD1">
 <link rel="icon" href="../assets/mark.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q1">
-<link rel="stylesheet" href="../assets/help.css?v=mx2qkqua">
+<link rel="stylesheet" href="../assets/help.css?v=mx2s4ssh">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -36,7 +36,7 @@
 <nav class="hp-toc" aria-label="Оглавление">
   <details class="hp-toc-box" open>
     <summary>Оглавление</summary>
-    <div class="hp-part"><p>Начало работы</p><ul><li><a href="intro.html">Назначение программы</a></li><li><a href="setup.html" aria-current="page">Первоначальная настройка</a></li><li><a href="bases.html">Список баз</a></li></ul></div>
+    <div class="hp-part"><p>Начало работы</p><ul><li><a href="intro.html">Назначение программы</a></li><li><a href="install.html">Установка</a></li><li><a href="setup.html" aria-current="page">Первоначальная настройка</a></li><li><a href="bases.html">Список баз</a></li></ul></div>
     <div class="hp-part"><p>Работа с базами</p><ul><li><a href="menu.html">Меню базы</a></li><li><a href="update.html">Обновление до последнего релиза</a></li><li><a href="repo.html">Обновление из хранилища</a></li><li><a href="run.html">Запуск для нескольких баз</a></li><li><a href="sched.html">Расписание</a></li><li><a href="open1c.html">Запуск 1С из Базовода</a></li></ul></div>
     <div class="hp-part"><p>Резервные копии</p><ul><li><a href="backup.html">Резервные копии</a></li><li><a href="dbcopy.html">Копия серверной базы средствами СУБД</a></li><li><a href="restore.html">Восстановление из копии</a></li><li><a href="cloud.html">Копии в облаке</a></li></ul></div>
     <div class="hp-part"><p>Контроль</p><ul><li><a href="home.html">Главная страница</a></li><li><a href="reports.html">Отчеты</a></li><li><a href="notify.html">Уведомления</a></li></ul></div>
@@ -53,31 +53,71 @@
 </div>
 <article class="hart">
 
-<p>Перед первым обновлением задайте учетные записи, каталог резервных копий и способ уведомлений. Все настройки открываются кнопкой с шестеренкой в правом верхнем углу и сохраняются сразу после изменения.</p>
+<p>Перед первым обновлением настройте пять вещей. Настройки открываются шестеренкой справа вверху и сохраняются сразу, кнопки «Сохранить» нет.</p>
 <ol>
-<li>Раздел «Учетные записи», группа «Учетная запись 1С по умолчанию»: пользователь 1С с правами администратора, заведенный во всех базах. Если в какой-либо базе пользователь другой, он задается в свойствах этой базы. Нажмите «Проверить», чтобы Базовод вошел в выбранную базу.</li>
-<li>Там же, группа «Портал 1С:ИТС»: логин и пароль portal.1c.ru. Без них Базовод не узнает о новых релизах и не скачает файлы обновления.</li>
-<li>Раздел «Архивация»: каталог резервных копий и сколько копий хранить. По умолчанию копии хранятся в папке данных Базовода.</li>
-<li>Раздел «Уведомления»: Telegram или электронная почта, чтобы получать сообщения об ошибках.</li>
-<li>Раздел «Время работы»: рабочее время, в которое задания расписания не запускаются.</li>
+<li>Учетная запись 1С.</li>
+<li>Логин портала 1С:ИТС.</li>
+<li>Место для резервных копий.</li>
+<li>Уведомления об ошибках.</li>
+<li>Рабочее время.</li>
 </ol>
-<figure class="hfig"><div class="hshot">
-<img class="hl" src="img/settings-acc.png" alt="Настройки, раздел «Учетные записи»" loading="lazy"><img class="hd" src="img/settings-acc-dark.png" alt="Настройки, раздел «Учетные записи»" loading="lazy">
-</div>
-<figcaption>Настройки, раздел «Учетные записи»</figcaption></figure>
-<p>Ненужные части программы отключаются в разделе «Разделы»: например, если облако не используется, отключите «Облака», и связанные пункты меню исчезнут.</p>
-<p>Затем добавьте базы: <a href="bases.html">«Список баз»</a>.</p>
-<h3>Установка на сервер</h3>
-<p>Базовод ставится на Windows 10 и 11 и на Windows Server 2016, 2019, 2022 и 2025. Запустите Bazovod-Setup.exe и подтвердите права администратора. Мастер установки проходит шаги по порядку: начало, режим работы, учетная запись службы и порт (только для службы), вид окна, подтверждение, установка.</p>
-<p><b>Режим работы.</b> «Служба Windows»: задания по расписанию выполняются независимо от входа пользователей в систему, рекомендуется для серверов. «Приложение»: задания выполняются, пока программа запущена или свернута в область уведомлений, рекомендуется для рабочих станций. Режим можно сменить потом в настройках, раздел «Общие», «Режим работы»: служба установится или удалится, Windows запросит права администратора.</p>
-<p><b>Учетная запись службы.</b> «Локальная система (LocalSystem)» подходит, если базы и каталоги лежат на этом компьютере. Для баз в сетевых каталогах и на других серверах выберите «Указанный пользователь» и введите имя в формате ДОМЕН\пользователь и пароль. Мастер проверит пароль и сам предоставит право «Вход в качестве службы». Пользователь должен входить в группу «Администраторы» этого компьютера, иначе Базовод не сможет устанавливать свои обновления.</p>
-<p><b>Каталог установки и автозапуск.</b> По умолчанию программа ставится в C:\Program Files\Bazovod, на первом шаге каталог можно сменить кнопкой «Обзор…». При обновлении каталог остается прежним. На шаге «Режим работы» есть флажок автозапуска. Для приложения он называется «Запускать программу при входе в Windows» и по умолчанию выключен. Служба работает всегда, поэтому для нее флажок называется «Показывать значок в области уведомлений при входе в Windows» и по умолчанию включен. Потом это можно сменить в настройках, раздел «Общие».</p>
-<p><b>Порт.</b> Номер TCP-порта веб-интерфейса, по умолчанию 8765. Если порт занят другой программой, мастер назовет ее и предложит свободный номер. В режиме «Приложение» порт выбирается автоматически.</p>
-<p><b>Вид окна.</b> «WebView2»: окно приложения на компоненте Microsoft Edge WebView2 из Windows 10 и 11; если компонента нет, вариант недоступен. «Встроенный»: окно со встроенным браузером, не требует WebView2, при первом запуске загружаются компоненты объемом около 170 МБ. «Браузер»: отдельное окно Microsoft Edge или Google Chrome без адресной строки.</p>
-<p class="hcall tip">Вид окна можно сменить потом: настройки, раздел «Общие», «Вид окна». Окно перезапустится само. Если встроенный браузер не загрузился (нет интернета), окно откроется в браузере и повторит загрузку при следующем запуске.</p>
-<p>Обновление баз выполняет служба, окно для нее не обязательно. Страницы службы открываются и в браузере по адресу http://localhost:8765.</p>
+
+<h3><span class="hno">1</span>Учетная запись 1С</h3>
+<p>Раздел «Учетные записи».</p>
+<figure class="hcrop"><div class="hshot" style="max-width:760px">
+<img class="hl" src="img/set-acc1c.png" alt="Учетная запись 1С по умолчанию" loading="lazy"><img class="hd" src="img/set-acc1c-dark.png" alt="Учетная запись 1С по умолчанию" loading="lazy"></div>
+<figcaption>Учетная запись 1С по умолчанию</figcaption></figure>
+<ul>
+<li>Пользователь 1С с правами администратора, который заведен во всех базах.</li>
+<li>Если в какой-то базе пользователь другой, задайте его в свойствах этой базы.</li>
+<li>«Проверить» входит в выбранную базу и показывает результат.</li>
+</ul>
+
+<h3><span class="hno">2</span>Портал 1С:ИТС</h3>
+<p>Там же, ниже.</p>
+<figure class="hcrop"><div class="hshot" style="max-width:760px">
+<img class="hl" src="img/set-its.png" alt="Логин портала 1С:ИТС" loading="lazy"><img class="hd" src="img/set-its-dark.png" alt="Логин портала 1С:ИТС" loading="lazy"></div>
+<figcaption>Логин портала 1С:ИТС</figcaption></figure>
+<ul>
+<li>Логин и пароль portal.1c.ru.</li>
+<li>Без них Базовод не узнает о новых релизах и не скачает файлы обновления.</li>
+</ul>
+
+<h3><span class="hno">3</span>Место для копий</h3>
+<p>Раздел «Архивация».</p>
+<figure class="hcrop"><div class="hshot" style="max-width:760px">
+<img class="hl" src="img/set-place.png" alt="Место хранения резервных копий" loading="lazy"><img class="hd" src="img/set-place-dark.png" alt="Место хранения резервных копий" loading="lazy"></div>
+<figcaption>Место хранения резервных копий</figcaption></figure>
+<ul>
+<li>Каталог, куда складываются копии. Сразу после установки это папка данных Базовода.</li>
+<li>Для сетевой папки укажите пользователя и пароль доступа к ней.</li>
+</ul>
+<figure class="hcrop"><div class="hshot" style="max-width:760px">
+<img class="hl" src="img/set-keep.png" alt="Сколько копий хранить" loading="lazy"><img class="hd" src="img/set-keep-dark.png" alt="Сколько копий хранить" loading="lazy"></div>
+<figcaption>Сколько копий хранить</figcaption></figure>
+
+<h3><span class="hno">4</span>Уведомления</h3>
+<p>Раздел «Уведомления». Заполните Telegram или почту, чтобы узнавать об ошибках сразу.</p>
+<figure class="hcrop"><div class="hshot" style="max-width:760px">
+<img class="hl" src="img/set-tg.png" alt="Уведомления в Telegram" loading="lazy"><img class="hd" src="img/set-tg-dark.png" alt="Уведомления в Telegram" loading="lazy"></div>
+<figcaption>Уведомления в Telegram</figcaption></figure>
+<p>Подробно в статье <a href="notify.html">«Уведомления»</a>.</p>
+
+<h3><span class="hno">5</span>Рабочее время</h3>
+<p>Раздел «Время работы».</p>
+<figure class="hcrop"><div class="hshot" style="max-width:760px">
+<img class="hl" src="img/set-time.png" alt="Рабочее время" loading="lazy"><img class="hd" src="img/set-time-dark.png" alt="Рабочее время" loading="lazy"></div>
+<figcaption>Рабочее время</figcaption></figure>
+<ul>
+<li>В рабочее время задания расписания не запускаются, чтобы не мешать людям.</li>
+<li>Команды, запущенные вручную, выполняются в любое время.</li>
+</ul>
+
+<h3>Лишние разделы</h3>
+<p>Что не используете, отключите в разделе «Разделы». Например, без облака отключите «Облака», и связанные пункты меню пропадут.</p>
+<p>Дальше добавьте базы: <a href="bases.html">«Список баз»</a>.</p>
 </article>
-<nav class="hpn" aria-label="Соседние статьи"><a class="pv" href="intro.html"><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></g></svg></span><span class="ht"><small>Назад</small>Назначение программы</span></a><a class="nx" href="bases.html"><span class="ht"><small>Дальше</small>Список баз</span><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g></svg></span></a></nav>
+<nav class="hpn" aria-label="Соседние статьи"><a class="pv" href="install.html"><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></g></svg></span><span class="ht"><small>Назад</small>Установка</span></a><a class="nx" href="bases.html"><span class="ht"><small>Дальше</small>Список баз</span><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g></svg></span></a></nav>
 </div>
 </main>
 
@@ -97,6 +137,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mx2qkqua"></script>
+<script src="../assets/help.js?v=mx2s4ssh"></script>
 </body>
 </html>

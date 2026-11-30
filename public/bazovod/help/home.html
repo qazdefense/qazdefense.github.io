@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Главная страница: справка Базовода</title>
-<meta name="description" content="Главная страница показывает состояние всех баз на одном экране.">
+<meta name="description" content="Главная показывает состояние всех баз на одном экране.">
 <meta name="theme-color" content="#1F5FD1">
 <link rel="icon" href="../assets/mark.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q1">
-<link rel="stylesheet" href="../assets/help.css?v=mx2qkqua">
+<link rel="stylesheet" href="../assets/help.css?v=mx2s4ssh">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -36,7 +36,7 @@
 <nav class="hp-toc" aria-label="Оглавление">
   <details class="hp-toc-box" open>
     <summary>Оглавление</summary>
-    <div class="hp-part"><p>Начало работы</p><ul><li><a href="intro.html">Назначение программы</a></li><li><a href="setup.html">Первоначальная настройка</a></li><li><a href="bases.html">Список баз</a></li></ul></div>
+    <div class="hp-part"><p>Начало работы</p><ul><li><a href="intro.html">Назначение программы</a></li><li><a href="install.html">Установка</a></li><li><a href="setup.html">Первоначальная настройка</a></li><li><a href="bases.html">Список баз</a></li></ul></div>
     <div class="hp-part"><p>Работа с базами</p><ul><li><a href="menu.html">Меню базы</a></li><li><a href="update.html">Обновление до последнего релиза</a></li><li><a href="repo.html">Обновление из хранилища</a></li><li><a href="run.html">Запуск для нескольких баз</a></li><li><a href="sched.html">Расписание</a></li><li><a href="open1c.html">Запуск 1С из Базовода</a></li></ul></div>
     <div class="hp-part"><p>Резервные копии</p><ul><li><a href="backup.html">Резервные копии</a></li><li><a href="dbcopy.html">Копия серверной базы средствами СУБД</a></li><li><a href="restore.html">Восстановление из копии</a></li><li><a href="cloud.html">Копии в облаке</a></li></ul></div>
     <div class="hp-part"><p>Контроль</p><ul><li><a href="home.html" aria-current="page">Главная страница</a></li><li><a href="reports.html">Отчеты</a></li><li><a href="notify.html">Уведомления</a></li></ul></div>
@@ -53,21 +53,102 @@
 </div>
 <article class="hart">
 
-<p>Главная страница показывает состояние всех баз на одном экране. Отсюда ничего не запускается: плитки и кнопки «Показать» открывают вкладку «Базы», где нужные базы уже отмечены. Значок «?» рядом с названием блока объясняет, что в нем показано.</p>
-<ul>
-<li><b>Плитки вверху.</b> Сколько баз в порядке, сколько с ошибкой в последнем запуске, сколько отстают от последнего релиза на портале 1С и у скольких нет резервной копии за 7 дней. Плитка залита цветом, когда есть что считать. Цветов три, у каждого свой смысл: зеленый значит «в порядке», оранжевый «требует внимания», красный «ошибка». Пустая плитка серая. Если копии нет совсем хотя бы у одной базы, плитка копий красная.</li>
-<li><b>Требуют внимания.</b> Ошибки последних запусков, базы без резервной копии за 7 дней, нехватка места на диске, резкий рост размера базы, пропуски копий СУБД.</li>
-<li><b>Выполняется.</b> Запуски, которые выполняются сейчас, и очередь.</li>
-<li><b>Ближайшие сутки.</b> Шкала на 24 часа вперед, полночь отмечена чертой. Задания расписания стоят на ней номерами, рабочее время заштриховано: в него задания не запускаются. Под шкалой время и название каждого задания.</li>
-<li><b>Новые релизы.</b> Конфигурации, для которых на портале 1С вышел релиз новее, чем в базах. Кнопка со стрелкой в заголовке блока проверяет портал сразу: пока идет проверка, под заголовком бежит полоса, а список блока приглушен. Без нажатия портал проверяется автоматически раз в 6 часов, время последней проверки показано в пояснении «?». Требуется логин портала ИТС. На невысоком экране блок не показывается, число отстающих баз видно на оранжевой плитке.</li>
-<li><b>Последние 14 дней.</b> Число запусков по дням: зеленым готовые, красным с ошибкой. Щелчок по дню открывает отчеты за этот день.</li>
-<li><b>Резервные копии.</b> Когда сделана последняя копия: за последние сутки (зеленый), от 1 до 7 дней назад (светло-зеленый: это еще норма), более 7 дней назад (оранжевый), копий нет (красный). Число баз в каждой группе справа. Базы, у которых в свойствах выбрано «Следить за резервными копиями: не следить», и базы без уведомлений сюда не входят, их число показано отдельной строкой «Не отслеживаются».</li>
-<li><b>Диски.</b> Заполнение дисков с базами и копиями, по строке на диск. Сверху диски, где места меньше всего. Полоса оранжевая, когда места мало, и красная, когда свободно меньше 10%. Диски, которые не поместились, собираются в строку «и еще N дисков».</li>
-</ul>
+<p>Главная показывает состояние всех баз на одном экране. Отсюда ничего не запускается: плитки и кнопки «Показать» открывают вкладку «Базы», где нужные базы уже отмечены.</p>
 <figure class="hfig"><div class="hshot">
 <img class="hl" src="img/main.png" alt="Главная страница" loading="lazy"><img class="hd" src="img/main-dark.png" alt="Главная страница" loading="lazy">
 <span class="hmk" style="left:4.6%;top:2%" aria-hidden="true">1</span><span class="hmk" style="left:42.5%;top:4.2%" aria-hidden="true">2</span><span class="hmk" style="left:86%;top:4.2%" aria-hidden="true">3</span><span class="hmk" style="left:2.1%;top:23%" aria-hidden="true">4</span><span class="hmk" style="left:2.1%;top:39.7%" aria-hidden="true">5</span><span class="hmk" style="left:35.2%;top:39.7%" aria-hidden="true">6</span><span class="hmk" style="left:35.2%;top:58.3%" aria-hidden="true">7</span><span class="hmk" style="left:66.7%;top:39.7%" aria-hidden="true">8</span><span class="hmk" style="left:66.7%;top:60.6%" aria-hidden="true">9</span><span class="hmk" style="left:66.7%;top:82.3%" aria-hidden="true">10</span></div>
 <figcaption>Главная страница</figcaption><ol class="hlegend"><li>Знак Базовода: возврат на главную</li><li>Вкладки разделов</li><li>Настройки, справка и профиль</li><li>Плитки: в порядке, с ошибкой, отстают от релиза, без копии</li><li>Что требует внимания</li><li>Что выполняется сейчас</li><li>Задания на ближайшие сутки</li><li>Запуски за 14 дней</li><li>Резервные копии: когда сделана последняя</li><li>Диски</li></ol></figure>
+<p>Номера на снимке совпадают с номерами разделов ниже. Значок «?» у каждого блока коротко объясняет, что в нем.</p>
+
+<h3><span class="hno">4</span>Плитки</h3>
+<figure class="hcrop"><div class="hshot" style="max-width:1236px">
+<img class="hl" src="img/home-tiles.png" alt="Плитки вверху главной" loading="lazy"><img class="hd" src="img/home-tiles-dark.png" alt="Плитки вверху главной" loading="lazy"></div>
+<figcaption>Плитки вверху главной</figcaption></figure>
+<table class="htbl"><thead><tr><th>Плитка</th><th>Что считает</th></tr></thead><tbody>
+<tr><td>В порядке</td><td>Базы, у которых последний запуск прошел без ошибок</td></tr>
+<tr><td>С ошибкой</td><td>Базы, у которых последний запуск закончился ошибкой</td></tr>
+<tr><td>Отстают от релиза</td><td>Базы, для которых на портале 1С есть релиз новее</td></tr>
+<tr><td>Без копии</td><td>Базы без резервной копии за 7 дней</td></tr>
+</tbody></table>
+<table class="htbl"><thead><tr><th>Цвет плитки</th><th>Что значит</th></tr></thead><tbody>
+<tr><td>Зеленый</td><td>Все в порядке</td></tr>
+<tr><td>Оранжевый</td><td>Требует внимания</td></tr>
+<tr><td>Красный</td><td>Ошибка. Плитка копий красная, если хотя бы у одной базы копии нет совсем</td></tr>
+<tr><td>Серый</td><td>Считать нечего</td></tr>
+</tbody></table>
+
+<h3><span class="hno">5</span>Требуют внимания</h3>
+<figure class="hcrop"><div class="hshot" style="max-width:427px">
+<img class="hl" src="img/home-att.png" alt="Блок «Требуют внимания»" loading="lazy"><img class="hd" src="img/home-att-dark.png" alt="Блок «Требуют внимания»" loading="lazy"></div>
+<figcaption>Блок «Требуют внимания»</figcaption></figure>
+<p>Здесь собрано то, с чем надо разобраться:</p>
+<ul>
+<li>ошибки последних запусков;</li>
+<li>базы без резервной копии за 7 дней;</li>
+<li>мало места на диске;</li>
+<li>резкий рост размера базы;</li>
+<li>пропущенные копии СУБД;</li>
+<li>новая версия Базовода.</li>
+</ul>
+<p>«Показать» открывает вкладку «Базы» с отмеченными базами.</p>
+
+<h3><span class="hno">6</span>Выполняется</h3>
+<figure class="hcrop"><div class="hshot" style="max-width:407px">
+<img class="hl" src="img/home-live.png" alt="Блок «Выполняется»" loading="lazy"><img class="hd" src="img/home-live-dark.png" alt="Блок «Выполняется»" loading="lazy"></div>
+<figcaption>Блок «Выполняется»</figcaption></figure>
+<p>Запуски, которые идут сейчас, и очередь. При запуске в несколько потоков здесь строка на каждый поток.</p>
+
+<h3><span class="hno">7</span>Ближайшие сутки</h3>
+<figure class="hcrop"><div class="hshot" style="max-width:407px">
+<img class="hl" src="img/home-line.png" alt="Блок «Ближайшие сутки»" loading="lazy"><img class="hd" src="img/home-line-dark.png" alt="Блок «Ближайшие сутки»" loading="lazy"></div>
+<figcaption>Блок «Ближайшие сутки»</figcaption></figure>
+<ul>
+<li>Шкала на 24 часа вперед, полночь отмечена чертой.</li>
+<li>Номера на шкале: задания расписания. Под шкалой время и название каждого.</li>
+<li>Заштрихованная часть: рабочее время, в него задания не запускаются.</li>
+</ul>
+
+<h3>Новые релизы</h3>
+<figure class="hcrop"><div class="hshot" style="max-width:407px">
+<img class="hl" src="img/home-rel.png" alt="Блок «Новые релизы»" loading="lazy"><img class="hd" src="img/home-rel-dark.png" alt="Блок «Новые релизы»" loading="lazy"></div>
+<figcaption>Блок «Новые релизы»</figcaption></figure>
+<ul>
+<li>Конфигурации, для которых на портале 1С вышел релиз новее, чем в базах.</li>
+<li>Портал проверяется сам раз в 6 часов. Кнопка со стрелкой в заголовке проверяет сразу.</li>
+<li>Нужен логин портала ИТС.</li>
+<li>На невысоком экране блока нет. Число отстающих баз видно на оранжевой плитке.</li>
+</ul>
+
+<h3><span class="hno">8</span>Последние 14 дней</h3>
+<figure class="hcrop"><div class="hshot" style="max-width:407px">
+<img class="hl" src="img/home-days.png" alt="Блок «Последние 14 дней»" loading="lazy"><img class="hd" src="img/home-days-dark.png" alt="Блок «Последние 14 дней»" loading="lazy"></div>
+<figcaption>Блок «Последние 14 дней»</figcaption></figure>
+<ul>
+<li>Столбик на каждый день: зеленым готовые запуски, красным с ошибкой.</li>
+<li>Щелчок по дню открывает отчеты за этот день.</li>
+</ul>
+
+<h3><span class="hno">9</span>Резервные копии</h3>
+<figure class="hcrop"><div class="hshot" style="max-width:407px">
+<img class="hl" src="img/home-bk.png" alt="Блок «Резервные копии»" loading="lazy"><img class="hd" src="img/home-bk-dark.png" alt="Блок «Резервные копии»" loading="lazy"></div>
+<figcaption>Блок «Резервные копии»</figcaption></figure>
+<table class="htbl"><thead><tr><th>Цвет</th><th>Последняя копия</th></tr></thead><tbody>
+<tr><td>Зеленый</td><td>За последние сутки</td></tr>
+<tr><td>Светло-зеленый</td><td>От 1 до 7 дней назад, это еще норма</td></tr>
+<tr><td>Оранжевый</td><td>Больше 7 дней назад</td></tr>
+<tr><td>Красный</td><td>Копий нет</td></tr>
+</tbody></table>
+<p>Базы, у которых в свойствах стоит «Следить за резервными копиями: не следить», сюда не входят. Их число показано строкой «Не отслеживаются».</p>
+
+<h3><span class="hno">10</span>Диски</h3>
+<figure class="hcrop"><div class="hshot" style="max-width:407px">
+<img class="hl" src="img/home-disk.png" alt="Блок «Диски»" loading="lazy"><img class="hd" src="img/home-disk-dark.png" alt="Блок «Диски»" loading="lazy"></div>
+<figcaption>Блок «Диски»</figcaption></figure>
+<ul>
+<li>Строка на каждый диск с базами и копиями. Сверху диски, где места меньше всего.</li>
+<li>Полоса оранжевая, когда места мало, и красная, когда свободно меньше 10%.</li>
+<li>Диски, которые не поместились, собраны в строку «и еще N дисков».</li>
+</ul>
 </article>
 <nav class="hpn" aria-label="Соседние статьи"><a class="pv" href="cloud.html"><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></g></svg></span><span class="ht"><small>Назад</small>Копии в облаке</span></a><a class="nx" href="reports.html"><span class="ht"><small>Дальше</small>Отчеты</span><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g></svg></span></a></nav>
 </div>
@@ -89,6 +170,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mx2qkqua"></script>
+<script src="../assets/help.js?v=mx2s4ssh"></script>
 </body>
 </html>
