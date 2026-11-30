@@ -15,8 +15,8 @@ const out = path.join(root, 'public', 'domovoy', 'help');
 
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(www, 'help.js'), 'utf8') + '\n;this.BOOK = HELP_BOOK; this.PARTS = HELP_PARTS;', ctx);
-const BOOK = ctx.BOOK, PARTS = ctx.PARTS;
+vm.runInContext(fs.readFileSync(path.join(www, 'help.js'), 'utf8') + '\n;this.BOOK = HELP_BOOK; this.PARTS = HELP_PARTS; this.INFO = typeof HELP_PART_INFO === "undefined" ? [] : HELP_PART_INFO;', ctx);
+const BOOK = ctx.BOOK, PARTS = ctx.PARTS, INFO = ctx.INFO;
 const ids = new Set(BOOK.map(a => a.id));
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -182,8 +182,8 @@ ${SEARCH}
   <ol class="hp-flow">${STEPS.map(s => `<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol>
 </section>
 <section class="hp-sec">
-  <h2>Все статьи</h2>
-  <div class="hp-parts">${PARTS.map((p, i) => `<div class="hp-card"><h3>${esc(p)}</h3><ul>${BOOK.filter(a => a.part === i).map(a => `<li><a href="${a.id}.html">${esc(a.title)}</a></li>`).join('')}</ul></div>`).join('')}</div>
+  <h2>Разделы справки</h2>
+  <div class="hp-parts">${PARTS.map((p, i) => `<div class="hp-card"><h3>${esc(p)}</h3>${INFO[i] ? `<p>${esc(INFO[i])}</p>` : ''}<ul>${BOOK.filter(a => a.part === i).map(a => `<li><a href="${a.id}.html">${esc(a.title)}</a></li>`).join('')}</ul></div>`).join('')}</div>
 </section>
 </main>`,
 }));
