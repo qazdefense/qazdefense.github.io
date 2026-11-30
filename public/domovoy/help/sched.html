@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Расписание: справка Домового</title>
+<meta name="description" content="Задания расписания выполняются службой без участия пользователя: каждый день, по дням недели или раз в месяц.">
+<meta name="theme-color" content="#1F5FD1">
+<link rel="icon" href="../assets/mark.svg?v=3" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=q1">
+<link rel="stylesheet" href="../assets/help.css?v=mx3omq5d">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="help-page">
+
+<div class="band rm-head hp-head">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand wordmark" href="../" aria-label="Домовой, на главную"><img src="../assets/mark-w.svg?v=3" alt="" width="30" height="30"><span>Домовой</span></a>
+      <nav class="nav" aria-label="Разделы">
+        <a class="opt" href="../">Главная</a>
+        <a class="opt" href="./" aria-current="page">Справка</a>
+        <a class="opt" href="../roadmap.html">Дорожная карта</a>
+        <a class="opt qd-link" href="/">QazDefense</a>
+        <button type="button" id="theme" class="theme-btn" aria-label="Светлая или темная тема"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-sun"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><path class="ic-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap"><p class="hp-crumb"><a href="./">Справка</a><span aria-hidden="true">/</span>Работа с базами</p><h1>Расписание</h1></div>
+</div>
+
+<main class="wrap hp-grid">
+<nav class="hp-toc" aria-label="Оглавление">
+  <details class="hp-toc-box" open>
+    <summary>Оглавление</summary>
+    <div class="hp-part"><p>Начало работы</p><ul><li><a href="intro.html">Назначение программы</a></li><li><a href="install.html">Установка</a></li><li><a href="setup.html">Первоначальная настройка</a></li><li><a href="bases.html">Список баз</a></li></ul></div>
+    <div class="hp-part"><p>Работа с базами</p><ul><li><a href="menu.html">Меню базы</a></li><li><a href="update.html">Обновление до последнего релиза</a></li><li><a href="repo.html">Обновление из хранилища</a></li><li><a href="run.html">Запуск для нескольких баз</a></li><li><a href="sched.html" aria-current="page">Расписание</a></li><li><a href="open1c.html">Запуск 1С из Домового</a></li></ul></div>
+    <div class="hp-part"><p>Резервные копии</p><ul><li><a href="backup.html">Резервные копии</a></li><li><a href="dbcopy.html">Копия серверной базы средствами СУБД</a></li><li><a href="restore.html">Восстановление из копии</a></li><li><a href="cloud.html">Копии в облаке</a></li></ul></div>
+    <div class="hp-part"><p>Контроль</p><ul><li><a href="home.html">Главная страница</a></li><li><a href="reports.html">Отчеты</a></li><li><a href="notify.html">Уведомления</a></li></ul></div>
+    <div class="hp-part"><p>Ошибки и их причины</p><ul><li><a href="err-login.html">Не удалось войти в базу</a></li><li><a href="err-compat.html">Хранение расширений не поддерживается</a></li><li><a href="err-busy.html">В базе работают пользователи</a></li><li><a href="err-modified.html">Конфигурация изменена</a></li><li><a href="err-platform.html">Не найдена платформа 1С</a></li><li><a href="err-its.html">Портал 1С не отдал файлы</a></li><li><a href="err-space.html">Мало места для копии</a></li><li><a href="err-cloud.html">Копия не ушла в облако</a></li></ul></div>
+    <div class="hp-part"><p>Программа</p><ul><li><a href="settings.html">Настройки</a></li><li><a href="users.html">Пользователи и права</a></li><li><a href="move.html">Перенос на другой компьютер</a></li><li><a href="diag.html">Диагностические сведения</a></li></ul></div>
+  </details>
+</nav>
+<div class="hp-main">
+<div class="hp-search" role="search">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></g></svg>
+  <input type="search" id="hq" placeholder="Поиск по справке" autocomplete="off" aria-label="Поиск по справке" aria-controls="hres">
+  <kbd>/</kbd>
+  <div class="hp-res" id="hres" role="listbox" hidden></div>
+</div>
+<article class="hart">
+
+<p>Задания расписания выполняются службой без участия пользователя: каждый день, по дням недели или раз в месяц.</p>
+<ol>
+<li>На вкладке «Расписание» нажмите «Добавить задание» или «Из шаблона».</li>
+<li>Укажите действие, базы и время запуска. В шаблоне все уже заполнено, время, дни и базы можно поменять перед сохранением.</li>
+<li>Сохраните задание. Ближайшие запуски видны на главной странице в блоке «Ближайшие сутки».</li>
+</ol>
+<p>В рабочее время, заданное в настройках (раздел «Время работы»), задания не запускаются. Задание, не начавшееся до начала рабочего времени, отменяется, причина указывается в отчете. Кнопка «Запустить сейчас» выполняет задание немедленно без учета рабочего времени.</p>
+<p>Готовые шаблоны: проверка подключения и проверка обновлений каждую ночь, версии конфигураций раз в неделю, резервная копия каждую ночь, обновление из хранилища каждую ночь, обновление до релиза по выходным, тестирование раз в неделю.</p>
+<p>Базы для задания выбираются так же, как в окне хранилища: деревом по папкам или списком, с фильтром. Над списком можно показать только отмеченные или только не отмеченные базы, «Снять все» убирает все отметки. Отметка у папки отмечает все базы в ней.</p>
+<p class="hcall tip">Заведите из шаблона «Проверка подключения каждую ночь» задание для всех баз: так ошибки входа и нехватка места обнаружатся до ночного обновления.</p>
+<h3>Потоки задания</h3>
+<ul>
+<li>«Общая очередь»: задание встает в общую очередь запусков. Сколько баз в ней идет одновременно, задается в настройках, раздел «Обновление».</li>
+<li>Число от 1 до 16: базы задания делятся на столько потоков по порядку списка, каждый поток идет по своим базам по очереди, как в «Запуске». Общая очередь на такое задание не влияет.</li>
+</ul>
+<h3>Служебные задания</h3>
+<p>Внизу таблицы отдельной группой показано то, что служба делает сама по настройкам программы, например отправка ежедневной сводки. Их время и состав меняются в настройках: кнопка «Настроить» открывает нужный раздел. На главной странице такие задания тоже стоят на шкале «Ближайшие сутки».</p>
+</article>
+<nav class="hpn" aria-label="Соседние статьи"><a class="pv" href="run.html"><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></g></svg></span><span class="ht"><small>Назад</small>Запуск для нескольких баз</span></a><a class="nx" href="open1c.html"><span class="ht"><small>Дальше</small>Запуск 1С из Домового</span><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g></svg></span></a></nav>
+</div>
+</main>
+
+<nav class="tabbar" aria-label="Разделы">
+  <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></g></svg><span>Главная</span></a>
+  <a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/></g></svg><span>Справка</span></a>
+  <a href="../roadmap.html"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c3-6 11-2 14-9"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="6" r="2"/></g></svg><span>Карта</span></a>
+  <a href="/contacts#form"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></g></svg><span>Заявка</span></a>
+</nav>
+
+<footer>
+  <div class="wrap">
+    <span>© QazDefense 2026</span>
+  </div>
+</footer>
+
+<div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
+<button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="../assets/deck.js?v=2"></script>
+<script src="../assets/help.js?v=mx3omq5d"></script>
+</body>
+</html>

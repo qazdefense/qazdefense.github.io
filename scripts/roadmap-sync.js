@@ -1,18 +1,18 @@
 'use strict';
-// Дорожная карта Базовода из GitHub: этапы (milestones) и задачи (issues) репозитория.
+// Дорожная карта Домового из GitHub: этапы (milestones) и задачи (issues) репозитория.
 // Репозиторий закрытый, поэтому страница показывает только названия и строку «Кратко:»
 // из описания задачи, без ссылок на сами задачи.
 //
 //   node scripts/roadmap-sync.js   (нужен вошедший gh)
 //
-// Результат: public/bazovod/assets/roadmap.json. После него — публикация сайта.
+// Результат: public/domovoy/assets/roadmap.json. После него — публикация сайта.
 // Если в gh активен другой аккаунт: GH_TOKEN=$(gh auth token --user qazdefense) node scripts/roadmap-sync.js
 
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const repo = 'qazdefense/bazovod';
+const repo = 'qazdefense/domovoy';
 const api = (p) => JSON.parse(execFileSync('gh', ['api', '--paginate', p], { encoding: 'utf8', maxBuffer: 1 << 24 }));
 
 const ms = api(`repos/${repo}/milestones?state=all&per_page=100`);
@@ -51,7 +51,7 @@ const milestones = ms.map((m) => {
 
 const d = new Date();
 const out = { updated: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, milestones };
-// Формат движка сайта Кабинета сотрудника (public/bazovod/assets/roadmap.json)
+// Формат движка сайта Кабинета сотрудника (public/domovoy/assets/roadmap.json)
 const months = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
 const monthOf = (iso) => { const [y, mo] = iso.split('-'); return `${months[+mo - 1]} ${y}`; };
 const deck = {
@@ -71,8 +71,8 @@ const deck = {
     };
   }),
 };
-fs.writeFileSync(path.join(__dirname, '..', 'public', 'bazovod', 'assets', 'roadmap.json'), JSON.stringify(deck, null, 2) + '\n');
+fs.writeFileSync(path.join(__dirname, '..', 'public', 'domovoy', 'assets', 'roadmap.json'), JSON.stringify(deck, null, 2) + '\n');
 
 const all = milestones.reduce((n, m) => n + m.total, 0);
 const fin = milestones.reduce((n, m) => n + m.done, 0);
-console.log(`${milestones.length} этапов, ${fin} из ${all} задач сделано → public/bazovod/assets/roadmap.json`);
+console.log(`${milestones.length} этапов, ${fin} из ${all} задач сделано → public/domovoy/assets/roadmap.json`);

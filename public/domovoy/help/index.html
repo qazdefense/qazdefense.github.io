@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Справка Домового</title>
+<meta name="description" content="Руководство Домового: установка, список баз, обновление, резервные копии, расписание, отчеты и разбор ошибок, со снимками экрана.">
+<meta name="theme-color" content="#1F5FD1">
+<link rel="icon" href="../assets/mark.svg?v=3" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=q1">
+<link rel="stylesheet" href="../assets/help.css?v=mx3omq5d">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="help-page">
+
+<div class="band rm-head hp-head">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand wordmark" href="../" aria-label="Домовой, на главную"><img src="../assets/mark-w.svg?v=3" alt="" width="30" height="30"><span>Домовой</span></a>
+      <nav class="nav" aria-label="Разделы">
+        <a class="opt" href="../">Главная</a>
+        <a class="opt" href="./" aria-current="page">Справка</a>
+        <a class="opt" href="../roadmap.html">Дорожная карта</a>
+        <a class="opt qd-link" href="/">QazDefense</a>
+        <button type="button" id="theme" class="theme-btn" aria-label="Светлая или темная тема"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-sun"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><path class="ic-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap"><h1>Справка</h1><p>Руководство по Домовому: от установки до разбора ошибок. Та же справка встроена в программу, кнопка «?» в шапке.</p></div>
+</div>
+
+<main class="wrap hp-index">
+<div class="hp-search" role="search">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></g></svg>
+  <input type="search" id="hq" placeholder="Поиск по справке" autocomplete="off" aria-label="Поиск по справке" aria-controls="hres">
+  <kbd>/</kbd>
+  <div class="hp-res" id="hres" role="listbox" hidden></div>
+</div>
+<section class="hp-sec">
+  <h2>С чего начать</h2>
+  <ol class="hp-start"><li><a href="install.html"><b>Установка</b><span>Домовой ставится на Windows 10 и 11 и на Windows Server 2016, 2019, 2022 и 2025.</span></a></li><li><a href="setup.html"><b>Первоначальная настройка</b><span>Перед первым обновлением настройте пять вещей.</span></a></li><li><a href="bases.html"><b>Список баз</b><span>На вкладке «Базы» перечислены информационные базы, которые обслуживает Домовой.</span></a></li></ol>
+</section>
+<section class="hp-sec">
+  <h2>Как проходит обновление базы</h2>
+  <p class="hp-sub">Шаги по порядку. Какие из них выполнять, задается в «Запуске» и в задании расписания. Подробно в статье «<a href="update.html">Обновление до последнего релиза</a>».</p>
+  <ol class="hp-flow"><li><b>Проверка</b><span>вход в базу, конфигурация на поддержке</span></li><li><b>Загрузка</b><span>релизы и исправления с портала 1С:ИТС</span></li><li><b>Блокировка</b><span>вход закрыт, сеансы завершены</span></li><li><b>Копия</b><span>до любых изменений</span></li><li><b>Тестирование</b><span>и исправление базы</span></li><li><b>Релизы</b><span>по цепочке до последнего</span></li><li><b>Обработчики</b><span>обновления в режиме 1С:Предприятия</span></li><li><b>Исправления</b><span>патчи для новой версии</span></li><li><b>Разблокировка</b><span>итог в отчете</span></li></ol>
+</section>
+<section class="hp-sec">
+  <h2>Все статьи</h2>
+  <div class="hp-parts"><div class="hp-card"><h3>Начало работы</h3><ul><li><a href="intro.html">Назначение программы</a></li><li><a href="install.html">Установка</a></li><li><a href="setup.html">Первоначальная настройка</a></li><li><a href="bases.html">Список баз</a></li></ul></div><div class="hp-card"><h3>Работа с базами</h3><ul><li><a href="menu.html">Меню базы</a></li><li><a href="update.html">Обновление до последнего релиза</a></li><li><a href="repo.html">Обновление из хранилища</a></li><li><a href="run.html">Запуск для нескольких баз</a></li><li><a href="sched.html">Расписание</a></li><li><a href="open1c.html">Запуск 1С из Домового</a></li></ul></div><div class="hp-card"><h3>Резервные копии</h3><ul><li><a href="backup.html">Резервные копии</a></li><li><a href="dbcopy.html">Копия серверной базы средствами СУБД</a></li><li><a href="restore.html">Восстановление из копии</a></li><li><a href="cloud.html">Копии в облаке</a></li></ul></div><div class="hp-card"><h3>Контроль</h3><ul><li><a href="home.html">Главная страница</a></li><li><a href="reports.html">Отчеты</a></li><li><a href="notify.html">Уведомления</a></li></ul></div><div class="hp-card"><h3>Ошибки и их причины</h3><ul><li><a href="err-login.html">Не удалось войти в базу</a></li><li><a href="err-compat.html">Структура данных не поддерживает хранение расширений</a></li><li><a href="err-busy.html">В базе работают пользователи</a></li><li><a href="err-modified.html">Конфигурация изменена, релиз не устанавливается</a></li><li><a href="err-platform.html">Не найдена платформа 1С</a></li><li><a href="err-its.html">Портал 1С не отдал файлы обновления</a></li><li><a href="err-space.html">Недостаточно места для резервной копии</a></li><li><a href="err-cloud.html">Копия не ушла в облако</a></li></ul></div><div class="hp-card"><h3>Программа</h3><ul><li><a href="settings.html">Настройки</a></li><li><a href="users.html">Пользователи и права</a></li><li><a href="move.html">Перенос на другой компьютер</a></li><li><a href="diag.html">Диагностические сведения</a></li></ul></div></div>
+</section>
+</main>
+
+<nav class="tabbar" aria-label="Разделы">
+  <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></g></svg><span>Главная</span></a>
+  <a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/></g></svg><span>Справка</span></a>
+  <a href="../roadmap.html"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c3-6 11-2 14-9"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="6" r="2"/></g></svg><span>Карта</span></a>
+  <a href="/contacts#form"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></g></svg><span>Заявка</span></a>
+</nav>
+
+<footer>
+  <div class="wrap">
+    <span>© QazDefense 2026</span>
+  </div>
+</footer>
+
+<div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
+<button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="../assets/deck.js?v=2"></script>
+<script src="../assets/help.js?v=mx3omq5d"></script>
+</body>
+</html>

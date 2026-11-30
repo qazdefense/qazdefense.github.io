@@ -1,17 +1,17 @@
 'use strict';
-// Справка Базовода на сайте: страницы собираются из той же справки, что встроена в программу
-// (src/Bazovod.App/wwwroot/help.js в репозитории Базовода), снимки берутся оттуда же.
-//   node scripts/help-build.js [путь к репозиторию Базовода]   (по умолчанию ../bazovod рядом с этим репозиторием)
-// Пишет public/bazovod/help/*.html, help/img/*.png и help/search.json. Запускать после каждого изменения справки.
+// Справка Домового на сайте: страницы собираются из той же справки, что встроена в программу
+// (src/Domovoy.App/wwwroot/help.js в репозитории Домового), снимки берутся оттуда же.
+//   node scripts/help-build.js [путь к репозиторию Домового]   (по умолчанию ../domovoy рядом с этим репозиторием)
+// Пишет public/domovoy/help/*.html, help/img/*.png и help/search.json. Запускать после каждого изменения справки.
 
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
-const bzv = path.resolve(process.argv[2] || path.join(root, '..', 'bazovod'));
-const www = path.join(bzv, 'src', 'Bazovod.App', 'wwwroot');
-const out = path.join(root, 'public', 'bazovod', 'help');
+const bzv = path.resolve(process.argv[2] || path.join(root, '..', 'domovoy'));
+const www = path.join(bzv, 'src', 'Domovoy.App', 'wwwroot');
+const out = path.join(root, 'public', 'domovoy', 'help');
 
 const ctx = {};
 vm.createContext(ctx);
@@ -55,7 +55,7 @@ function page({ file, title, desc, head, main }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="theme-color" content="#1F5FD1">
-<link rel="icon" href="../assets/mark.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../assets/mark.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
@@ -68,7 +68,7 @@ function page({ file, title, desc, head, main }) {
 <div class="band rm-head hp-head">
   <header class="top">
     <div class="wrap">
-      <a class="brand wordmark" href="../" aria-label="Базовод, на главную"><img src="../assets/mark-w.svg?v=2" alt="" width="30" height="30"><span>Базовод</span></a>
+      <a class="brand wordmark" href="../" aria-label="Домовой, на главную"><img src="../assets/mark-w.svg?v=3" alt="" width="30" height="30"><span>Домовой</span></a>
       <nav class="nav" aria-label="Разделы">
         <a class="opt" href="../">Главная</a>
         <a class="opt" href="./" aria-current="page">Справка</a>
@@ -137,7 +137,7 @@ BOOK.forEach((a, i) => {
   const arrow = d => `<span class="harr">${svg(d)}</span>`;
   const pn = `<nav class="hpn" aria-label="Соседние статьи">${pv ? `<a class="pv" href="${pv.id}.html">${arrow('<path d="M15 6l-6 6 6 6"/>')}<span class="ht"><small>Назад</small>${esc(pv.title)}</span></a>` : '<span></span>'}${nx ? `<a class="nx" href="${nx.id}.html"><span class="ht"><small>Дальше</small>${esc(nx.title)}</span>${arrow('<path d="M9 6l6 6-6 6"/>')}</a>` : ''}</nav>`;
   fs.writeFileSync(path.join(out, a.id + '.html'), page({
-    title: `${a.title}: справка Базовода`,
+    title: `${a.title}: справка Домового`,
     desc: lead(a),
     head: `<p class="hp-crumb"><a href="./">Справка</a><span aria-hidden="true">/</span>${esc(PARTS[a.part])}</p><h1>${esc(a.title)}</h1>`,
     main: `<main class="wrap hp-grid">
@@ -167,9 +167,9 @@ const STEPS = [ // порядок из статьи «Обновление до 
 ];
 const START = ['install', 'setup', 'bases'].map(id => BOOK.find(a => a.id === id)).filter(Boolean);
 fs.writeFileSync(path.join(out, 'index.html'), page({
-  title: 'Справка Базовода',
-  desc: 'Руководство Базовода: установка, список баз, обновление, резервные копии, расписание, отчеты и разбор ошибок, со снимками экрана.',
-  head: `<h1>Справка</h1><p>Руководство по Базоводу: от установки до разбора ошибок. Та же справка встроена в программу, кнопка «?» в шапке.</p>`,
+  title: 'Справка Домового',
+  desc: 'Руководство Домового: установка, список баз, обновление, резервные копии, расписание, отчеты и разбор ошибок, со снимками экрана.',
+  head: `<h1>Справка</h1><p>Руководство по Домовому: от установки до разбора ошибок. Та же справка встроена в программу, кнопка «?» в шапке.</p>`,
   main: `<main class="wrap hp-index">
 ${SEARCH}
 <section class="hp-sec">
