@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q1">
-<link rel="stylesheet" href="../assets/help.css?v=mx2s4ssh">
+<link rel="stylesheet" href="../assets/help.css?v=mx2tm00g">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -59,9 +59,20 @@
 <h3>Что сделать</h3>
 <ul>
 <li>Обновите такую базу вручную в конфигураторе: «Обновить конфигурацию» со сравнением и объединением.</li>
+<li>Или пусть Базовод обновляет ее сам по файлу настроек объединения, как описано ниже.</li>
 <li>Если доработки сделаны расширениями, а основная конфигурация не менялась, проверьте режим поддержки в конфигураторе: «Конфигурация» → «Поддержка» → «Настройка поддержки».</li>
 <li>Если база ведется в хранилище, обновляйте ее из хранилища: <a href="repo.html">«Обновление из хранилища»</a>.</li>
 </ul>
+<h3>Обновление по файлу настроек объединения</h3>
+<ol>
+<li>Сделайте копию базы и откройте ее в конфигураторе.</li>
+<li>«Конфигурация» → «Поддержка» → «Обновить конфигурацию», выберите файл нового релиза.</li>
+<li>В окне «Сравнение и объединение» расставьте флажки: какие объекты брать из релиза, а где оставить свои доработки.</li>
+<li>В меню «Действия» выберите «Сохранить настройки» и сохраните файл .xml, лучше в сетевую папку, которую видит служба Базовода.</li>
+<li>В свойствах рабочей базы, раздел «Обновление», укажите этот файл в поле «Настройки объединения для доработанной конфигурации».</li>
+</ol>
+<p>Дальше Базовод ставит релизы на эту базу сам: объединяет по сохраненным настройкам, объекты по неразрешенным ссылкам добавляет. В отчете на шаге проверки видно, что релиз ставится объединением.</p>
+<p class="hcall warn">Настройки объединения рассчитаны на конкретные доработки. Если базу снова дорабатывали или релиз сильно поменял объекты, пересохраните файл на копии и проверьте результат там же, прежде чем обновлять рабочую базу.</p>
 </article>
 <nav class="hpn" aria-label="Соседние статьи"><a class="pv" href="err-busy.html"><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></g></svg></span><span class="ht"><small>Назад</small>В базе работают пользователи</span></a><a class="nx" href="err-platform.html"><span class="ht"><small>Дальше</small>Не найдена платформа 1С</span><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g></svg></span></a></nav>
 </div>
@@ -83,6 +94,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mx2s4ssh"></script>
+<script src="../assets/help.js?v=mx2tm00g"></script>
 </body>
 </html>
