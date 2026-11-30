@@ -59,6 +59,11 @@
     });
     host.appendChild(stats);
 
+    // После последнего этапа всегда есть еще одна остановка со знаком вопроса: улучшения будут, но какие, пока не решено.
+    // В счет этапов, полный список и файл для Excel она не входит.
+    var real = ms.slice();
+    ms.push({ version: "", title: T("Что дальше"), status: "plan", date: "", items: [], unknown: true });
+
     // Дорога: волна через все остановки
     // Остановки идут с постоянным шагом. После последней дорога продолжается еще на два шага:
     // текущий этап не прижат к краю, а впереди видно, что путь не закончен.
@@ -117,14 +122,14 @@
     var nodes = svg("g", {});
     ms.forEach(function (m, i) {
       var g = svg("g", { class: "node " + m.status, transform: "translate(" + pts[i].x + " " + pts[i].y + ")",
-        tabindex: "0", role: "button", "aria-label": m.version + ", " + when(m) + ": " + m.title });
+        tabindex: "0", role: "button", "aria-label": m.unknown ? m.title : m.version + ", " + when(m) + ": " + m.title });
       var ahead = m.status !== "done";
       if (m.status === "next") g.appendChild(svg("circle", { r: "16", class: "halo" }));
       g.appendChild(svg("circle", { r: ahead ? "19" : "16", class: "ring" }));
       if (ahead) {
         // Впереди: в кружке - сколько возможностей войдет в релиз
         var num = svg("text", { y: "5", class: "node-count", "text-anchor": "middle" });
-        num.textContent = m.items.length;
+        num.textContent = m.unknown ? "?" : m.items.length;
         g.appendChild(num);
       } else {
         g.appendChild(svg("circle", { r: "8", class: "dot" }));
@@ -171,7 +176,7 @@
 
     // Полный список - для печати и для отдельной страницы
     var all = el("div", "route-all");
-    ms.forEach(function (m) {
+    real.forEach(function (m) {
       var sec = el("section", "ms " + m.status);
       var h = el("h3", null, m.version + " · " + m.title);
       sec.appendChild(h);
@@ -230,10 +235,11 @@
       var m = ms[i];
       var inner = el("div", "card-inner " + m.status);
       var head = el("div", "card-head");
-      head.appendChild(el("span", "chip " + m.status, status(m.status)));
+      head.appendChild(el("span", "chip " + m.status, m.unknown ? T("Дальше") : status(m.status)));
       head.appendChild(el("span", "card-date", when(m)));
       inner.appendChild(head);
-      inner.appendChild(el("h3", null, m.version + " — " + m.title));
+      inner.appendChild(el("h3", null, m.unknown ? m.title : m.version + " — " + m.title));
+      if (m.unknown) inner.appendChild(el("p", "card-note", T("Базовод будет развиваться дальше. Какие улучшения войдут в следующий этап, еще не решено: он появится здесь, когда задачи будут определены.")));
       var ul = el("ul", null);
       m.items.forEach(function (p, k) {
         var li = el("li", m.status !== "done" && p[2] === 1 ? "fin" : null);
