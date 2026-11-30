@@ -11,7 +11,8 @@
     "dev": "node --watch src/server.js",
     "test": "node --test",
     "build": "node src/build-static.js",
-    "publish": "node scripts/publish.js"
+    "publish": "node scripts/publish.js",
+    "help": "node scripts/help-build.js"
   },
   "repository": {
     "type": "git",

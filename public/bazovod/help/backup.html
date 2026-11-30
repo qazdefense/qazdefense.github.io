@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Резервные копии: справка Базовода</title>
+<meta name="description" content="Базовод создает резервную копию перед каждым обновлением, тестированием и сжатием таблиц, а также по команде «Резервные копии» → «Сделать копию сейчас».">
+<meta name="theme-color" content="#1F5FD1">
+<link rel="icon" href="../assets/mark.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=q1">
+<link rel="stylesheet" href="../assets/help.css?v=mx2qkqua">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="help-page">
+
+<div class="band rm-head hp-head">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand wordmark" href="../" aria-label="Базовод, на главную"><img src="../assets/mark-w.svg?v=2" alt="" width="30" height="30"><span>Базовод</span></a>
+      <nav class="nav" aria-label="Разделы">
+        <a class="opt" href="../">Главная</a>
+        <a class="opt" href="./" aria-current="page">Справка</a>
+        <a class="opt" href="../roadmap.html">Дорожная карта</a>
+        <a class="opt qd-link" href="/">QazDefense</a>
+        <button type="button" id="theme" class="theme-btn" aria-label="Светлая или темная тема"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-sun"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><path class="ic-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap"><p class="hp-crumb"><a href="./">Справка</a><span aria-hidden="true">/</span>Резервные копии</p><h1>Резервные копии</h1></div>
+</div>
+
+<main class="wrap hp-grid">
+<nav class="hp-toc" aria-label="Оглавление">
+  <details class="hp-toc-box" open>
+    <summary>Оглавление</summary>
+    <div class="hp-part"><p>Начало работы</p><ul><li><a href="intro.html">Назначение программы</a></li><li><a href="setup.html">Первоначальная настройка</a></li><li><a href="bases.html">Список баз</a></li></ul></div>
+    <div class="hp-part"><p>Работа с базами</p><ul><li><a href="menu.html">Меню базы</a></li><li><a href="update.html">Обновление до последнего релиза</a></li><li><a href="repo.html">Обновление из хранилища</a></li><li><a href="run.html">Запуск для нескольких баз</a></li><li><a href="sched.html">Расписание</a></li><li><a href="open1c.html">Запуск 1С из Базовода</a></li></ul></div>
+    <div class="hp-part"><p>Резервные копии</p><ul><li><a href="backup.html" aria-current="page">Резервные копии</a></li><li><a href="dbcopy.html">Копия серверной базы средствами СУБД</a></li><li><a href="restore.html">Восстановление из копии</a></li><li><a href="cloud.html">Копии в облаке</a></li></ul></div>
+    <div class="hp-part"><p>Контроль</p><ul><li><a href="home.html">Главная страница</a></li><li><a href="reports.html">Отчеты</a></li><li><a href="notify.html">Уведомления</a></li></ul></div>
+    <div class="hp-part"><p>Ошибки и их причины</p><ul><li><a href="err-login.html">Не удалось войти в базу</a></li><li><a href="err-compat.html">Хранение расширений не поддерживается</a></li><li><a href="err-busy.html">В базе работают пользователи</a></li><li><a href="err-modified.html">Конфигурация изменена</a></li><li><a href="err-platform.html">Не найдена платформа 1С</a></li><li><a href="err-its.html">Портал 1С не отдал файлы</a></li><li><a href="err-space.html">Мало места для копии</a></li><li><a href="err-cloud.html">Копия не ушла в облако</a></li></ul></div>
+    <div class="hp-part"><p>Программа</p><ul><li><a href="settings.html">Настройки</a></li><li><a href="users.html">Пользователи и права</a></li><li><a href="move.html">Перенос на другой компьютер</a></li><li><a href="diag.html">Диагностические сведения</a></li></ul></div>
+  </details>
+</nav>
+<div class="hp-main">
+<div class="hp-search" role="search">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></g></svg>
+  <input type="search" id="hq" placeholder="Поиск по справке" autocomplete="off" aria-label="Поиск по справке" aria-controls="hres">
+  <kbd>/</kbd>
+  <div class="hp-res" id="hres" role="listbox" hidden></div>
+</div>
+<article class="hart">
+
+<p>Базовод создает резервную копию перед каждым обновлением, тестированием и сжатием таблиц, а также по команде «Резервные копии» → «Сделать копию сейчас».</p>
+<table class="htbl"><thead><tr><th>Вид базы</th><th>Способ копирования</th></tr></thead><tbody>
+<tr><td>Файловая</td><td>Архив .zip файла 1Cv8.1CD. Если с базой работают пользователи, копия делается со снимка тома (теневая копия), если это включено в настройках.</td></tr>
+<tr><td>Серверная</td><td>Средствами СУБД: копию делает сам MS SQL или PostgreSQL. Если вход в СУБД не задан или не подошел, выгрузка .dt через конфигуратор. Подробнее в разделе «Копия серверной базы средствами СУБД».</td></tr>
+<tr><td>Копии, которые делает сама СУБД</td><td>Если у клиента настроены свои копии MS SQL или PostgreSQL, Базовод проверяет, что свежая копия есть, и сообщает о пропусках.</td></tr>
+</tbody></table>
+<h3>Хранение</h3>
+<p>Для каждой базы создается отдельная папка в каталоге резервных копий. Сколько копий хранить, задается в настройках, раздел «Архивация»: последние копии, а также недельные, месячные и годовые. Лишние копии удаляются после создания новой. Для отдельной базы число последних копий можно задать в ее свойствах, группа «Архивация».</p>
+<figure class="hfig"><div class="hshot">
+<img class="hl" src="img/settings-arcm.png" alt="Настройки, раздел «Архивация»" loading="lazy"><img class="hd" src="img/settings-arcm-dark.png" alt="Настройки, раздел «Архивация»" loading="lazy">
+</div>
+<figcaption>Настройки, раздел «Архивация»</figcaption></figure>
+<h3>Планы архивации</h3>
+<p>Как в плане обслуживания SQL: у каждого плана свое расписание, своя папка и свой срок хранения. Например, ежедневный план кладет копии в DAILY и хранит 7 последних, недельный в WEEK и хранит 4, месячный в MONTHLY и хранит 12. Внутри папки плана у каждой базы своя папка с ее именем.</p>
+<ol>
+<li>Настройки, раздел «Архивация», группа «Планы архивации»: «Из шаблона» (ежедневный, еженедельный, ежемесячный) или «Добавить план».</li>
+<li>В окне плана задайте дни и время, «Папку копий плана», «Хранить последних копий» и базы.</li>
+</ol>
+<p>Для MS SQL папка плана указывается на диске сервера СУБД, например R:\BACKUP SQL\DAILY: файл пишет сам SQL Server, он же создает папку базы. Срок плана действует только на его папку: копии других планов и копии перед обновлением он не трогает.</p>
+<p>Если по базе еще идет другой запуск (например, в воскресенье ежедневная копия, а подошло время недельной), копия плана не пропускается, а ждет его окончания.</p>
+<h3>Копия по расписанию для одной базы</h3>
+<p>В свойствах базы, группа «Архивация», поле «Копия по расписанию»: каждый день, по будням, по выходным или раз в неделю, и время копии. Базовод заводит задание «Копия: имя базы» только на эту базу, оно видно в разделе «Расписание». Там его можно остановить или поменять дни; после этого в свойствах базы расписание показывается как «Свое». Если выбрать «Нет», задание удаляется. Когда базу убирают из списка, ее задание удаляется вместе с ней.</p>
+<p>Копию сразу для многих баз удобнее завести в разделе «Расписание»: «Из шаблона», «Резервная копия каждую ночь».</p>
+<h3>Базы, которым копии не нужны</h3>
+<p>Базовод следит, чтобы у каждой базы была резервная копия за последние 7 дней, и предупреждает на главной странице, если ее нет. Для тестовых баз это лишнее: откройте свойства базы и в поле «Следить за резервными копиями» выберите «Не следить». Базы, по которым выключены уведомления, тоже не проверяются. На главной такие базы показаны одной строкой «Не отслеживаются».</p>
+</article>
+<nav class="hpn" aria-label="Соседние статьи"><a class="pv" href="open1c.html"><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></g></svg></span><span class="ht"><small>Назад</small>Запуск 1С из Базовода</span></a><a class="nx" href="dbcopy.html"><span class="ht"><small>Дальше</small>Копия серверной базы средствами СУБД</span><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g></svg></span></a></nav>
+</div>
+</main>
+
+<nav class="tabbar" aria-label="Разделы">
+  <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></g></svg><span>Главная</span></a>
+  <a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/></g></svg><span>Справка</span></a>
+  <a href="../roadmap.html"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c3-6 11-2 14-9"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="6" r="2"/></g></svg><span>Карта</span></a>
+  <a href="/contacts#form"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></g></svg><span>Заявка</span></a>
+</nav>
+
+<footer>
+  <div class="wrap">
+    <span>© QazDefense 2026</span>
+  </div>
+</footer>
+
+<div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
+<button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="../assets/deck.js?v=2"></script>
+<script src="../assets/help.js?v=mx2qkqua"></script>
+</body>
+</html>
