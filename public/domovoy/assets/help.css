@@ -215,3 +215,12 @@
 .hp-prog { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 40; background: transparent; pointer-events: none; }
 .hp-prog i { display: block; height: 100%; background: var(--h-acc); transform: scaleX(0); transform-origin: left; transition: transform .2s ease-out; }
 @media (prefers-reduced-motion: reduce) { .hp-prog i { transition: none; } }
+
+/* Оглавление как в программе: от значка раздела вниз идет линия вдоль его статей, раздел текущей статьи выделен */
+.hp-part + .hp-part { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.hp-part p { color: var(--fg); font-size: 14px; letter-spacing: 0; margin-bottom: 4px; }
+.hp-part ul { margin-left: 24px; padding-left: 10px; border-left: 1.5px solid var(--line); }
+.hp-part a { margin-left: -1px; }
+.hp-part.cur .hp-ico { background: var(--h-acc); color: var(--h-acc-ink); }
+.hp-part.cur ul { border-left-color: color-mix(in srgb, var(--h-acc) 45%, var(--line)); }
+@media (max-width: 900px) { .hp-toc details > .hp-part + .hp-part { margin-top: 12px; } }

@@ -125,7 +125,7 @@ function toc(cur) {
   return `<nav class="hp-toc" aria-label="Оглавление">
   <details class="hp-toc-box" open>
     <summary>Оглавление</summary>
-    ${PARTS.map((p, i) => `<div class="hp-part"><p>${pico(i)}${esc(p)}</p><ul>${BOOK.filter(a => a.part === i).map(a =>
+    ${PARTS.map((p, i) => `<div class="hp-part${BOOK.some(a => a.part === i && a.id === cur) ? ' cur' : ''}"><p>${pico(i)}${esc(p)}</p><ul>${BOOK.filter(a => a.part === i).map(a =>
       `<li><a href="${a.id}.html"${a.id === cur ? ' aria-current="page"' : ''}>${esc(a.short || a.title)}</a></li>`).join('')}</ul></div>`).join('\n    ')}
   </details>
 </nav>`;
