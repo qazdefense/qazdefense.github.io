@@ -168,6 +168,7 @@ const STEPS = [ // порядок из статьи «Обновление до 
   ['Исправления', 'патчи для новой версии'],
   ['Разблокировка', 'итог в отчете'],
 ];
+const CHEV = '<svg class="hp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const START = ['install', 'setup', 'bases'].map(id => BOOK.find(a => a.id === id)).filter(Boolean);
 fs.writeFileSync(path.join(out, 'index.html'), page({
   title: 'Справка программы «Домовой»',
@@ -186,7 +187,7 @@ ${SEARCH}
 </section>
 <section class="hp-sec">
   <h2>Разделы справки</h2>
-  <div class="hp-parts">${PARTS.map((p, i) => `<div class="hp-card"><h3>${pico(i)}${esc(p)}</h3>${INFO[i] ? `<p>${esc(INFO[i])}</p>` : ''}<ul>${BOOK.filter(a => a.part === i).map(a => `<li><a href="${a.id}.html">${esc(a.title)}</a></li>`).join('')}</ul></div>`).join('')}</div>
+  <div class="hp-parts">${PARTS.map((p, i) => `<div class="hp-card"><div class="hp-ci"><h3>${pico(i)}${esc(p)}</h3>${INFO[i] ? `<p>${esc(INFO[i])}</p>` : ''}</div><ul>${BOOK.filter(a => a.part === i).map(a => `<li><a href="${a.id}.html"><span>${esc(a.title)}</span>${CHEV}</a></li>`).join('')}</ul></div>`).join('')}</div>
 </section>
 </main>`,
 }));
