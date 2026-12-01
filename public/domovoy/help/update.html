@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q4">
-<link rel="stylesheet" href="../assets/help.css?v=mx4okzzl">
+<link rel="stylesheet" href="../assets/help.css?v=mx4r9n7f">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -60,8 +60,8 @@
 <h3>Порядок шагов</h3>
 <ol>
 <li>Проверка настроек и входа в базу.</li>
+<li>Есть ли что ставить. Программа сверяет версию базы с последним релизом на портале 1С:ИТС и в файлах на компьютере и при необходимости скачивает файлы. Если база уже на последнем релизе и новых исправлений нет, запуск на этом заканчивается успешно: пользователей не проверяет, вход не закрывает, копию и тестирование не делает, исправления не трогает. В отчете написано «обновлять нечего».</li>
 <li>Проверка, что конфигурация типовая. Если конфигурация изменена (снята с поддержки), релиз не устанавливается. Исключение: в свойствах базы задан файл настроек объединения, тогда релиз ставится объединением по этому файлу, см. <a href="err-modified.html">«Конфигурация изменена»</a>.</li>
-<li>Загрузка релизов и исправлений с портала 1С:ИТС, если нужных файлов нет на компьютере.</li>
 <li>Блокировка начала сеансов и завершение сеансов пользователей.</li>
 <li>Резервная копия.</li>
 <li>Тестирование и исправление.</li>
@@ -107,6 +107,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mx4okzzl"></script>
+<script src="../assets/help.js?v=mx4r9n7f"></script>
 </body>
 </html>
