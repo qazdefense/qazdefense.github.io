@@ -1,4 +1,4 @@
-/* Справка Домового на сайте: оглавление слева, статья справа. Тексты и снимки те же, что в программе. */
+/* Справка программы «Домовой» на сайте: оглавление слева, статья справа. Тексты и снимки те же, что в программе. */
 :root {
   --h-ok: #17804F; --h-ok-bg: #E8F5EE;
   --h-warn: #A85F00; --h-warn-bg: #FFF4E0;
@@ -195,3 +195,15 @@
 .hart figure.hcrop { margin: 16px 0 20px; }
 .hcrop .hshot { box-shadow: 0 1px 0 var(--line), 0 16px 36px -24px rgba(15, 25, 45, .45); }
 .htbl td:first-child { white-space: normal; min-width: 150px; }
+
+/* значки разделов и полоса чтения */
+.hp-ico { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 10px; border-radius: 9px; vertical-align: middle;
+  color: var(--h-acc); background: color-mix(in srgb, var(--h-acc) 12%, var(--surface)); flex: none; }
+.hp-ico svg { width: 17px; height: 17px; }
+.hp-card h3 { display: flex; align-items: center; }
+.hp-part p { display: flex; align-items: center; }
+.hp-part .hp-ico { width: 24px; height: 24px; border-radius: 7px; margin-right: 8px; }
+.hp-part .hp-ico svg { width: 14px; height: 14px; }
+.hp-prog { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 40; background: transparent; pointer-events: none; }
+.hp-prog i { display: block; height: 100%; background: var(--h-acc); transform: scaleX(0); transform-origin: left; transition: transform .2s ease-out; }
+@media (prefers-reduced-motion: reduce) { .hp-prog i { transition: none; } }

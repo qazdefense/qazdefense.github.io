@@ -1,4 +1,4 @@
-// Справка Домового на сайте: поиск по статьям и крупный снимок по щелчку
+// Справка программы «Домовой» на сайте: поиск по статьям и крупный снимок по щелчку
 (function () {
   "use strict";
   var q = document.getElementById("hq"), res = document.getElementById("hres"), data = null, pick = -1;
@@ -84,4 +84,16 @@
   // В узком окне оглавление свернуто
   var toc = document.querySelector(".hp-toc-box");
   if (toc && matchMedia("(max-width: 980px)").matches) toc.open = false;
+})();
+
+// Полоса чтения статьи: плавно заполняется по мере прокрутки
+(function () {
+  var bar = document.querySelector(".hp-prog i"); if (!bar) return;
+  var art = document.querySelector(".hart");
+  function set() {
+    var r = art.getBoundingClientRect(), total = r.height - innerHeight * 0.6;
+    var k = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+    bar.style.transform = "scaleX(" + k + ")";
+  }
+  addEventListener("scroll", set, { passive: true }); addEventListener("resize", set); set();
 })();

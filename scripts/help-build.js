@@ -1,7 +1,7 @@
 'use strict';
-// Справка Домового на сайте: страницы собираются из той же справки, что встроена в программу
-// (src/Domovoy.App/wwwroot/help.js в репозитории Домового), снимки берутся оттуда же.
-//   node scripts/help-build.js [путь к репозиторию Домового]   (по умолчанию ../domovoy рядом с этим репозиторием)
+// Справка программы «Домовой» на сайте: страницы собираются из той же справки, что встроена в программу
+// (src/Domovoy.App/wwwroot/help.js в репозитории программы «Домовой»), снимки берутся оттуда же.
+//   node scripts/help-build.js [путь к репозиторию программы «Домовой»]   (по умолчанию ../domovoy рядом с этим репозиторием)
 // Пишет public/domovoy/help/*.html, help/img/*.png и help/search.json. Запускать после каждого изменения справки.
 
 const fs = require('node:fs');
@@ -15,8 +15,10 @@ const out = path.join(root, 'public', 'domovoy', 'help');
 
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(www, 'help.js'), 'utf8') + '\n;this.BOOK = HELP_BOOK; this.PARTS = HELP_PARTS; this.INFO = typeof HELP_PART_INFO === "undefined" ? [] : HELP_PART_INFO;', ctx);
-const BOOK = ctx.BOOK, PARTS = ctx.PARTS, INFO = ctx.INFO;
+vm.runInContext(fs.readFileSync(path.join(www, 'help.js'), 'utf8') + '\n;this.BOOK = HELP_BOOK; this.PARTS = HELP_PARTS; this.INFO = typeof HELP_PART_INFO === "undefined" ? [] : HELP_PART_INFO; this.PICO = typeof HELP_PART_ICON === "undefined" ? [] : HELP_PART_ICON.map(k => ICO[k] || "");', ctx);
+const BOOK = ctx.BOOK, PARTS = ctx.PARTS, INFO = ctx.INFO, PICO = ctx.PICO || [];
+// значок раздела: разделы справки не идут по порядку, поэтому не номера
+const pico = i => PICO[i] ? `<span class="hp-ico">${svg(PICO[i])}</span>` : '';
 const ids = new Set(BOOK.map(a => a.id));
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -116,7 +118,7 @@ function toc(cur) {
   return `<nav class="hp-toc" aria-label="Оглавление">
   <details class="hp-toc-box" open>
     <summary>Оглавление</summary>
-    ${PARTS.map((p, i) => `<div class="hp-part"><p>${esc(p)}</p><ul>${BOOK.filter(a => a.part === i).map(a =>
+    ${PARTS.map((p, i) => `<div class="hp-part"><p>${pico(i)}${esc(p)}</p><ul>${BOOK.filter(a => a.part === i).map(a =>
       `<li><a href="${a.id}.html"${a.id === cur ? ' aria-current="page"' : ''}>${esc(a.short || a.title)}</a></li>`).join('')}</ul></div>`).join('\n    ')}
   </details>
 </nav>`;
@@ -137,13 +139,14 @@ BOOK.forEach((a, i) => {
   const arrow = d => `<span class="harr">${svg(d)}</span>`;
   const pn = `<nav class="hpn" aria-label="Соседние статьи">${pv ? `<a class="pv" href="${pv.id}.html">${arrow('<path d="M15 6l-6 6 6 6"/>')}<span class="ht"><small>Назад</small>${esc(pv.title)}</span></a>` : '<span></span>'}${nx ? `<a class="nx" href="${nx.id}.html"><span class="ht"><small>Дальше</small>${esc(nx.title)}</span>${arrow('<path d="M9 6l6 6-6 6"/>')}</a>` : ''}</nav>`;
   fs.writeFileSync(path.join(out, a.id + '.html'), page({
-    title: `${a.title}: справка Домового`,
+    title: `${a.title}: справка программы «Домовой»`,
     desc: lead(a),
     head: `<p class="hp-crumb"><a href="./">Справка</a><span aria-hidden="true">/</span>${esc(PARTS[a.part])}</p><h1>${esc(a.title)}</h1>`,
     main: `<main class="wrap hp-grid">
 ${toc(a.id)}
 <div class="hp-main">
 ${SEARCH}
+<div class="hp-prog" aria-hidden="true"><i></i></div>
 <article class="hart">
 ${body(a)}
 </article>
@@ -167,9 +170,9 @@ const STEPS = [ // порядок из статьи «Обновление до 
 ];
 const START = ['install', 'setup', 'bases'].map(id => BOOK.find(a => a.id === id)).filter(Boolean);
 fs.writeFileSync(path.join(out, 'index.html'), page({
-  title: 'Справка Домового',
-  desc: 'Руководство Домового: установка, список баз, обновление, резервные копии, расписание, отчеты и разбор ошибок, со снимками экрана.',
-  head: `<h1>Справка</h1><p>Руководство по Домовому: от установки до разбора ошибок. Та же справка встроена в программу, кнопка «?» в шапке.</p>`,
+  title: 'Справка программы «Домовой»',
+  desc: 'Руководство программы «Домовой»: установка, список баз, обновление, резервные копии, расписание, отчеты и разбор ошибок, со снимками экрана.',
+  head: `<h1>Справка</h1><p>Руководство по программе «Домовой»: от установки до разбора ошибок. Та же справка встроена в программу, кнопка «?» в шапке.</p>`,
   main: `<main class="wrap hp-index">
 ${SEARCH}
 <section class="hp-sec">
@@ -183,7 +186,7 @@ ${SEARCH}
 </section>
 <section class="hp-sec">
   <h2>Разделы справки</h2>
-  <div class="hp-parts">${PARTS.map((p, i) => `<div class="hp-card"><h3>${esc(p)}</h3>${INFO[i] ? `<p>${esc(INFO[i])}</p>` : ''}<ul>${BOOK.filter(a => a.part === i).map(a => `<li><a href="${a.id}.html">${esc(a.title)}</a></li>`).join('')}</ul></div>`).join('')}</div>
+  <div class="hp-parts">${PARTS.map((p, i) => `<div class="hp-card"><h3>${pico(i)}${esc(p)}</h3>${INFO[i] ? `<p>${esc(INFO[i])}</p>` : ''}<ul>${BOOK.filter(a => a.part === i).map(a => `<li><a href="${a.id}.html">${esc(a.title)}</a></li>`).join('')}</ul></div>`).join('')}</div>
 </section>
 </main>`,
 }));

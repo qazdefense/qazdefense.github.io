@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=q2">
+<link rel="stylesheet" href="assets/site.css?v=q3">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="page-flow">
@@ -45,9 +45,9 @@
           </a>
           <a class="store ghost" href="roadmap.html">Дорожная карта</a>
         </div>
-        <p class="ver">Версия 1.3.1 для Windows, установщик 58 МБ. <a href="https://github.com/qazdefense/domovoy-releases/releases/latest">Что нового</a></p>
+        <p class="ver">Версия 1.4.0 для Windows, установщик 58 МБ. <a href="https://github.com/qazdefense/domovoy-releases/releases/latest">Что нового</a></p>
       </div>
-      <figure class="runcard" aria-label="Как Домовой обновляет одну базу: шаги по порядку">
+      <figure class="runcard" aria-label="Как программа «Домовой» обновляет одну базу: шаги по порядку">
         <div class="rc-head">
           <div><b>Бухгалтерия для Казахстана</b><span>файловая база</span></div>
           <span class="rc-ver">3.0.74.2 <i aria-hidden="true">→</i> 3.0.75.1</span>
@@ -65,9 +65,37 @@
     </div>
   </section>
 
+  <section class="flow-block reveal" id="look">
+    <div class="wrap">
+      <h2>Все базы на одном экране</h2>
+      <p class="sub">Программа «Домовой» работает службой Windows и показывает базы в своем окне или в браузере. Снимки сделаны на тестовых базах.</p>
+      <div class="shots" data-shots>
+        <div class="shot-tabs" role="tablist" aria-label="Экраны программы">
+          <button type="button" role="tab" aria-selected="true" data-shot="main">Главная</button>
+          <button type="button" role="tab" aria-selected="false" data-shot="bases">Базы</button>
+          <button type="button" role="tab" aria-selected="false" data-shot="run">Запуск</button>
+          <button type="button" role="tab" aria-selected="false" data-shot="reports">Отчеты</button>
+        </div>
+        <div class="shot-frame">
+          <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span data-shot-title>Главная</span></div>
+          <div class="shot-view">
+            <img class="sh-l" data-img="main" src="help/img/main.png" alt="Главная страница программы «Домовой»" loading="lazy">
+            <img class="sh-d" data-img="main" src="help/img/main-dark.png" alt="" loading="lazy">
+          </div>
+        </div>
+        <ul class="shot-notes">
+          <li data-note="main">Плитки состояния баз, ход запусков, место на дисках и ближайшие задания на сутки.</li>
+          <li data-note="bases" hidden>Базы по папкам, как в окне запуска 1С. Оранжевая стрелка у версии: вышел релиз новее.</li>
+          <li data-note="run" hidden>Одно действие для многих баз, шаги включаются для этого запуска, базы делятся на потоки.</li>
+          <li data-note="reports" hidden>Каждый запуск: шаги по порядку, время, имя копии и текст ошибки, если она была.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="flow-block reveal" id="features">
     <div class="wrap">
-      <h2>Что умеет Домовой</h2>
+      <h2>Что умеет программа «Домовой»</h2>
       <div class="tasks">
         <div class="task">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
@@ -117,6 +145,14 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg>
           <div><h3>Следить за базами</h3><p>Место на дисках, скачок размера базы, просроченные копии СУБД</p></div>
         </div>
+        <div class="task">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 15.2c2.6.2 4.4 1.8 5 4.8"/></svg>
+          <div><h3>Показать пользователей 1С</h3><p>Кто есть во всех базах, у кого полные права и кто входит без пароля</p></div>
+        </div>
+        <div class="task">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
+          <div><h3>Перезапустить службу</h3><p>Агент сервера 1С, RAS, SQL Server или PostgreSQL: видно, работают ли, и перезапуск в одно нажатие</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -124,11 +160,52 @@
   <section class="flow-block reveal" id="how">
     <div class="wrap">
       <h2>Как обновляется база</h2>
-      <ol class="steps four">
-        <li><h3>Подготовка</h3><p>Вход закрыт, сеансы завершены, задания остановлены</p></li>
-        <li><h3>Копия и проверка</h3><p>Резервная копия, тестирование базы</p></li>
-        <li><h3>Обновление</h3><p>Из хранилища или релиз за релизом</p></li>
-        <li><h3>Итог</h3><p>Вход снова открыт или база возвращена из копии</p></li>
+      <p class="sub">Шаги идут по порядку. Если шаг не прошел, база возвращается из копии, сделанной перед изменениями, и вход снова открывается.</p>
+      <div class="pipe" aria-label="Шаги обновления одной базы">
+        <div class="pipe-track">
+        <div class="pipe-line" aria-hidden="true"><i></i></div>
+        <ol class="pipe-steps">
+          <li><span class="pd"></span><b>Проверка</b><em>вход, поддержка, место под копию</em></li>
+          <li><span class="pd"></span><b>Вход закрыт</b><em>сеансы завершены, задания стоят</em></li>
+          <li class="pipe-copy"><span class="pd"></span><b>Копия</b><em>.dt, архив или копия СУБД</em></li>
+          <li><span class="pd"></span><b>Релизы</b><em>по цепочке до последнего</em></li>
+          <li><span class="pd"></span><b>Обработчики</b><em>в режиме 1С:Предприятия</em></li>
+          <li><span class="pd"></span><b>Вход открыт</b><em>итог в отчете и в Telegram</em></li>
+        </ol>
+        </div>
+        <div class="pipe-fail">
+          <svg viewBox="0 0 120 40" aria-hidden="true"><path d="M110 4 C110 26 60 34 10 34" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/><path d="M18 28 10 34 18 39" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><b>Шаг не прошел?</b> База возвращается из копии, вход открывается, причина приходит в отчет.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow-block reveal" id="night">
+    <div class="wrap">
+      <h2>Ночь на двенадцати базах</h2>
+      <p class="sub">Пример: 12 баз в 3 потока. Поток обновляет свои базы по очереди, потоки идут одновременно. Вход закрыт только в той базе, которая обновляется сейчас.</p>
+      <div class="gantt" role="img" aria-label="Пример расписания: три потока, по четыре базы в каждом, с 23:00 до 3:00">
+        <div class="g-axis" aria-hidden="true"><span>23:00</span><span>0:00</span><span>1:00</span><span>2:00</span><span>3:00</span></div>
+        <div class="g-lane"><b>Поток 1</b><div class="g-row"><i style="--s:0;--w:14">Бухгалтерия</i><i style="--s:14;--w:22">ЗУП</i><i style="--s:36;--w:9">Розница</i><i style="--s:45;--w:15" class="g-err">УТ</i></div></div>
+        <div class="g-lane"><b>Поток 2</b><div class="g-row"><i style="--s:0;--w:20">ЗУП Север</i><i style="--s:20;--w:11">Бухгалтерия 2</i><i style="--s:31;--w:16">Документооборот</i><i style="--s:47;--w:7">Касса</i></div></div>
+        <div class="g-lane"><b>Поток 3</b><div class="g-row"><i style="--s:0;--w:12">Склад</i><i style="--s:12;--w:25">ERP</i><i style="--s:37;--w:13">ЗУП Юг</i><i style="--s:50;--w:10">Бухгалтерия 3</i></div></div>
+        <p class="g-legend"><span class="g-k ok"></span>обновлена <span class="g-k err"></span>ошибка, база возвращена из копии</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow-block reveal" id="checks">
+    <div class="wrap">
+      <h2>Что проверяется до изменений</h2>
+      <p class="sub">Если ответ «нет», база не трогается: запуск останавливается до блокировки и копии, а причина видна в отчете.</p>
+      <ol class="checks">
+        <li><span class="ck">?</span><div><b>Есть что ставить?</b><p>Релиз новее версии базы или новые версии в хранилище</p></div></li>
+        <li><span class="ck">?</span><div><b>Удалось войти?</b><p>Пользователь 1С из свойств базы или общий</p></div></li>
+        <li><span class="ck">?</span><div><b>Конфигурация на поддержке?</b><p>Или задан файл настроек объединения для доработанной</p></div></li>
+        <li><span class="ck">?</span><div><b>Хватит места под копию?</b><p>Свободное место на диске с запасом</p></div></li>
+        <li><span class="ck">?</span><div><b>Конфигуратор закрыт?</b><p>Открытый конфигуратор остановит запуск сразу</p></div></li>
+        <li class="ck-go"><span class="ck">✓</span><div><b>Обновление</b><p>Вход закрывается, делается копия, ставятся релизы</p></div></li>
       </ol>
     </div>
   </section>
@@ -148,8 +225,8 @@
       <div class="finale-text">
         <h2>Установить</h2>
         <ol class="finale-steps">
-          <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><div><b>Скачайте установщик</b><span>Domovoy.msi, версия 1.2.35</span></div></li>
-          <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8.5v5l4-2.5z"/></svg></span><div><b>Запустите его</b><span>Домовой встанет службой Windows и откроет окно</span></div></li>
+          <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><div><b>Скачайте установщик</b><span>Domovoy-Setup.exe для Windows 10, 11 и Server</span></div></li>
+          <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8.5v5l4-2.5z"/></svg></span><div><b>Запустите его</b><span>Программа «Домовой» встанет службой Windows и откроет окно</span></div></li>
           <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><div><b>Настройте</b><span>Базы, логин ИТС, расписание. Поможем, если оставите заявку</span></div></li>
         </ol>
       </div>
@@ -187,6 +264,23 @@
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { k = n; draw(); return; }
   draw();
   setInterval(function () { k = k > n + 1 ? 0 : k + 1; draw(); }, 1100);
+})();
+</script>
+<script>
+(function () {
+  var box = document.querySelector("[data-shots]"); if (!box) return;
+  var tabs = box.querySelectorAll("[data-shot]"), imgs = box.querySelectorAll("[data-img]"), notes = box.querySelectorAll("[data-note]"), title = box.querySelector("[data-shot-title]");
+  var names = { main: "Главная", bases: "Базы", run: "Запуск", reports: "Отчеты" };
+  function show(k) {
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.shot === k ? "true" : "false"); });
+    notes.forEach(function (n) { n.hidden = n.dataset.note !== k; });
+    title.textContent = names[k];
+    imgs.forEach(function (im) {
+      im.classList.add("fade");
+      setTimeout(function () { im.src = "help/img/" + k + (im.classList.contains("sh-d") ? "-dark" : "") + ".png"; im.onload = function () { im.classList.remove("fade"); }; }, 180);
+    });
+  }
+  tabs.forEach(function (t) { t.onclick = function () { show(t.dataset.shot); }; });
 })();
 </script>
 </body>
