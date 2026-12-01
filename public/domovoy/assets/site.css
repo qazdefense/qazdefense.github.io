@@ -1515,23 +1515,20 @@ html.i18n-wait body, html.lang-fade body { opacity: 0; }
 .dl-card .dl-meta { margin: -2px 0 4px; text-align: center; font-size: 15px; opacity: .85; }
 @media (max-width: 900px) { .finale-grid .dl-card { justify-self: stretch; max-width: none; padding: 24px; } }
 
-/* Подвал: ссылки кнопками в одну строку, на телефоне в две колонки */
-footer { padding-block: 28px 32px; }
-footer .wrap.foot-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
-.foot-links { display: flex; flex-wrap: wrap; gap: 10px; }
-.foot-links a { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 12px;
-  border: 1px solid var(--line); color: var(--fg); font-weight: 600; font-size: 15px; text-decoration: none; transition: background .15s ease, border-color .15s ease; }
-.foot-links a:hover { border-color: var(--ular); }
-.foot-links a.foot-dl { background: var(--ular); border-color: var(--ular); color: #fff; }
-.foot-links a.foot-dl:hover { background: var(--ular-deep); }
-.foot-links svg { width: 18px; height: 18px; }
-.foot-copy { color: var(--muted); font-size: 14px; }
-@media (max-width: 700px) {
-  footer .wrap.foot-grid { flex-direction: column; align-items: stretch; text-align: center; }
-  .foot-links { display: grid; grid-template-columns: 1fr 1fr; }
-  .foot-links a { justify-content: center; padding: 0 10px; }
-  .foot-links a.foot-dl { grid-column: 1 / -1; }
-}
-@media (min-width: 701px) { .foot-copy { margin-right: 64px; } }
 .dl-card .store.ghost { background: transparent !important; }
 .dl-card .store.ghost:hover { background: rgba(255,255,255,.12) !important; }
+
+/* «Установить» по центру: заголовок, три шага в ряд, под ними кнопки на одной оси с текстом */
+.finale-grid.finale-c { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 36px; }
+.finale-c .finale-text { display: flex; flex-direction: column; align-items: center; }
+.finale-c .finale-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; max-width: 980px; }
+.finale-c .finale-steps li { grid-template-columns: 1fr; justify-items: center; gap: 12px; align-items: start; }
+.finale-c .dl-card { justify-self: center; align-items: center; max-width: none; width: auto; padding: 0; background: none; border: 0; }
+.finale-c .dl-card { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.finale-c .dl-card .store { min-width: 260px; }
+.finale-c .dl-card .dl-meta { order: 3; flex-basis: 100%; margin: 2px 0 0; }
+@media (max-width: 760px) {
+  .finale-c .finale-steps { grid-template-columns: 1fr; gap: 20px; }
+  .finale-c .dl-card { flex-direction: column; align-items: stretch; width: 100%; }
+  .finale-c .dl-card .store { min-width: 0; }
+}

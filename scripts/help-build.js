@@ -61,7 +61,7 @@ function page({ file, title, desc, head, main }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=q4">
+<link rel="stylesheet" href="../assets/site.css?v=q5">
 <link rel="stylesheet" href="../assets/help.css?v=${VER}">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -93,15 +93,8 @@ ${main}
 </nav>
 
 <footer>
-  <div class="wrap foot-grid">
-    <nav class="foot-links" aria-label="Ссылки">
-      <a class="foot-dl" href="https://github.com/qazdefense/domovoy-releases/releases/latest/download/Domovoy-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Скачать</a>
-      <a href="/domovoy/help/">Справка</a>
-      <a href="/domovoy/roadmap.html">Дорожная карта</a>
-      <a href="https://github.com/qazdefense/domovoy-releases/releases">Все выпуски</a>
-      <a href="/contacts#form">Оставить заявку</a>
-    </nav>
-    <span class="foot-copy">© QazDefense 2026</span>
+  <div class="wrap">
+    <span>© QazDefense 2026</span>
   </div>
 </footer>
 
