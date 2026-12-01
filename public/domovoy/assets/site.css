@@ -1505,3 +1505,33 @@ html.i18n-wait body, html.lang-fade body { opacity: 0; }
   .pipe-steps .pd { animation: none !important; border-color: var(--ular); background: var(--ular); }
   .pipe-fail { opacity: 1; transition: none; }
 }
+
+/* Блок «Установить»: карточка скачивания справа, крупные кнопки во всю ширину карточки */
+.finale-grid .dl-card { display: flex; flex-direction: column; align-items: stretch; gap: 14px; width: 100%; max-width: 440px; justify-self: end;
+  padding: 32px; border-radius: 24px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); }
+.dl-card .store { height: 64px; justify-content: center; font-size: 19px; border-radius: 16px; }
+.dl-card .store.dl-main { background: #fff !important; color: var(--ular) !important; border-color: #fff; }
+.dl-card .store.dl-main:hover { background: #F2F6FD !important; }
+.dl-card .dl-meta { margin: -2px 0 4px; text-align: center; font-size: 15px; opacity: .85; }
+@media (max-width: 900px) { .finale-grid .dl-card { justify-self: stretch; max-width: none; padding: 24px; } }
+
+/* Подвал: ссылки кнопками в одну строку, на телефоне в две колонки */
+footer { padding-block: 28px 32px; }
+footer .wrap.foot-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.foot-links a { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 12px;
+  border: 1px solid var(--line); color: var(--fg); font-weight: 600; font-size: 15px; text-decoration: none; transition: background .15s ease, border-color .15s ease; }
+.foot-links a:hover { border-color: var(--ular); }
+.foot-links a.foot-dl { background: var(--ular); border-color: var(--ular); color: #fff; }
+.foot-links a.foot-dl:hover { background: var(--ular-deep); }
+.foot-links svg { width: 18px; height: 18px; }
+.foot-copy { color: var(--muted); font-size: 14px; }
+@media (max-width: 700px) {
+  footer .wrap.foot-grid { flex-direction: column; align-items: stretch; text-align: center; }
+  .foot-links { display: grid; grid-template-columns: 1fr 1fr; }
+  .foot-links a { justify-content: center; padding: 0 10px; }
+  .foot-links a.foot-dl { grid-column: 1 / -1; }
+}
+@media (min-width: 701px) { .foot-copy { margin-right: 64px; } }
+.dl-card .store.ghost { background: transparent !important; }
+.dl-card .store.ghost:hover { background: rgba(255,255,255,.12) !important; }
