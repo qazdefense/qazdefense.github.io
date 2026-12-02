@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q5">
-<link rel="stylesheet" href="../assets/help.css?v=mx6dx11g">
+<link rel="stylesheet" href="../assets/help.css?v=mx6ew63h">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -68,11 +68,18 @@
 </ul>
 <p>Если копии делает сама СУБД своими заданиями, модуль можно выключить: вкладка, планы и команда «Архивировать» пропадут. Копия перед обновлением останется, это шаг обновления, он включается в «Запуске» и в задании.</p>
 <h3>Хранение</h3>
-<p>Для каждой базы создается отдельная папка в каталоге резервных копий. Сколько копий хранить, задается в настройках, раздел «Архивация»: последние копии, а также недельные, месячные и годовые. Лишние копии удаляются после создания новой. Для отдельной базы число последних копий можно задать в ее свойствах, группа «Архивация».</p>
+<p>Для каждой базы создается отдельная папка в каталоге резервных копий. Сколько копий хранить, задается в настройках, раздел «Архивация»: последние копии, а также недельные, месячные, квартальные и годовые. Лишние копии удаляются после создания новой. Для отдельной базы число последних копий можно задать в ее свойствах, группа «Архивация».</p>
 <figure class="hfig"><div class="hshot">
 <img class="hl" src="img/settings-arcm.png" alt="Настройки, раздел «Архивация»" loading="lazy"><img class="hd" src="img/settings-arcm-dark.png" alt="Настройки, раздел «Архивация»" loading="lazy">
 </div>
 <figcaption>Настройки, раздел «Архивация»</figcaption></figure>
+<h3>Проверка и пароль</h3>
+<p>Настройки, раздел «Архивация», группа «Защита и проверка копий»:</p>
+<ul>
+<li>«Проверять копию после создания» включено сразу после установки. Программа «Домовой» читает архив целиком и сверяет контрольные суммы, копию MS SQL проверяет сам SQL Server (RESTORE VERIFYONLY), копию PostgreSQL открывает pg_restore. Копия, которая не прошла проверку, удаляется, шаг заканчивается ошибкой, и обновление не начинается. В отчете у проверенной копии написано «копия проверена».</li>
+<li>«Пароль архивов» шифрует копии файловых баз и выгрузки .dt: они упаковываются в zip с шифрованием AES-256. Такой архив открывает 7-Zip или WinRAR, проводник Windows его не откроет. Восстановление из копии при ошибке обновления работает и с паролем. Копии MS SQL и PostgreSQL этим паролем не шифруются.</li>
+</ul>
+<p class="hcall warn">Запишите пароль архивов в надежном месте. Без него копию не открыть. Если пароль поменять, старые копии открываются старым паролем.</p>
 <h3>Планы архивации</h3>
 <p>Как в плане обслуживания SQL: у каждого плана свое расписание, своя папка и свой срок хранения. Например, ежедневный план кладет копии в DAILY и хранит 7 последних, недельный в WEEK и хранит 4, месячный в MONTHLY и хранит 12. Внутри папки плана у каждой базы своя папка с ее именем.</p>
 <ol>
@@ -107,6 +114,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mx6dx11g"></script>
+<script src="../assets/help.js?v=mx6ew63h"></script>
 </body>
 </html>
