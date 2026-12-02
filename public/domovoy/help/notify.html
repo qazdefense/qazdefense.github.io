@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Уведомления: справка программы «Домовой»</title>
-<meta name="description" content="Программа «Домовой» сообщает об ошибках и остановленных запусках в Telegram или по электронной почте.">
+<meta name="description" content="Программа «Домовой» сообщает о событиях в Telegram или по электронной почте.">
 <meta name="theme-color" content="#1F5FD1">
 <link rel="icon" href="../assets/mark.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q5">
-<link rel="stylesheet" href="../assets/help.css?v=mx52o4yi">
+<link rel="stylesheet" href="../assets/help.css?v=mx6de4r3">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -54,7 +54,19 @@
 <div class="hp-prog" aria-hidden="true"><i></i></div>
 <article class="hart">
 
-<p>Программа «Домовой» сообщает об ошибках и остановленных запусках в Telegram или по электронной почте. Настройки, раздел «Уведомления»: включите «Отправлять в Telegram» или «Отправлять на почту», и появятся поля для настройки. Выключенный способ ничего не отправляет, его настройки сохраняются.</p>
+<p>Программа «Домовой» сообщает о событиях в Telegram или по электронной почте. Настройки, раздел «Уведомления»: включите «Отправлять в Telegram» или «Отправлять на почту», и появятся поля для настройки. Выключенный способ ничего не отправляет, его настройки сохраняются.</p>
+<h3>О чем сообщать</h3>
+<p>В таблице «О чем сообщать» у каждого события свой переключатель для Telegram и для почты. Например, в Telegram можно получать только блокировки и ошибки, а на почту только сводку.</p>
+<table class="htbl"><thead><tr><th>Событие</th><th>Когда приходит</th></tr></thead><tbody>
+<tr><td>Ошибки и остановленные запуски</td><td>Запуск закончился ошибкой, база возвращена из копии или запуск остановили. Еще: копия так и не ушла в облако.</td></tr>
+<tr><td>Конфигурация обновлена</td><td>Обновление релизом или из хранилища прошло. Если ставить было нечего, это не обновление.</td></tr>
+<tr><td>Блокировка входа и регламентные задания</td><td>Выполнены задания «Заблокировать начало сеансов», «Снять блокировку», «Запретить» или «Разрешить регламентные задания».</td></tr>
+<tr><td>Другие успешные запуски</td><td>Копии, тестирование, выгрузки, проверка подключения и запуски, где обновлять было нечего.</td></tr>
+<tr><td>Копия отправлена в облако</td><td>Файл копии ушел в облако.</td></tr>
+<tr><td>Вышел новый релиз</td><td>На портале 1С появилась версия новее, чем в базах из списка. Об одной версии сообщение приходит один раз. Нужен логин ИТС и включенная проверка релизов в фоне.</td></tr>
+<tr><td>Ежедневная сводка</td><td>Раз в сутки во время из настроек.</td></tr>
+</tbody></table>
+<p>Сразу после установки отмечены ошибки, новые релизы и сводка. Базы с отметкой «Не уведомлять» в свойствах не сообщают ни о чем. У задания расписания можно выбрать «Сообщить итог»: тогда о его базах приходит одно общее сообщение, подробнее в статье «Расписание».</p>
 <h3>Telegram</h3>
 <ol>
 <li>Создайте бота через @BotFather и скопируйте его токен.</li>
@@ -86,6 +98,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mx52o4yi"></script>
+<script src="../assets/help.js?v=mx6de4r3"></script>
 </body>
 </html>

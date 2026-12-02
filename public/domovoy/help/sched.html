@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q5">
-<link rel="stylesheet" href="../assets/help.css?v=mx52o4yi">
+<link rel="stylesheet" href="../assets/help.css?v=mx6de4r3">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -80,6 +80,11 @@
 <li>«Общая очередь»: задание встает в общую очередь запусков. Сколько баз в ней идет одновременно, задается в настройках, раздел «Обновление».</li>
 <li>Число от 1 до 16: базы задания делятся на столько потоков по порядку списка, каждый поток идет по своим базам по очереди, как в «Запуске». Общая очередь на такое задание не влияет.</li>
 </ul>
+<h3>Блокировка и регламентные задания по расписанию</h3>
+<p>Для серверных баз есть четыре действия: «Заблокировать начало сеансов», «Снять блокировку начала сеансов», «Запретить регламентные задания» и «Разрешить регламентные задания». Они выполняются через сервер 1С, без запуска конфигуратора и без копии, и меняют только одно: вход или регламентные задания. Например, задание в 22:00 запрещает регламентные задания на ночь, задание в 07:00 разрешает их снова.</p>
+<p>При блокировке пользователи видят сообщение о блокировке из настроек, а войти можно с кодом доступа из настроек. Файловые базы в этих заданиях пропускаются: у них нет блокировки на сервере.</p>
+<h3>Итог задания</h3>
+<p>Поле «Сообщить итог» в задании отправляет одно сообщение, когда закончатся все его базы: что получилось у каждой базы и какие пропущены. Можно выбрать Telegram, почту или оба канала. Сообщения о каждой базе этого задания тогда не приходят. Если оставить «Как в настройках уведомлений», о каждой базе приходит отдельное сообщение, если такое событие отмечено в настройках.</p>
 <h3>Служебные задания</h3>
 <p>Внизу таблицы отдельной группой показано то, что служба делает сама по настройкам программы, например отправка ежедневной сводки. Их время и состав меняются в настройках: кнопка «Настроить» открывает нужный раздел. На главной странице такие задания тоже стоят на шкале «Ближайшие сутки».</p>
 </article>
@@ -103,6 +108,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mx52o4yi"></script>
+<script src="../assets/help.js?v=mx6de4r3"></script>
 </body>
 </html>
