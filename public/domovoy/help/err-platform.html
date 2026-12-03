@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q5">
-<link rel="stylesheet" href="../assets/help.css?v=mx6z91y2">
+<link rel="stylesheet" href="../assets/help.css?v=mx724cnq">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -60,9 +60,15 @@
 <h3>Что сделать</h3>
 <ol>
 <li>Откройте настройки, раздел «Платформа 1С», и посмотрите найденные версии.</li>
-<li>Установите нужную версию платформы. Дистрибутив можно скачать с портала ИТС кнопкой в том же разделе.</li>
+<li>Установите нужную версию платформы. В том же разделе, строка «Загрузка дистрибутива с портала ИТС»: «Показать версии», выберите версию и что скачать, отметьте «Установить после скачивания» и нажмите «Скачать».</li>
 <li>В свойствах базы выберите платформу или оставьте выбор автоматическим.</li>
 </ol>
+<h3>Установка из программы</h3>
+<p>Программа «Домовой» скачивает дистрибутив с портала ИТС, распаковывает его и тихо ставит клиент 1С, тонкий клиент и конфигуратор на весь компьютер, с русским интерфейсом. Сервер 1С программа только скачивает: это служба Windows, ее ставит администратор.</p>
+<ul>
+<li>Ставит только служба программы «Домовой»: она работает от учетной записи «Система» и ставит без вопросов. Если программа запущена без службы, строки «Установить после скачивания» нет, дистрибутив ставится вручную из папки данных программы, подпапка «Дистрибутивы».</li>
+<li>Если такая версия уже установлена, установка пропускается. Ход и итог видны под строкой загрузки, журнал установщика лежит рядом с дистрибутивом.</li>
+</ul>
 </article>
 <nav class="hpn" aria-label="Соседние статьи"><a class="pv" href="err-modified.html"><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></g></svg></span><span class="ht"><small>Назад</small>Конфигурация изменена, релиз не устанавливается</span></a><a class="nx" href="err-its.html"><span class="ht"><small>Дальше</small>Портал 1С не отдал файлы обновления</span><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g></svg></span></a></nav>
 </div>
@@ -84,6 +90,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mx6z91y2"></script>
+<script src="../assets/help.js?v=mx724cnq"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q5">
-<link rel="stylesheet" href="../assets/help.css?v=mx6z91y2">
+<link rel="stylesheet" href="../assets/help.css?v=mx724cnq">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -67,6 +67,9 @@
 <img class="hl" src="img/run.png" alt="Вкладка «Запуск»" loading="lazy"><img class="hd" src="img/run-dark.png" alt="Вкладка «Запуск»" loading="lazy">
 </div>
 <figcaption>Вкладка «Запуск»</figcaption></figure>
+<h3>Динамическое обновление</h3>
+<p>Шаг «Динамическое обновление» применяет изменения, пока люди работают в базе: вход не закрывается, сеансы не завершаются. Подходит для небольших изменений, например из хранилища. Тестирование и откат из копии в этом режиме не делаются, им нужна база без людей.</p>
+<p>Если изменения затрагивают структуру данных, динамически их применить нельзя. Тогда шаг заканчивается ошибкой, конфигурация остается загруженной, а база работает по-старому. Обновите ее обычным запуском с блокировкой.</p>
 <h3>Потоки</h3>
 <p>Поток обновляет свои базы по очереди, потоки работают одновременно. Базы делятся на потоки по порядку списка, первые потоки получают на базу больше: 10 баз в 4 потока это 3, 3, 2 и 2 базы.</p>
 <p class="hcall tip">Рядом с числом потоков показана рекомендация: примерно поток на два ядра процессора, но не больше 8. Каждая база во время обновления нагружает процессор и диск, поэтому слишком много потоков не ускоряет работу.</p>
@@ -94,6 +97,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mx6z91y2"></script>
+<script src="../assets/help.js?v=mx724cnq"></script>
 </body>
 </html>
