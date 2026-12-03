@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q5">
-<link rel="stylesheet" href="../assets/help.css?v=mx74w82b">
+<link rel="stylesheet" href="../assets/help.css?v=mx766ixf">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -91,6 +91,8 @@
 <li>При ошибках к адресу добавляется /fail, так понимает Healthchecks.</li>
 <li>Если в адресе есть {status}, вместо него подставляется up или down. Пример для Uptime Kuma: https://kuma.example.ru/api/push/КЛЮЧ?status={status}.</li>
 </ul>
+<h3>Дни базы</h3>
+<p>В свойствах базы, страница «Обновление», поле «Дни для заданий расписания» задает дни недели, когда задания расписания трогают эту базу. В остальные дни задание ее пропускает, а в итоге задания написано «сегодня не ее день». Так можно, например, обновлять базу только в выходные, а копии остальных баз делать каждый день. Кнопка «Запустить сейчас» и ручные запуски эти дни не смотрят.</p>
 <h3>Служебные задания</h3>
 <p>Внизу таблицы отдельной группой показано то, что служба делает сама по настройкам программы, например отправка ежедневной сводки. Их время и состав меняются в настройках: кнопка «Настроить» открывает нужный раздел. На главной странице такие задания тоже стоят на шкале «Ближайшие сутки».</p>
 </article>
@@ -114,6 +116,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mx74w82b"></script>
+<script src="../assets/help.js?v=mx766ixf"></script>
 </body>
 </html>

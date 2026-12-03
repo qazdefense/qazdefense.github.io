@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q5">
-<link rel="stylesheet" href="../assets/help.css?v=mx74w82b">
+<link rel="stylesheet" href="../assets/help.css?v=mx766ixf">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -69,10 +69,13 @@
 <tr><td>Пользователи и сеансы…</td><td>Кто работал в базе в последние дни; для серверной базы текущие сеансы с возможностью их завершить.</td></tr>
 <tr><td>Журнал регистрации…</td><td>Записи журнала регистрации 1С за выбранные дни с отбором по важности, пользователю и тексту.</td></tr>
 <tr><td>Обслуживание</td><td>Проверить подключение, тестирование и исправление, сжатие таблиц и пересчет итогов, регламентные задания базы.</td></tr>
-<tr><td>Опасные действия</td><td>Загрузка конфигурации или всей базы из файла и удаление базы из списка. Перед выполнением запрашивается подтверждение.</td></tr>
+<tr><td>Опасные действия</td><td>Загрузка конфигурации или всей базы из файла, удаление базы из списка и, если разрешено в настройках, удаление файловой базы с диска. Перед выполнением запрашивается подтверждение.</td></tr>
 </tbody></table>
 <h3>Шаги и свойства</h3>
 <p>Пункт «Выбрать шаги и запустить…» открывает вкладку «Запуск» для выбранных баз: там можно включить или выключить отдельные шаги. Пункт «Свойства базы…» открывает настройки этой базы.</p>
+<h3>Удалить базу с диска</h3>
+<p>Пункт «Опасные действия» → «Удалить базу с диска…» есть только у файловых баз и только после того, как в настройках (группа «Безопасность») включено «Удаление баз с диска». Чтобы удалить, введите имя базы так, как оно написано в списке.</p>
+<p>Удаляются файлы 1С в папке базы: 1Cv8.1CD, журнал регистрации, служебные файлы. Если в папке лежит что-то еще, эти файлы и сама папка остаются. Резервные копии базы не удаляются. Базу, открытую в 1С, удалить нельзя.</p>
 <h3>Журнал регистрации</h3>
 <p>Пункт «Журнал регистрации…» открывает журнал 1С без запуска 1С. По умолчанию видны ошибки и предупреждения за последнюю неделю, новые сверху.</p>
 <ul>
@@ -105,6 +108,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mx74w82b"></script>
+<script src="../assets/help.js?v=mx766ixf"></script>
 </body>
 </html>
