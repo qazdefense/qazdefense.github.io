@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Уведомления: справка программы «Домовой»</title>
-<meta name="description" content="Программа «Домовой» сообщает о событиях в Telegram или по электронной почте.">
+<meta name="description" content="Программа «Домовой» сообщает о событиях в Telegram, в Max или по электронной почте.">
 <meta name="theme-color" content="#1F5FD1">
 <link rel="icon" href="../assets/mark.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q5">
-<link rel="stylesheet" href="../assets/help.css?v=mx766ixf">
+<link rel="stylesheet" href="../assets/help.css?v=mx776qmb">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -54,7 +54,7 @@
 <div class="hp-prog" aria-hidden="true"><i></i></div>
 <article class="hart">
 
-<p>Программа «Домовой» сообщает о событиях в Telegram или по электронной почте. Настройки, раздел «Уведомления»: включите «Отправлять в Telegram» или «Отправлять на почту», и появятся поля для настройки. Выключенный способ ничего не отправляет, его настройки сохраняются.</p>
+<p>Программа «Домовой» сообщает о событиях в Telegram, в Max или по электронной почте. Настройки, раздел «Уведомления»: включите «Отправлять в Telegram», «Отправлять в Max» или «Отправлять на почту», и появятся поля для настройки. Выключенный способ ничего не отправляет, его настройки сохраняются.</p>
 <h3>О чем сообщать</h3>
 <p>В таблице «О чем сообщать» у каждого события свой переключатель для Telegram и для почты. Например, в Telegram можно получать только блокировки и ошибки, а на почту только сводку.</p>
 <table class="htbl"><thead><tr><th>Событие</th><th>Когда приходит</th></tr></thead><tbody>
@@ -72,6 +72,14 @@
 <li>Создайте бота через @BotFather и скопируйте его токен.</li>
 <li>Отправьте своему боту любое сообщение: без этого бот не сможет написать первым.</li>
 <li>Укажите токен и идентификатор чата, нажмите «Проверить».</li>
+</ol>
+<h3>Max</h3>
+<p>Max получает те же сообщения, что и Telegram: в таблице «О чем сообщать» у них общая колонка, а итог задания «В Telegram и Max» уходит в оба мессенджера.</p>
+<ol>
+<li>Создайте бота на платформе Max для партнеров (business.max.ru), раздел «Чат-боты», и скопируйте токен из его настроек.</li>
+<li>Включите «Отправлять в Max», вставьте токен и сохраните.</li>
+<li>Напишите боту любое сообщение в Max. Чтобы сообщения шли в группу, добавьте бота в групповой чат.</li>
+<li>Нажмите «Найти»: в поле «Кому писать» подставится ваш номер или chat:номер группы. Затем «Проверить».</li>
 </ol>
 <h3>Электронная почта</h3>
 <p>Укажите SMTP-сервер, порт (обычно 587 с STARTTLS), пользователя, пароль и адреса получателей. Для Gmail и Яндекс Почты нужен пароль приложения.</p>
@@ -98,6 +106,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mx766ixf"></script>
+<script src="../assets/help.js?v=mx776qmb"></script>
 </body>
 </html>

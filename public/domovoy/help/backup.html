@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q5">
-<link rel="stylesheet" href="../assets/help.css?v=mx766ixf">
+<link rel="stylesheet" href="../assets/help.css?v=mx776qmb">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -79,6 +79,8 @@
 <li>«Проверять копию после создания» включено сразу после установки. Программа «Домовой» читает архив целиком и сверяет контрольные суммы, копию MS SQL проверяет сам SQL Server (RESTORE VERIFYONLY), копию PostgreSQL открывает pg_restore. Копия, которая не прошла проверку, удаляется, шаг заканчивается ошибкой, и обновление не начинается. В отчете у проверенной копии написано «копия проверена».</li>
 <li>«Пароль архивов» шифрует копии файловых баз и выгрузки .dt: они упаковываются в zip с шифрованием AES-256. Такой архив открывает 7-Zip или WinRAR, проводник Windows его не откроет. Восстановление из копии при ошибке обновления работает и с паролем. Копии MS SQL и PostgreSQL этим паролем не шифруются.</li>
 </ul>
+<h3>Копия по частям</h3>
+<p>Поле «Делить копию на части, МБ» в той же группе режет большую копию на файлы заданного размера: 20261203_101500.zip.001, .002 и дальше. Это нужно, если облако или диск не принимает большие файлы. Части одной копии хранятся и удаляются вместе, в облако уходят все части, а при ошибке обновления программа «Домовой» сама собирает их и возвращает базу. Чтобы открыть такую копию вручную, откройте в 7-Zip файл .001.</p>
 <h3>Свое расширение копий</h3>
 <p>Шифровальщики ищут файлы с известными расширениями: .zip, .dt, .bak. В настройках «Архивация», группа «Защита и проверка копий», поле «Свое расширение копий» добавляет к имени готовой копии свое расширение, например 20261203_101500.zip.qwe. Звездочка * дает каждой копии случайное расширение.</p>
 <p>Программа «Домовой» свои копии узнает и под таким расширением: хранит по сроку, отправляет в облако, восстанавливает из них базу при ошибке обновления. Чтобы открыть копию вручную, уберите добавленное расширение из имени файла. Имя копий MS SQL не меняется, их файл пишет сам SQL Server.</p>
@@ -117,6 +119,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mx766ixf"></script>
+<script src="../assets/help.js?v=mx776qmb"></script>
 </body>
 </html>
