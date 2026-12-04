@@ -23,7 +23,7 @@ const short = (body) => {
   return m ? m[1].trim() : '';
 };
 const order = (t) => t.split(' ')[0].split('.').map(Number);
-ms.sort((a, b) => { const x = order(a.title), y = order(b.title); return x[0] - y[0] || x[1] - y[1]; });
+ms.sort((a, b) => { const x = order(a.title), y = order(b.title); return x[0] - y[0] || x[1] - y[1] || (x[2] || 0) - (y[2] || 0); });
 
 let nextTaken = false;
 const milestones = ms.map((m) => {
