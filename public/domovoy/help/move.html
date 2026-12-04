@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q5">
-<link rel="stylesheet" href="../assets/help.css?v=mx7xt19a">
+<link rel="stylesheet" href="../assets/help.css?v=mx8qy0s8">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -62,6 +62,9 @@
 <li>На новом компьютере: тот же раздел, «Загрузить…». Перед загрузкой показывается, что будет добавлено и что изменено.</li>
 </ol>
 <p class="hcall warn">Резервные копии файлом настроек не переносятся: скопируйте каталог копий отдельно.</p>
+<h3>Сводка по базам</h3>
+<p>В том же разделе «Сводка по базам», «Выгрузить…»: в окне отметьте базы (сначала отмечены все, выбор такой же, как в заданиях: по папкам, с фильтром) и нажмите «Выгрузить». Сохранится файл Excel с двумя листами. На листе «Базы» каждая база одной строкой: назначение, вид, сервер 1С и имя базы на нем или папка файловой базы, конфигурация, версия, платформа, хранилища, дата последнего обновления, папка в списке и примечание. На листе «Хранилища» адреса хранилищ и сколько баз к каждому подключено.</p>
+<p>В сводку отмеченных баз попадают только хранилища, к которым они подключены. Паролей, логинов и настроек программы в сводке нет, поэтому ее можно отправить коллегам или загрузить в учет баз, например в QazDesk. Для других программ та же сводка есть в JSON по адресу <code>/api/export/bases?format=json</code>. Для переноса на другой компьютер сводка не подходит: для этого «Выгрузка в файл».</p>
 </article>
 <nav class="hpn" aria-label="Соседние статьи"><a class="pv" href="users.html"><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></g></svg></span><span class="ht"><small>Назад</small>Пользователи и права</span></a><a class="nx" href="diag.html"><span class="ht"><small>Дальше</small>Диагностические сведения</span><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g></svg></span></a></nav>
 </div>
@@ -83,6 +86,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mx7xt19a"></script>
+<script src="../assets/help.js?v=mx8qy0s8"></script>
 </body>
 </html>
