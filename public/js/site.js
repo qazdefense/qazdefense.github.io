@@ -94,18 +94,6 @@
       b.addEventListener('click', function () { go(i); });
       li.appendChild(b);
       dotsBox.appendChild(li);
-      if (i < slides.length - 1) {
-        var nextName = slides[i + 1].getAttribute('data-slide');
-        var next = document.createElement('button');
-        next.type = 'button';
-        next.className = 'slide-next';
-        next.setAttribute('aria-label', 'Перейти к разделу «' + nextName + '»');
-        next.title = nextName;
-        next.innerHTML = '<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-        next.querySelector('span').textContent = nextName;
-        next.addEventListener('click', function () { go(i + 1); });
-        s.appendChild(next);
-      }
       return b;
     });
     var prevBtn = snav.querySelector('[data-dir="-1"]');
@@ -132,110 +120,150 @@
     window.addEventListener('resize', update);
   }
 
-  // Первый экран: лента «Сейчас в работе», автопереключение панели владельца и потоки данных по сетке
-  var feedList = document.querySelector('[data-feed] .feed-list');
-  if (feedList && !reduce) {
-    var shownMax = 4;
-    setInterval(function () {
-      if (document.hidden) return;
-      var items = feedList.children;
-      var next = null;
-      for (var k = 0; k < items.length; k++) if (items[k].hidden) { next = items[k]; break; }
-      if (!next) return;
-      feedList.insertBefore(next, feedList.firstElementChild);
-      next.hidden = false;
-      next.classList.remove('is-new'); void next.offsetWidth; next.classList.add('is-new');
-      var vis = Array.prototype.filter.call(feedList.children, function (li) { return !li.hidden; });
-      vis.slice(shownMax).forEach(function (li) { li.hidden = true; li.classList.remove('is-new'); feedList.appendChild(li); });
-    }, 2800);
-  }
-
-  var heroDash = document.querySelector('.s-hero [data-tabs]');
-  if (heroDash && !reduce) {
-    var htabs = Array.prototype.slice.call(heroDash.querySelectorAll('[role="tab"]'));
-    var TAB_MS = 5200, stopped = false, timer = null;
-    heroDash.style.setProperty('--tab-ms', TAB_MS + 'ms');
-    var arm = function () {
-      htabs.forEach(function (t) { t.classList.toggle('is-auto', !stopped && t.getAttribute('aria-selected') === 'true'); });
-      clearTimeout(timer);
-      if (stopped) return;
-      timer = setTimeout(function () {
-        if (document.hidden) { arm(); return; }
-        var i = htabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
-        htabs[(i + 1) % htabs.length].click();
-      }, TAB_MS);
+  // Первый экран: разрозненные грани стекаются к знаку компании и выходят из него ровными рядами
+  var art = document.querySelector('[data-hero-art]');
+  if (art && art.getContext) {
+    var cx2 = art.getContext('2d');
+    // грани знака из /img/logo.svg, центр около (252, 255)
+    var BLUE = '#1A5CF0', GOLD = '#FFC23E';
+    var FACETS = [
+      [BLUE, [52,172, 102,80, 398,80, 255,118, 125,152]],
+      [BLUE, [52,172, 155,280, 303,430, 202,430]],
+      [BLUE, [398,80, 453,172, 303,430, 345,285, 385,152]],
+      [GOLD, [255,118, 398,80, 385,152]],
+      [GOLD, [52,172, 125,152, 155,280]],
+      [GOLD, [255,378, 345,285, 303,430]]
+    ];
+    var A = { W: 0, H: 0, cx: 0, cy: 0, k: 1, R: 0, mobile: false, bits: [], t: 0, glow: 0, last: 0, on: true };
+    var layout = function () {
+      var r = art.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      A.W = r.width; A.H = r.height;
+      art.width = Math.round(A.W * dpr); art.height = Math.round(A.H * dpr);
+      cx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+      A.mobile = A.W < 980;
+      var size = A.mobile ? Math.min(A.W * 0.5, A.H * 0.26) : Math.min(A.H * 0.46, A.W * 0.27);
+      A.k = size / 370; A.R = size / 2;
+      A.cx = A.mobile ? A.W * 0.62 : A.W * 0.72;
+      A.cy = A.mobile ? A.H * 0.3 : A.H * 0.5;
+      // грани рождаются правее текста, чтобы не идти по заголовку
+      var copy = document.querySelector('.s-hero .hero-copy h1');
+      var box = document.querySelector('.s-hero .hero-copy');
+      A.left = A.mobile ? -10 : A.W * 0.3;
+      A.text = null;
+      if (box && !A.mobile) { var br = box.getBoundingClientRect(); A.text = { l: br.left - r.left - 30, r: br.right - r.left + 30, t: br.top - r.top - 40, b: br.bottom - r.top + 40 }; }
     };
-    htabs.forEach(function (t) {
-      t.addEventListener('click', function (e) { if (e.isTrusted) stopped = true; arm(); });
-      t.addEventListener('keydown', function () { stopped = true; arm(); });
-    });
-    arm();
-  }
-
-  var flow = document.querySelector('[data-hero-flow]');
-  if (flow && flow.getContext) {
-    var ctx = flow.getContext('2d'), CELL = 56, W = 0, H = 0, dpr = 1, packets = [], running = true, last = 0;
-    var size = function () {
-      var r = flow.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = r.width; H = r.height;
-      flow.width = Math.round(W * dpr); flow.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    // Пакет данных бежит по линии сетки к панели справа и гаснет
-    var spawn = function () {
-      var horiz = Math.random() < 0.65;
-      var p = { horiz: horiz, t: 0, speed: 90 + Math.random() * 110, len: 70 + Math.random() * 90, gold: Math.random() < 0.18 };
-      if (horiz) { p.y = Math.round((H * (0.1 + Math.random() * 0.8)) / CELL) * CELL; p.x = -p.len; p.dir = 1; }
-      else { p.x = Math.round((W * (0.45 + Math.random() * 0.5)) / CELL) * CELL; p.dir = Math.random() < 0.5 ? 1 : -1; p.y = p.dir > 0 ? -p.len : H + p.len; }
-      packets.push(p);
-    };
-    var drawGrid = function () {
-      ctx.clearRect(0, 0, W, H);
-      ctx.lineWidth = 1;
-      var g = ctx.createRadialGradient(W * 0.7, H * 0.45, 0, W * 0.7, H * 0.45, Math.max(W, H) * 0.7);
-      g.addColorStop(0, 'rgba(122,162,255,0.13)'); g.addColorStop(1, 'rgba(122,162,255,0.02)');
-      ctx.strokeStyle = g;
-      ctx.beginPath();
-      for (var x = 0.5; x < W; x += CELL) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
-      for (var y = 0.5; y < H; y += CELL) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
-      ctx.stroke();
-    };
-    var frame = function (now) {
-      if (!running) return;
-      var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-      drawGrid();
-      if (packets.length < (W < 700 ? 5 : 11) && Math.random() < 0.06) spawn();
-      packets = packets.filter(function (p) {
-        p.t += dt;
-        var d = p.speed * dt * p.dir;
-        if (p.horiz) p.x += d; else p.y += d;
-        var x2 = p.horiz ? p.x - p.len * p.dir : p.x, y2 = p.horiz ? p.y : p.y - p.len * p.dir;
-        var grad = ctx.createLinearGradient(x2, y2, p.x, p.y);
-        var c = p.gold ? '255,201,60' : '127,176,255';
-        grad.addColorStop(0, 'rgba(' + c + ',0)'); grad.addColorStop(1, 'rgba(' + c + ',0.9)');
-        ctx.strokeStyle = grad; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(x2 + 0.5, y2 + 0.5); ctx.lineTo(p.x + 0.5, p.y + 0.5); ctx.stroke();
-        ctx.fillStyle = 'rgba(' + c + ',1)';
-        ctx.beginPath(); ctx.arc(p.x + 0.5, p.y + 0.5, 1.8, 0, Math.PI * 2); ctx.fill();
-        return p.horiz ? p.x - p.len < W : (p.dir > 0 ? p.y - p.len < H : p.y + p.len > 0);
+    var rnd = function (a, b) { return a + Math.random() * (b - a); };
+    var spawn = function (anywhere) {
+      var x0 = A.left, x1 = Math.max(A.left + 40, A.cx - A.R * 1.1);
+      var y0 = A.mobile ? A.H * 0.04 : A.H * 0.08, y1 = A.mobile ? A.H * 0.56 : A.H * 0.92;
+      var tone = Math.random(), x, y, tries = 0;
+      do { x = anywhere ? rnd(x0, x1) : rnd(x0, x0 + (x1 - x0) * 0.45); y = rnd(y0, y1); tries++; }
+      while (A.text && tries < 30 && x > A.text.l && x < A.text.r && y > A.text.t && y < A.text.b);
+      A.bits.push({
+        x: x, y: y,
+        vx: rnd(18, 46), vy: rnd(-14, 14), a: rnd(0, Math.PI * 2), va: rnd(-1.6, 1.6),
+        r: rnd(3, 9), age: 0, c: tone < 0.16 ? '255,194,62' : tone < 0.6 ? '91,141,255' : '168,190,240',
+        p: [rnd(0, 1), rnd(0, 1), rnd(0, 1)]
       });
-      requestAnimationFrame(frame);
     };
-    size();
-    window.addEventListener('resize', size);
-    if (reduce) { drawGrid(); }
+    var tri = function (x, y, r, a, p) {
+      cx2.beginPath();
+      for (var i = 0; i < 3; i++) {
+        var ang = a + i * 2.094 + (p ? (p[i] - 0.5) * 0.9 : 0), rr = r * (p ? 0.7 + p[i] * 0.6 : 1);
+        var px = x + Math.cos(ang) * rr, py = y + Math.sin(ang) * rr;
+        i ? cx2.lineTo(px, py) : cx2.moveTo(px, py);
+      }
+      cx2.closePath(); cx2.fill();
+    };
+    var drawMark = function () {
+      FACETS.forEach(function (f) {
+        var pts = f[1];
+        cx2.fillStyle = f[0];
+        cx2.beginPath();
+        for (var i = 0; i < pts.length; i += 2) {
+          var x = A.cx + (pts[i] - 252) * A.k, y = A.cy + (pts[i + 1] - 255) * A.k;
+          i ? cx2.lineTo(x, y) : cx2.moveTo(x, y);
+        }
+        cx2.closePath(); cx2.fill();
+      });
+      if (A.glow > 0.01) {
+        // грань светлеет, когда в знак вошли новые части
+        cx2.globalAlpha = Math.min(0.35, A.glow * 0.12);
+        cx2.fillStyle = '#FFFFFF';
+        var pts2 = FACETS[3][1];
+        cx2.beginPath();
+        for (var j = 0; j < pts2.length; j += 2) {
+          var gx = A.cx + (pts2[j] - 252) * A.k, gy = A.cy + (pts2[j + 1] - 255) * A.k;
+          j ? cx2.lineTo(gx, gy) : cx2.moveTo(gx, gy);
+        }
+        cx2.closePath(); cx2.fill();
+        cx2.globalAlpha = 1;
+      }
+    };
+    // ровные ряды справа от знака: одинаковые грани с одним шагом, как на конвейере
+    var drawRows = function () {
+      var lanes = A.mobile ? 3 : 5, gap = Math.max(26, A.R * 0.3), sp = 54, size = Math.max(4.5, A.R * 0.04);
+      var x0 = A.cx + A.R * 0.98, laneGap = A.R * 0.2;
+      for (var l = 0; l < lanes; l++) {
+        var y = A.cy + (l - (lanes - 1) / 2) * laneGap;
+        var off = (A.t * sp + l * gap * 0.5) % gap;
+        cx2.fillStyle = l === (lanes - 1) / 2 ? GOLD : '#5B8DFF';
+        for (var x = x0 + off; x < A.W + 10; x += gap) {
+          var fade = Math.min(1, (A.W - x) / (A.W * 0.22), (x - x0) / (A.R * 0.35));
+          cx2.globalAlpha = Math.max(0, fade) * 0.95;
+          tri(x, y, size, 0, null);
+        }
+      }
+      cx2.globalAlpha = 1;
+    };
+    var step = function (dt) {
+      var want = A.mobile ? 34 : 70;
+      while (A.bits.length < want) spawn(false);
+      A.bits = A.bits.filter(function (b) {
+        b.age += dt;
+        var d = Math.max(0, Math.min(1, 1 - (A.cx - b.x) / (A.cx * 0.9)));
+        b.vy += (A.cy - b.y) * 1.6 * d * d * dt;
+        b.vy *= 1 - 0.6 * d * dt;
+        b.vx += 26 * d * dt;
+        b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt * (1 - d * 0.7);
+        var dx = b.x - A.cx, dy = b.y - A.cy;
+        if (dx > -A.R * 0.95 && Math.abs(dy) < A.R * 0.8) { A.glow += 1; return false; }
+        return b.x < A.W && b.y > -40 && b.y < A.H + 40;
+      });
+      A.glow *= Math.pow(0.04, dt);
+    };
+    var draw = function () {
+      cx2.clearRect(0, 0, A.W, A.H);
+      drawRows();
+      A.bits.forEach(function (b) {
+        var fadeIn = Math.min(1, b.age / 1.2);
+        var near = Math.max(0, Math.min(1, (A.cx - A.R - b.x) / (A.R * 0.6)));
+        cx2.globalAlpha = fadeIn * (0.45 + 0.45 * Math.min(1, b.age / 3)) * (0.25 + 0.75 * near);
+        cx2.fillStyle = 'rgb(' + b.c + ')';
+        tri(b.x, b.y, b.r, b.a, b.p);
+      });
+      cx2.globalAlpha = 1;
+      drawMark();
+    };
+    var loop = function (now) {
+      if (!A.on) return;
+      var dt = Math.min(0.05, (now - (A.last || now)) / 1000); A.last = now;
+      A.t += dt; step(dt); draw();
+      requestAnimationFrame(loop);
+    };
+    layout();
+    for (var n = 0; n < (A.mobile ? 34 : 70); n++) spawn(true);
+    window.addEventListener('resize', function () { layout(); if (reduce) draw(); });
+    if (reduce) { A.t = 0.4; draw(); }
     else {
-      for (var s0 = 0; s0 < 6; s0++) { spawn(); packets[s0].horiz ? (packets[s0].x = Math.random() * W) : (packets[s0].y = Math.random() * H); }
-      requestAnimationFrame(frame);
+      requestAnimationFrame(loop);
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (es) {
           var vis = es[0].isIntersecting;
-          if (vis && !running) { running = true; last = 0; requestAnimationFrame(frame); }
-          running = vis;
-        }).observe(flow);
+          if (vis && !A.on) { A.on = true; A.last = 0; requestAnimationFrame(loop); }
+          A.on = vis;
+        }).observe(art);
       }
-      document.addEventListener('visibilitychange', function () { if (!document.hidden && running) { last = 0; } });
     }
   }
 
