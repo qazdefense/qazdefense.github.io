@@ -2,16 +2,35 @@
 <% var dm = {}; directions.forEach(function (x) { dm[x.slug] = x; }); %>
 
 <section class="s s-hero slide" id="start" data-slide="Главное" data-tone="dark">
+  <canvas class="hero-flow" data-hero-flow aria-hidden="true"></canvas>
   <div class="container s-inner hero-grid">
     <div class="hero-copy">
-      <h1>Автоматизация учёта, продаж и&nbsp;рутинных процессов</h1>
-      <p class="hero-sub">Учёт, ИТ-инфраструктура, сайты и ИИ-агенты. Одна команда.</p>
+      <h1>Берем на себя учет, серверы и&nbsp;автоматизацию вашего бизнеса</h1>
+      <p class="hero-sub">Одна команда отвечает за 1С, оборудование, сайты и ИИ-агентов. Работаем по всему Казахстану, срок и цену фиксируем в ТЗ.</p>
       <div class="hero-cta">
         <a class="btn btn-cta btn-lg" href="/contacts#form">Обсудить задачу <%- include('partials/icon', { name: 'arrow' }) %></a>
+        <a class="hero-more" href="#directions">Что мы делаем</a>
       </div>
+      <ul class="hero-dirs" aria-label="Направления">
+        <% heroDirs.forEach(function (d) { %>
+          <li><a href="<%= d.href %>"><span class="hd-ico"><%- include('partials/icon', { name: d.icon }) %></span><%= d.name %></a></li>
+        <% }) %>
+      </ul>
     </div>
     <div class="hero-visual">
       <%- include('partials/dash') %>
+      <div class="feed" data-feed>
+        <div class="feed-head"><strong>Сейчас в работе</strong><span>пример</span></div>
+        <ol class="feed-list" aria-live="off">
+          <% heroFeed.forEach(function (f, i) { %>
+            <li class="feed-item fd-<%= f.dir %>" <%- i > 3 ? 'hidden' : '' %>>
+              <span class="fi-ico"><%- include('partials/icon', { name: f.icon }) %></span>
+              <span class="fi-text"><%= f.text %></span>
+              <span class="fi-meta"><b><%= f.tag %></b><%= f.meta %></span>
+            </li>
+          <% }) %>
+        </ol>
+      </div>
     </div>
   </div>
 </section>

@@ -44,7 +44,7 @@
   // Вкладки (направления, отрасли, панель владельца)
   document.querySelectorAll('[data-tabs]').forEach(function (root) {
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
-    var select = function (tab, focus) {
+    var select = function (tab, focus, quiet) {
       tabs.forEach(function (t) {
         var on = t === tab;
         t.setAttribute('aria-selected', String(on));
@@ -53,12 +53,12 @@
       });
       if (focus) tab.focus();
       countUp(document.getElementById(tab.getAttribute('aria-controls')));
-      if (tab.scrollIntoView && window.matchMedia('(max-width: 960px)').matches) {
+      if (!quiet && tab.scrollIntoView && window.matchMedia('(max-width: 960px)').matches) {
         tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
       }
     };
     tabs.forEach(function (tab, i) {
-      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('click', function (e) { select(tab, false, !e.isTrusted); });
       tab.addEventListener('keydown', function (e) {
         var next = null;
         if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
@@ -132,17 +132,111 @@
     window.addEventListener('resize', update);
   }
 
-  // Лента автоматизации на первом экране: новые события появляются сверху
-  var feedList = document.querySelector('[data-feed] ul');
+  // Первый экран: лента «Сейчас в работе», автопереключение панели владельца и потоки данных по сетке
+  var feedList = document.querySelector('[data-feed] .feed-list');
   if (feedList && !reduce) {
+    var shownMax = 4;
     setInterval(function () {
       if (document.hidden) return;
-      var last = feedList.lastElementChild;
-      feedList.insertBefore(last, feedList.firstElementChild);
-      last.classList.remove('is-new');
-      void last.offsetWidth;
-      last.classList.add('is-new');
-    }, 3200);
+      var items = feedList.children;
+      var next = null;
+      for (var k = 0; k < items.length; k++) if (items[k].hidden) { next = items[k]; break; }
+      if (!next) return;
+      feedList.insertBefore(next, feedList.firstElementChild);
+      next.hidden = false;
+      next.classList.remove('is-new'); void next.offsetWidth; next.classList.add('is-new');
+      var vis = Array.prototype.filter.call(feedList.children, function (li) { return !li.hidden; });
+      vis.slice(shownMax).forEach(function (li) { li.hidden = true; li.classList.remove('is-new'); feedList.appendChild(li); });
+    }, 2800);
+  }
+
+  var heroDash = document.querySelector('.s-hero [data-tabs]');
+  if (heroDash && !reduce) {
+    var htabs = Array.prototype.slice.call(heroDash.querySelectorAll('[role="tab"]'));
+    var TAB_MS = 5200, stopped = false, timer = null;
+    heroDash.style.setProperty('--tab-ms', TAB_MS + 'ms');
+    var arm = function () {
+      htabs.forEach(function (t) { t.classList.toggle('is-auto', !stopped && t.getAttribute('aria-selected') === 'true'); });
+      clearTimeout(timer);
+      if (stopped) return;
+      timer = setTimeout(function () {
+        if (document.hidden) { arm(); return; }
+        var i = htabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+        htabs[(i + 1) % htabs.length].click();
+      }, TAB_MS);
+    };
+    htabs.forEach(function (t) {
+      t.addEventListener('click', function (e) { if (e.isTrusted) stopped = true; arm(); });
+      t.addEventListener('keydown', function () { stopped = true; arm(); });
+    });
+    arm();
+  }
+
+  var flow = document.querySelector('[data-hero-flow]');
+  if (flow && flow.getContext) {
+    var ctx = flow.getContext('2d'), CELL = 56, W = 0, H = 0, dpr = 1, packets = [], running = true, last = 0;
+    var size = function () {
+      var r = flow.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      flow.width = Math.round(W * dpr); flow.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    // Пакет данных бежит по линии сетки к панели справа и гаснет
+    var spawn = function () {
+      var horiz = Math.random() < 0.65;
+      var p = { horiz: horiz, t: 0, speed: 90 + Math.random() * 110, len: 70 + Math.random() * 90, gold: Math.random() < 0.18 };
+      if (horiz) { p.y = Math.round((H * (0.1 + Math.random() * 0.8)) / CELL) * CELL; p.x = -p.len; p.dir = 1; }
+      else { p.x = Math.round((W * (0.45 + Math.random() * 0.5)) / CELL) * CELL; p.dir = Math.random() < 0.5 ? 1 : -1; p.y = p.dir > 0 ? -p.len : H + p.len; }
+      packets.push(p);
+    };
+    var drawGrid = function () {
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineWidth = 1;
+      var g = ctx.createRadialGradient(W * 0.7, H * 0.45, 0, W * 0.7, H * 0.45, Math.max(W, H) * 0.7);
+      g.addColorStop(0, 'rgba(122,162,255,0.13)'); g.addColorStop(1, 'rgba(122,162,255,0.02)');
+      ctx.strokeStyle = g;
+      ctx.beginPath();
+      for (var x = 0.5; x < W; x += CELL) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+      for (var y = 0.5; y < H; y += CELL) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+      ctx.stroke();
+    };
+    var frame = function (now) {
+      if (!running) return;
+      var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+      drawGrid();
+      if (packets.length < (W < 700 ? 5 : 11) && Math.random() < 0.06) spawn();
+      packets = packets.filter(function (p) {
+        p.t += dt;
+        var d = p.speed * dt * p.dir;
+        if (p.horiz) p.x += d; else p.y += d;
+        var x2 = p.horiz ? p.x - p.len * p.dir : p.x, y2 = p.horiz ? p.y : p.y - p.len * p.dir;
+        var grad = ctx.createLinearGradient(x2, y2, p.x, p.y);
+        var c = p.gold ? '255,201,60' : '127,176,255';
+        grad.addColorStop(0, 'rgba(' + c + ',0)'); grad.addColorStop(1, 'rgba(' + c + ',0.9)');
+        ctx.strokeStyle = grad; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(x2 + 0.5, y2 + 0.5); ctx.lineTo(p.x + 0.5, p.y + 0.5); ctx.stroke();
+        ctx.fillStyle = 'rgba(' + c + ',1)';
+        ctx.beginPath(); ctx.arc(p.x + 0.5, p.y + 0.5, 1.8, 0, Math.PI * 2); ctx.fill();
+        return p.horiz ? p.x - p.len < W : (p.dir > 0 ? p.y - p.len < H : p.y + p.len > 0);
+      });
+      requestAnimationFrame(frame);
+    };
+    size();
+    window.addEventListener('resize', size);
+    if (reduce) { drawGrid(); }
+    else {
+      for (var s0 = 0; s0 < 6; s0++) { spawn(); packets[s0].horiz ? (packets[s0].x = Math.random() * W) : (packets[s0].y = Math.random() * H); }
+      requestAnimationFrame(frame);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          var vis = es[0].isIntersecting;
+          if (vis && !running) { running = true; last = 0; requestAnimationFrame(frame); }
+          running = vis;
+        }).observe(flow);
+      }
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && running) { last = 0; } });
+    }
   }
 
   // Просмотр картинок кейса
