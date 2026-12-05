@@ -155,24 +155,45 @@
       A.out = L(453, 172);
       var hd = document.querySelector('.site-header');
       A.top = hd ? Math.max(0, hd.getBoundingClientRect().bottom - r.top + 10) : 0;
-      // текст как овал, который поток обтекает
-      var box = document.querySelector('.s-hero .hero-copy'), h1 = document.querySelector('.s-hero h1');
-      A.ob = null;
-      if (box) {
-        var br = box.getBoundingClientRect(), hr = h1 ? h1.getBoundingClientRect() : br;
-        var l = br.left - r.left, rr = hr.right - r.left, t = br.top - r.top, bt = br.bottom - r.top;
-        A.ob = { x: (l + rr) / 2, y: (t + bt) / 2, a: (rr - l) / 2 + 60, b: (bt - t) / 2 + 70 };
+      // препятствия: каждая строка заголовка и кнопка отдельно, поток идет вплотную и между ними
+      A.obs = [];
+      var h1 = document.querySelector('.s-hero h1'), cta = document.querySelector('.s-hero .hero-cta .btn');
+      var add = function (q, pad) { A.obs.push({ x: (q.left + q.right) / 2 - r.left, y: (q.top + q.bottom) / 2 - r.top, hw: (q.right - q.left) / 2 + pad, hh: (q.bottom - q.top) / 2 + pad }); };
+      if (h1) {
+        var rg = document.createRange(); rg.selectNodeContents(h1);
+        var rs = Array.prototype.slice.call(rg.getClientRects()).filter(function (q) { return q.width > 20; });
+        // строки одной высоты объединяем по вертикали
+        var lines = [];
+        rs.forEach(function (q) {
+          var ln = lines.filter(function (z) { return Math.abs(z.top - q.top) < q.height * 0.5; })[0];
+          if (ln) { ln.left = Math.min(ln.left, q.left); ln.right = Math.max(ln.right, q.right); ln.bottom = Math.max(ln.bottom, q.bottom); }
+          else lines.push({ left: q.left, right: q.right, top: q.top, bottom: q.bottom });
+        });
+        lines.forEach(function (q) { add(q, 14); });
+        // общий блок по самой короткой строке закрывает щели между строками слева
+        if (lines.length > 1) add({ left: Math.min.apply(null, lines.map(function (q) { return q.left; })), right: Math.min.apply(null, lines.map(function (q) { return q.right; })),
+          top: Math.min.apply(null, lines.map(function (q) { return q.top; })), bottom: Math.max.apply(null, lines.map(function (q) { return q.bottom; })) }, 14);
       }
+      if (cta) add(cta.getBoundingClientRect(), 14);
+      // середина текстового блока: выше нее обходят сверху, ниже снизу
+      A.tcy = A.obs.length ? (Math.min.apply(null, A.obs.map(function (o) { return o.y - o.hh; })) + Math.max.apply(null, A.obs.map(function (o) { return o.y + o.hh; }))) / 2 : A.H / 2;
     };
     // точка на левой стороне знака по доле 0..1 сверху вниз
     var mouthAt = function (u) {
       var m = MOUTH, seg = u < 0.3 ? 0 : 1, f = seg ? (u - 0.3) / 0.7 : u / 0.3;
       return [m[seg][0] + (m[seg + 1][0] - m[seg][0]) * f, m[seg][1] + (m[seg + 1][1] - m[seg][1]) * f];
     };
-    var inOb = function (x, y, grow) {
-      var o = A.ob; if (!o) return false;
-      var u = (x - o.x) / (o.a * grow), w = (y - o.y) / (o.b * grow); return u * u + w * w < 1;
+    // расстояние до края скругленного прямоугольника (меньше нуля внутри)
+    var sdf = function (o, x, y) {
+      var rad = 18, qx = Math.abs(x - o.x) - o.hw + rad, qy = Math.abs(y - o.y) - o.hh + rad;
+      return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - rad;
     };
+    var near = function (x, y) {
+      var best = null, bd = 1e9;
+      (A.obs || []).forEach(function (o) { var d = sdf(o, x, y); if (d < bd) { bd = d; best = o; } });
+      return best ? { o: best, d: bd } : null;
+    };
+    var inOb = function (x, y) { var n = near(x, y); return n && n.d < 10; };
     var spawn = function (anywhere) {
       var x, y, n = 0, xr = A.cx - A.R * 1.3;
       do {
@@ -183,7 +204,7 @@
         else if (e < 0.85 || A.mobile) { x = rnd(0, A.W * 0.32); y = A.top - 4; }
         else { x = rnd(0, A.W * 0.32); y = A.H + 10; }
         n++;
-      } while (n < 30 && inOb(x, y, 1.05));
+      } while (n < 30 && inOb(x, y));
       // куда войдет: чем выше пришла грань, тем выше точка входа, поэтому линии не перехлестываются
       var yn = (y - A.top) / (A.H - A.top);
       var u = Math.max(0.04, Math.min(0.96, 0.45 + (yn - 0.5) * 0.75 + rnd(-0.14, 0.14)));
@@ -195,24 +216,24 @@
     var field = function (b) {
       var tg = L.apply(null, mouthAt(b.u)); b.tx = tg[0]; b.ty = tg[1]; var dx = tg[0] - b.x, dy = tg[1] - b.y, d = Math.hypot(dx, dy) || 1;
       var sp = Math.min(650, 60 + 9000 / (d + 50));
-      var vx = dx / d * sp, vy = dy / d * sp, o = A.ob;
-      if (o) {
-        var u = (b.x - o.x) / o.a, w = (b.y - o.y) / o.b, rr = Math.hypot(u, w);
-        var nx = u / o.a, ny = w / o.b, nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
-        var vn = vx * nx + vy * ny;
-        // обход включается только у тех, кто летит на текст
-        // правее текста обход выключен: там грань уже у знака
-        if (rr < 1.7 && vn < 0 && u < 1) {
-          var s = Math.max(0, Math.min(1, (1.7 - rr) / 0.6, (1 - u) / 0.15));
+      var vx = dx / d * sp, vy = dy / d * sp, nb = near(b.x, b.y), zone = 46;
+      if (nb && nb.d < zone) {
+        // нормаль к ближайшему краю
+        var o = nb.o, e = 1.5;
+        var nx = sdf(o, b.x + e, b.y) - sdf(o, b.x - e, b.y), ny = sdf(o, b.x, b.y + e) - sdf(o, b.x, b.y - e), nl = Math.hypot(nx, ny) || 1;
+        nx /= nl; ny /= nl;
+        var s = Math.max(0, Math.min(1, 1 - nb.d / zone)), vn = vx * nx + vy * ny;
+        if (vn < 0) {
+          // убираем движение в текст и пускаем вдоль края в ту сторону, куда ближе к знаку
           vx -= nx * vn * s; vy -= ny * vn * s;
-          // вдоль края текста: обходит сверху, если подошла выше середины, иначе снизу
-          if (!b.side) b.side = w < 0 ? -1 : 1;
-          // касательная к краю текста, всегда в сторону знака; у левого края выбираем верх или низ
-          var tx = -ny, ty = nx; if (tx < 0) { tx = -tx; ty = -ty; }
-          if (tx < 0.35) ty = Math.abs(ty) * b.side;
-          vx += tx * sp * 0.9 * s; vy += ty * sp * 0.9 * s;
-          if (rr < 1) { vx += nx * 400 * (1 - rr); vy += ny * 400 * (1 - rr); }
-        } else b.side = 0;
+          var tx = -ny, ty = nx, dot = (tx * dx + ty * dy) / d;
+          // упершись в левый край, грань один раз выбирает: обойти сверху или снизу
+          if (Math.abs(dot) < 0.5) { if (!b.side) b.side = b.y < A.tcy ? -1 : 1; if (ty * b.side < 0) { tx = -tx; ty = -ty; } }
+          else if (dot < 0) { tx = -tx; ty = -ty; }
+          // у самого края грань идет вдоль него, дальше от края поворачивает к знаку
+          vx += (tx * sp - vx) * s; vy += (ty * sp - vy) * s;
+        }
+        if (nb.d < 0) { vx += nx * 300; vy += ny * 300; }
       }
       return [vx, vy, d];
     };
@@ -240,14 +261,14 @@
       }
     };
     var drawRows = function () {
-      var lanes = A.mobile ? 6 : 9, gap = Math.max(26, A.R * 0.3), size = Math.max(4.5, A.R * 0.042);
+      var lanes = 7, gap = Math.max(26, A.R * 0.3), size = Math.max(4.5, A.R * 0.042);
       A.flow = (A.flow || 0) + (40 + Math.min(30, A.glow * 2)) * (A.dt || 0);
       for (var l = 0; l < lanes; l++) {
         // ряды выходят из правой стороны знака (верх 100, низ 380 в координатах знака)
-        var ly = 100 + (380 - 100) * l / (lanes - 1);
+        var ly = 140 + (360 - 140) * l / (lanes - 1);
         var lx = ly < 172 ? 398 + (453 - 398) * (ly - 80) / 92 : 453 - (453 - 303) * (ly - 172) / 258;
         var p0 = L(lx, ly), y = p0[1], x0 = p0[0] + 12, off = (A.flow + l * gap * 0.37) % gap;
-        g.fillStyle = l === Math.floor(lanes / 2) ? GOLD : '#5B8DFF';
+        g.fillStyle = l >= 2 && l <= 4 ? GOLD : '#5B8DFF';
         for (var x = x0 + off; x < A.W + 10; x += gap) {
           g.globalAlpha = Math.max(0, Math.min(1, (A.W - x) / (A.W * 0.2), (x - x0) / (A.R * 0.3)));
           g.save(); g.translate(x, y); tri(size, 0, null); g.restore();
