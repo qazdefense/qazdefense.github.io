@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Главная страница: справка программы «Домовой»</title>
+<meta name="description" content="Главная показывает состояние всех баз на одном экране.">
+<meta name="theme-color" content="#1F5FD1">
+<link rel="icon" href="../assets/mark.svg?v=3" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=q5">
+<link rel="stylesheet" href="../assets/help.css?v=mx8qy0s8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="help-page">
+
+<div class="band rm-head hp-head">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand wordmark" href="../" aria-label="Домовой, на главную"><img src="../assets/mark-w.svg?v=3" alt="" width="30" height="30"><span>Домовой</span></a>
+      <nav class="nav" aria-label="Разделы">
+        <a class="opt" href="../">Главная</a>
+        <a class="opt" href="./" aria-current="page">Справка</a>
+        <a class="opt" href="../roadmap.html">Дорожная карта</a>
+        <a class="opt qd-link" href="/">QazDefense</a>
+        <button type="button" id="theme" class="theme-btn" aria-label="Светлая или темная тема"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-sun"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><path class="ic-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap"><p class="hp-crumb"><a href="./">Справка</a><span aria-hidden="true">/</span>Контроль</p><h1>Главная страница</h1></div>
+</div>
+
+<main class="wrap hp-grid">
+<nav class="hp-toc" aria-label="Оглавление">
+  <details class="hp-toc-box" open>
+    <summary>Оглавление</summary>
+    <div class="hp-part"><p><span class="hp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M10.2 8.8l5 3.2-5 3.2z"/></g></svg></span>Начало работы</p><ul><li><a href="intro.html">Назначение программы</a></li><li><a href="install.html">Установка</a></li><li><a href="setup.html">Первоначальная настройка</a></li><li><a href="bases.html">Список баз</a></li></ul></div>
+    <div class="hp-part"><p><span class="hp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.5" rx="6.5" ry="2.5"/><path d="M5.5 6.5v11c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-11M5.5 12c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5"/></g></svg></span>Работа с базами</p><ul><li><a href="menu.html">Меню базы</a></li><li><a href="update.html">Обновление до последнего релиза</a></li><li><a href="repo.html">Обновление из хранилища</a></li><li><a href="run.html">Запуск для нескольких баз</a></li><li><a href="sched.html">Расписание</a></li><li><a href="open1c.html">Запуск 1С из программы «Домовой»</a></li></ul></div>
+    <div class="hp-part"><p><span class="hp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="4" rx="1"/><path d="M5.5 9v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9M10 13h4"/></g></svg></span>Резервные копии</p><ul><li><a href="backup.html">Резервные копии</a></li><li><a href="dbcopy.html">Копия серверной базы средствами СУБД</a></li><li><a href="restore.html">Восстановление из копии</a></li><li><a href="cloud.html">Копии в облаке</a></li></ul></div>
+    <div class="hp-part cur"><p><span class="hp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h4l2-5 4 10 2-5h5"/></g></svg></span>Контроль</p><ul><li><a href="home.html" aria-current="page">Главная страница</a></li><li><a href="reports.html">Отчеты</a></li><li><a href="winsvc.html">Службы Windows</a></li><li><a href="users1c.html">Пользователи 1С</a></li><li><a href="notify.html">Уведомления</a></li></ul></div>
+    <div class="hp-part"><p><span class="hp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3 19.5h18z"/><path d="M12 10v4.5M12 17.2v.1"/></g></svg></span>Ошибки и их причины</p><ul><li><a href="err-login.html">Не удалось войти в базу</a></li><li><a href="err-compat.html">Хранение расширений не поддерживается</a></li><li><a href="err-busy.html">В базе работают пользователи</a></li><li><a href="err-modified.html">Конфигурация изменена</a></li><li><a href="err-platform.html">Не найдена платформа 1С</a></li><li><a href="err-its.html">Портал 1С не отдал файлы</a></li><li><a href="err-space.html">Мало места для копии</a></li><li><a href="err-cloud.html">Копия не ушла в облако</a></li></ul></div>
+    <div class="hp-part"><p><span class="hp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h9M18 7h1M5 17h1M10 17h9"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></g></svg></span>Программа</p><ul><li><a href="cli.html">Командная строка</a></li><li><a href="settings.html">Настройки</a></li><li><a href="users.html">Пользователи и права</a></li><li><a href="move.html">Перенос на другой компьютер</a></li><li><a href="diag.html">Диагностические сведения</a></li></ul></div>
+  </details>
+</nav>
+<div class="hp-main">
+<div class="hp-search" role="search">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></g></svg>
+  <input type="search" id="hq" placeholder="Поиск по справке" autocomplete="off" aria-label="Поиск по справке" aria-controls="hres">
+  <kbd>/</kbd>
+  <div class="hp-res" id="hres" role="listbox" hidden></div>
+</div>
+<div class="hp-prog" aria-hidden="true"><i></i></div>
+<article class="hart">
+
+<p>Главная показывает состояние всех баз на одном экране. Отсюда ничего не запускается: плитки и кнопки «Показать» открывают вкладку «Базы», где нужные базы уже отмечены.</p>
+<figure class="hfig"><div class="hshot">
+<img class="hl" src="img/main.png" alt="Главная страница" loading="lazy"><img class="hd" src="img/main-dark.png" alt="Главная страница" loading="lazy">
+<span class="hmk" style="left:4.6%;top:2%" aria-hidden="true">1</span><span class="hmk" style="left:42.5%;top:4.2%" aria-hidden="true">2</span><span class="hmk" style="left:86%;top:4.2%" aria-hidden="true">3</span><span class="hmk" style="left:2.1%;top:23%" aria-hidden="true">4</span><span class="hmk" style="left:2.1%;top:39.7%" aria-hidden="true">5</span><span class="hmk" style="left:35.2%;top:39.7%" aria-hidden="true">6</span><span class="hmk" style="left:35.2%;top:58.3%" aria-hidden="true">7</span><span class="hmk" style="left:66.7%;top:39.7%" aria-hidden="true">8</span><span class="hmk" style="left:66.7%;top:60.6%" aria-hidden="true">9</span><span class="hmk" style="left:66.7%;top:82.3%" aria-hidden="true">10</span></div>
+<figcaption>Главная страница</figcaption><ol class="hlegend"><li>Знак программы «Домовой»: возврат на главную</li><li>Вкладки разделов</li><li>Настройки, справка и профиль</li><li>Плитки: в порядке, с ошибкой, отстают от релиза, без копии</li><li>Что требует внимания</li><li>Что выполняется сейчас</li><li>Задания на ближайшие сутки</li><li>Запуски за 14 дней</li><li>Резервные копии: когда сделана последняя</li><li>Диски</li></ol></figure>
+<p>Номера на снимке совпадают с номерами разделов ниже. Значок «?» у каждого блока коротко объясняет, что в нем.</p>
+
+<h3><span class="hno">4</span>Плитки</h3>
+<figure class="hcrop"><div class="hshot" style="max-width:1236px">
+<img class="hl" src="img/home-tiles.png" alt="Плитки вверху главной" loading="lazy"><img class="hd" src="img/home-tiles-dark.png" alt="Плитки вверху главной" loading="lazy"></div>
+<figcaption>Плитки вверху главной</figcaption></figure>
+<table class="htbl"><thead><tr><th>Плитка</th><th>Что считает</th></tr></thead><tbody>
+<tr><td>В порядке</td><td>Базы, у которых последний запуск прошел без ошибок</td></tr>
+<tr><td>С ошибкой</td><td>Базы, у которых последний запуск закончился ошибкой</td></tr>
+<tr><td>Отстают от релиза</td><td>Базы, для которых на портале 1С есть релиз новее</td></tr>
+<tr><td>Без копии</td><td>Базы без резервной копии за 7 дней</td></tr>
+</tbody></table>
+<table class="htbl"><thead><tr><th>Цвет плитки</th><th>Что значит</th></tr></thead><tbody>
+<tr><td>Зеленый</td><td>Все в порядке</td></tr>
+<tr><td>Светло-красный</td><td>Требует внимания</td></tr>
+<tr><td>Красный</td><td>Ошибка. Плитка копий красная, если хотя бы у одной базы копии нет совсем</td></tr>
+<tr><td>Серый</td><td>Считать нечего</td></tr>
+</tbody></table>
+
+<h3><span class="hno">5</span>Требуют внимания</h3>
+<figure class="hcrop"><div class="hshot" style="max-width:427px">
+<img class="hl" src="img/home-att.png" alt="Блок «Требуют внимания»" loading="lazy"><img class="hd" src="img/home-att-dark.png" alt="Блок «Требуют внимания»" loading="lazy"></div>
+<figcaption>Блок «Требуют внимания»</figcaption></figure>
+<p>Здесь собрано то, с чем надо разобраться:</p>
+<ul>
+<li>ошибки последних запусков;</li>
+<li>базы без резервной копии за 7 дней;</li>
+<li>мало места на диске;</li>
+<li>резкий рост размера базы;</li>
+<li>пропущенные копии СУБД;</li>
+<li>новая версия программы «Домовой».</li>
+</ul>
+<p>«Показать» открывает вкладку «Базы» с отмеченными базами.</p>
+
+<h3><span class="hno">6</span>Выполняется</h3>
+<figure class="hcrop"><div class="hshot" style="max-width:407px">
+<img class="hl" src="img/home-live.png" alt="Блок «Выполняется»" loading="lazy"><img class="hd" src="img/home-live-dark.png" alt="Блок «Выполняется»" loading="lazy"></div>
+<figcaption>Блок «Выполняется»</figcaption></figure>
+<p>Запуски, которые идут сейчас, и очередь. При запуске в несколько потоков здесь строка на каждый поток.</p>
+
+<h3><span class="hno">7</span>Ближайшие сутки</h3>
+<figure class="hcrop"><div class="hshot" style="max-width:407px">
+<img class="hl" src="img/home-line.png" alt="Блок «Ближайшие сутки»" loading="lazy"><img class="hd" src="img/home-line-dark.png" alt="Блок «Ближайшие сутки»" loading="lazy"></div>
+<figcaption>Блок «Ближайшие сутки»</figcaption></figure>
+<ul>
+<li>Шкала на 24 часа вперед, полночь отмечена чертой.</li>
+<li>Номера на шкале: задания расписания. Под шкалой время и название каждого.</li>
+<li>Заштрихованная часть: рабочее время, в него задания не запускаются.</li>
+</ul>
+
+<h3>Новые релизы</h3>
+<figure class="hcrop"><div class="hshot" style="max-width:407px">
+<img class="hl" src="img/home-rel.png" alt="Блок «Новые релизы»" loading="lazy"><img class="hd" src="img/home-rel-dark.png" alt="Блок «Новые релизы»" loading="lazy"></div>
+<figcaption>Блок «Новые релизы»</figcaption></figure>
+<ul>
+<li>Конфигурации, для которых на портале 1С вышел релиз новее, чем в базах.</li>
+<li>Портал проверяется сам раз в 6 часов. Кнопка со стрелкой в заголовке проверяет сразу.</li>
+<li>Нужен логин портала ИТС.</li>
+<li>На невысоком экране блока нет. Число отстающих баз видно на светло-красной плитке.</li>
+</ul>
+
+<h3><span class="hno">8</span>Последние 14 дней</h3>
+<figure class="hcrop"><div class="hshot" style="max-width:407px">
+<img class="hl" src="img/home-days.png" alt="Блок «Последние 14 дней»" loading="lazy"><img class="hd" src="img/home-days-dark.png" alt="Блок «Последние 14 дней»" loading="lazy"></div>
+<figcaption>Блок «Последние 14 дней»</figcaption></figure>
+<ul>
+<li>Столбик на каждый день: зеленым готовые запуски, красным с ошибкой.</li>
+<li>Щелчок по дню открывает отчеты за этот день.</li>
+</ul>
+
+<h3><span class="hno">9</span>Резервные копии</h3>
+<figure class="hcrop"><div class="hshot" style="max-width:407px">
+<img class="hl" src="img/home-bk.png" alt="Блок «Резервные копии»" loading="lazy"><img class="hd" src="img/home-bk-dark.png" alt="Блок «Резервные копии»" loading="lazy"></div>
+<figcaption>Блок «Резервные копии»</figcaption></figure>
+<table class="htbl"><thead><tr><th>Цвет</th><th>Последняя копия</th></tr></thead><tbody>
+<tr><td>Зеленый</td><td>За последние сутки</td></tr>
+<tr><td>Светло-зеленый</td><td>От 1 до 7 дней назад, это еще норма</td></tr>
+<tr><td>Светло-красный</td><td>Больше 7 дней назад</td></tr>
+<tr><td>Красный</td><td>Копий нет</td></tr>
+</tbody></table>
+<p>Базы, у которых в свойствах стоит «Следить за резервными копиями: не следить», сюда не входят. Их число показано строкой «Не отслеживаются».</p>
+
+<h3><span class="hno">10</span>Диски</h3>
+<figure class="hcrop"><div class="hshot" style="max-width:407px">
+<img class="hl" src="img/home-disk.png" alt="Блок «Диски»" loading="lazy"><img class="hd" src="img/home-disk-dark.png" alt="Блок «Диски»" loading="lazy"></div>
+<figcaption>Блок «Диски»</figcaption></figure>
+<ul>
+<li>Строка на каждый диск с базами и копиями. Сверху диски, где места меньше всего.</li>
+<li>Полоса светло-красная, когда места мало, и красная, когда свободно меньше 10%.</li>
+<li>Диски, которые не поместились, собраны в строку «и еще N дисков».</li>
+</ul>
+</article>
+<nav class="hpn" aria-label="Соседние статьи"><a class="pv" href="cloud.html"><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></g></svg></span><span class="ht"><small>Назад</small>Копии в облаке</span></a><a class="nx" href="reports.html"><span class="ht"><small>Дальше</small>Отчеты</span><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g></svg></span></a></nav>
+</div>
+</main>
+
+<nav class="tabbar" aria-label="Разделы">
+  <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></g></svg><span>Главная</span></a>
+  <a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/></g></svg><span>Справка</span></a>
+  <a href="../roadmap.html"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c3-6 11-2 14-9"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="6" r="2"/></g></svg><span>Карта</span></a>
+  <a href="/contacts#form"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></g></svg><span>Заявка</span></a>
+</nav>
+
+<footer>
+  <div class="wrap">
+    <span>© QazDefense 2026</span>
+  </div>
+</footer>
+
+<div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
+<button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script src="../assets/deck.js?v=2"></script>
+<script src="../assets/help.js?v=mx8qy0s8"></script>
+</body>
+</html>
