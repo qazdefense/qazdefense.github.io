@@ -250,8 +250,8 @@
       for (var i = 0; i < pts.length; i += 2) { var q = L(pts[i], pts[i + 1], sc); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }
       g.closePath(); g.fill();
     };
-    // середина знака: втянутые грани копятся, и срабатывает защита. Проем вспыхивает голубым щитом
-    // с яркой кромкой, от знака наружу расходится волна его формы. Удар двойной, второй слабее.
+    // середина знака: грань касается знака, и срабатывает защита. Проем вспыхивает голубым щитом
+    // с яркой кромкой, от знака наружу расходится волна его формы. Удар запускает сама грань в миг касания.
     var HOLLOW = [[125,152],[255,118],[385,152],[345,285],[255,378],[155,280]], HC = [253, 236];
     var OUTER = [[102,80],[398,80],[453,172],[303,430],[202,430],[52,172]], OC = [252, 255];
     var LANES = 7;
@@ -261,10 +261,9 @@
       g.closePath();
     };
     var drawSpin = function () {
-      if ((A.charge || 0) >= 6 && A.t - (A.lastBeat || 0) > 1.6) { A.lastBeat = A.t; A.charge = 0; A.sq += 3; }
       var since = A.t - (A.lastBeat || -9);
       g.globalCompositeOperation = 'lighter';
-      [[0, 1], [0.22, 0.6]].forEach(function (b) {
+      [[0, 1]].forEach(function (b) {
         var k = since - b[0];
         if (k < 0) return;
         // щит в проеме: быстро загорается и гаснет
@@ -329,8 +328,10 @@
         if (b.y < A.top) b.y += (A.top - b.y) * Math.min(1, 8 * dt);
         b.a += b.va * dt * Math.max(0.1, 1 - (1 - Math.min(1, f[2] / A.R)));
         b.d = f[2];
-        if (f[2] < 3) { A.charge = (A.charge || 0) + 1;
-          A.glow += 1; A.sq += 1; A.got = (A.got || 0) + 1; return false; }
+        if (f[2] < 3) {
+          // щит срабатывает в тот же миг, когда грань коснулась знака; между ударами знак не дергается
+          if (A.t - (A.lastBeat || -9) > 1.3) { A.lastBeat = A.t; A.sq = 5; A.glow = 8; }
+          A.got = (A.got || 0) + 1; return false; }
         if (b.age > 40) { A.lost = (A.lost || 0) + 1; return false; }
         return true;
       });
