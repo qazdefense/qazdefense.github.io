@@ -161,7 +161,7 @@
       if (box) {
         var br = box.getBoundingClientRect(), hr = h1 ? h1.getBoundingClientRect() : br;
         var l = br.left - r.left, rr = hr.right - r.left, t = br.top - r.top, bt = br.bottom - r.top;
-        A.ob = { x: (l + rr) / 2, y: (t + bt) / 2, a: (rr - l) / 2 + 36, b: (bt - t) / 2 + 40 };
+        A.ob = { x: (l + rr) / 2, y: (t + bt) / 2, a: (rr - l) / 2 + 60, b: (bt - t) / 2 + 70 };
       }
     };
     // точка на левой стороне знака по доле 0..1 сверху вниз
@@ -194,7 +194,7 @@
     // поле скоростей в точке: сток в знак плюс обтекание текста
     var field = function (b) {
       var tg = L.apply(null, mouthAt(b.u)); b.tx = tg[0]; b.ty = tg[1]; var dx = tg[0] - b.x, dy = tg[1] - b.y, d = Math.hypot(dx, dy) || 1;
-      var sp = Math.min(1300, 150 + 26000 / (d + 40));
+      var sp = Math.min(650, 60 + 9000 / (d + 50));
       var vx = dx / d * sp, vy = dy / d * sp, o = A.ob;
       if (o) {
         var u = (b.x - o.x) / o.a, w = (b.y - o.y) / o.b, rr = Math.hypot(u, w);
@@ -202,15 +202,15 @@
         var vn = vx * nx + vy * ny;
         // обход включается только у тех, кто летит на текст
         // правее текста обход выключен: там грань уже у знака
-        if (rr < 1.4 && vn < 0 && u < 1) {
-          var s = Math.max(0, Math.min(1, (1.4 - rr) / 0.4, (1 - u) / 0.15));
+        if (rr < 1.7 && vn < 0 && u < 1) {
+          var s = Math.max(0, Math.min(1, (1.7 - rr) / 0.6, (1 - u) / 0.15));
           vx -= nx * vn * s; vy -= ny * vn * s;
           // вдоль края текста: обходит сверху, если подошла выше середины, иначе снизу
           if (!b.side) b.side = w < 0 ? -1 : 1;
           // касательная к краю текста, всегда в сторону знака; у левого края выбираем верх или низ
           var tx = -ny, ty = nx; if (tx < 0) { tx = -tx; ty = -ty; }
           if (tx < 0.35) ty = Math.abs(ty) * b.side;
-          vx += tx * sp * 0.7 * s; vy += ty * sp * 0.7 * s;
+          vx += tx * sp * 0.9 * s; vy += ty * sp * 0.9 * s;
           if (rr < 1) { vx += nx * 400 * (1 - rr); vy += ny * 400 * (1 - rr); }
         } else b.side = 0;
       }
@@ -240,12 +240,14 @@
       }
     };
     var drawRows = function () {
-      var lanes = A.mobile ? 3 : 5, gap = Math.max(26, A.R * 0.3), size = Math.max(4.5, A.R * 0.042);
-      var x0 = A.out[0] + 10, laneGap = Math.max(14, A.R * 0.15);
-      A.flow = (A.flow || 0) + (60 + Math.min(50, A.glow * 4)) * (A.dt || 0);
+      var lanes = A.mobile ? 6 : 9, gap = Math.max(26, A.R * 0.3), size = Math.max(4.5, A.R * 0.042);
+      A.flow = (A.flow || 0) + (40 + Math.min(30, A.glow * 2)) * (A.dt || 0);
       for (var l = 0; l < lanes; l++) {
-        var y = A.out[1] + (l - (lanes - 1) / 2) * laneGap, off = (A.flow + l * gap * 0.5) % gap;
-        g.fillStyle = l === (lanes - 1) / 2 ? GOLD : '#5B8DFF';
+        // ряды выходят из правой стороны знака (верх 100, низ 380 в координатах знака)
+        var ly = 100 + (380 - 100) * l / (lanes - 1);
+        var lx = ly < 172 ? 398 + (453 - 398) * (ly - 80) / 92 : 453 - (453 - 303) * (ly - 172) / 258;
+        var p0 = L(lx, ly), y = p0[1], x0 = p0[0] + 12, off = (A.flow + l * gap * 0.37) % gap;
+        g.fillStyle = l === Math.floor(lanes / 2) ? GOLD : '#5B8DFF';
         for (var x = x0 + off; x < A.W + 10; x += gap) {
           g.globalAlpha = Math.max(0, Math.min(1, (A.W - x) / (A.W * 0.2), (x - x0) / (A.R * 0.3)));
           g.save(); g.translate(x, y); tri(size, 0, null); g.restore();
@@ -285,7 +287,7 @@
         // у знака грань вытягивается по ходу и сжимается: ее затягивает
         var c = b.d === undefined ? 1 : Math.max(0, Math.min(1, b.d / near));
         var len = 1 + (1 - c) * 1.8, thin = 0.25 + 0.75 * c;
-        if (v > 120) {
+        if (v > 90) {
           var tl = Math.min(80, v * 0.07);
           var grd = g.createLinearGradient(b.x, b.y, b.x - Math.cos(dir) * tl, b.y - Math.sin(dir) * tl);
           grd.addColorStop(0, b.c); grd.addColorStop(1, 'rgba(10,24,56,0)');
