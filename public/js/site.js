@@ -120,12 +120,12 @@
     window.addEventListener('resize', update);
   }
 
-  // Первый экран: знак компании работает как пылесос. Разрозненные грани летят со всех сторон,
-  // левый угол знака их втягивает, из правого угла выходят ровные ряды.
+  // Первый экран: знак компании работает как пылесос. Разрозненные грани летят слева, сверху и снизу,
+  // знак втягивает их всей площадью, справа из него выходит ровный поток.
   var art = document.querySelector('[data-hero-art]');
   if (art && art.getContext) {
     var g = art.getContext('2d');
-    // грани знака из /img/logo.svg, центр около (252, 255); вход: левый угол (52, 172), выход: правый (453, 172)
+    // грани знака из /img/logo.svg, центр около (252, 255); выход: правый угол (453, 172)
     var BLUE = '#1A5CF0', GOLD = '#FFC23E';
     var FACETS = [
       [BLUE, [52,172, 102,80, 398,80, 255,118, 125,152]],
@@ -135,8 +135,22 @@
       [GOLD, [52,172, 125,152, 155,280]],
       [GOLD, [255,378, 345,285, 303,430]]
     ];
-    var A = { W: 0, H: 0, cx: 0, cy: 0, k: 1, R: 0, mobile: false, bits: [], t: 0, glow: 0, last: 0, on: true, text: null };
-    var L = function (x, y) { return [A.cx + (x - 252) * A.k, A.cy + (y - 255) * A.k]; };
+    var HULL = [52,172, 102,80, 398,80, 453,172, 303,430, 202,430];
+    var A = { W: 0, H: 0, cx: 0, cy: 0, k: 1, R: 0, pk: 1, mobile: false, bits: [], t: 0, glow: 0, last: 0, on: true };
+    var L = function (x, y) { var k = A.k * A.pk; return [A.cx + (x - 252) * k, A.cy + (y - 255) * k]; };
+    var hull = function (sc) {
+      var out = [];
+      for (var i = 0; i < HULL.length; i += 2) out.push([A.cx + (HULL[i] - 252) * A.k * sc, A.cy + (HULL[i + 1] - 255) * A.k * sc]);
+      return out;
+    };
+    var inside = function (x, y, pts) {
+      var c = false;
+      for (var i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        var xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1];
+        if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+      }
+      return c;
+    };
     var layout = function () {
       var r = art.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
       A.W = r.width; A.H = r.height;
@@ -147,32 +161,40 @@
       A.k = size / 370; A.R = size / 2;
       A.cx = A.mobile ? A.W * 0.6 : A.W * 0.73;
       A.cy = A.mobile ? A.H * 0.28 : A.H * 0.5;
-      A.mouth = L(52, 172); A.out = L(453, 172);
+      A.hull = hull(1); A.out = L(453, 172);
+      var hd = document.querySelector('.site-header, header');
+      A.top = hd ? Math.max(0, hd.getBoundingClientRect().bottom - r.top + 8) : 0;
       var box = document.querySelector('.s-hero .hero-copy');
       A.text = null;
-      if (box) { var br = box.getBoundingClientRect(); A.text = { l: br.left - r.left - 24, r: br.right - r.left + 24, t: br.top - r.top - 24, b: br.bottom - r.top + 24 }; }
+      if (box) { var br = box.getBoundingClientRect(); A.text = { l: br.left - r.left - 16, r: br.right - r.left + 16, t: br.top - r.top - 16, b: br.bottom - r.top + 16 }; }
     };
     var rnd = function (a, b) { return a + Math.random() * (b - a); };
     var inText = function (x, y) { var t = A.text; return t && x > t.l && x < t.r && y > t.t && y < t.b; };
+    // точка внутри знака, куда летит грань: по всей площади, а не в одну точку
+    var aim = function () {
+      var x, y, n = 0;
+      do { x = A.cx + rnd(-1, 0.6) * A.R; y = A.cy + rnd(-0.9, 0.9) * A.R; n++; } while (n < 40 && !inside(x, y, A.hull));
+      return [x, y];
+    };
     var spawn = function (anywhere) {
-      var x, y, tries = 0;
+      var x, y, tries = 0, xr = A.cx - A.R * 0.6;
       do {
-        if (anywhere) { x = rnd(0, A.W * 0.92); y = rnd(0, A.H); }
+        if (anywhere) { x = rnd(0, xr); y = rnd(0, A.mobile ? A.H * 0.55 : A.H); }
         else {
           var e = Math.random();
-          // со всех сторон: сверху и снизу по всей ширине, слева по всей высоте, справа выше и ниже рядов
-          if (e < 0.32) { x = rnd(0, A.W); y = -12; }
-          else if (e < 0.64) { x = rnd(0, A.W); y = A.H + 12; }
-          else if (e < 0.86) { x = -12; y = rnd(0, A.H); }
-          else { x = A.W + 12; y = Math.random() < 0.5 ? rnd(0, A.out[1] - A.R * 0.6) : rnd(A.out[1] + A.R * 0.6, A.H); }
+          // грани приходят слева: с левого края, сверху и снизу левее знака; справа только ровный поток
+          if (e < 0.4) { x = -12; y = rnd(0, A.H); if (A.text && y > A.text.t - 40 && y < A.text.b + 40) y = Math.random() < 0.5 ? rnd(0, A.text.t - 40) : rnd(A.text.b + 40, A.H); }
+          else if (e < 0.7) { x = rnd(0, xr); y = A.top + 4; }
+          else if (!A.mobile) { x = rnd(0, xr); y = A.H + 12; }
+          else { x = -12; y = rnd(0, A.H * 0.5); }
         }
         tries++;
-      } while (anywhere && tries < 30 && (inText(x, y) || Math.hypot(x - A.cx, y - A.cy) < A.R * 1.2));
-      var tone = Math.random(), ang = Math.atan2(A.mouth[1] - y, A.mouth[0] - x);
+      } while (tries < 30 && inText(x, y));
+      var tone = Math.random(), tg = aim(), ang = Math.atan2(tg[1] - y, tg[0] - x);
       A.bits.push({
-        x: x, y: y, vx: Math.cos(ang) * rnd(10, 30) + rnd(-12, 12), vy: Math.sin(ang) * rnd(10, 30) + rnd(-12, 12),
-        a: rnd(0, Math.PI * 2), va: rnd(-1.8, 1.8), r: rnd(3, 9.5), age: 0, spin: Math.random() < 0.5 ? 1 : -1,
-        c: tone < 0.16 ? '255,194,62' : tone < 0.6 ? '91,141,255' : '168,190,240', p: [rnd(0, 1), rnd(0, 1), rnd(0, 1)]
+        x: x, y: y, tx: tg[0], ty: tg[1], vx: Math.cos(ang) * rnd(15, 40) + rnd(-15, 15), vy: Math.sin(ang) * rnd(15, 40) + rnd(-15, 15),
+        a: rnd(0, Math.PI * 2), va: rnd(-1.8, 1.8), r: rnd(3.5, 9.5), age: 0, spin: Math.random() < 0.5 ? 1 : -1, gone: 0,
+        c: tone < 0.22 ? '#FFC23E' : tone < 0.62 ? '#5B8DFF' : '#A8BEF0', p: [rnd(0, 1), rnd(0, 1), rnd(0, 1)]
       });
     };
     var tri = function (x, y, r, a, p) {
@@ -189,86 +211,100 @@
       for (var i = 0; i < pts.length; i += 2) { var q = L(pts[i], pts[i + 1]); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }
       g.closePath(); g.fill();
     };
+    // втягивание всей площадью: контуры знака сжимаются к нему со стороны, откуда идут грани
+    var drawPull = function () {
+      // левые грани знака: уголок «<», который раз за разом стягивается к знаку
+      g.lineJoin = 'round'; g.lineCap = 'round';
+      for (var i = 0; i < 4; i++) {
+        var ph = (A.t * 0.5 + i / 4) % 1, sc = 2.1 - 1.08 * ph, h = hull(sc);
+        g.globalAlpha = Math.sin(Math.PI * ph) * 0.38 * ph + 0.02;
+        g.strokeStyle = '#8FB0FF'; g.lineWidth = 1 + 2 * ph;
+        g.beginPath(); g.moveTo(h[5][0], h[5][1]); g.lineTo(h[0][0], h[0][1]); g.lineTo(h[1][0], h[1][1]); g.stroke();
+      }
+      g.globalAlpha = 1;
+    };
     var drawMark = function () {
       FACETS.forEach(function (f) { g.fillStyle = f[0]; poly(f[1]); });
       if (A.glow > 0.02) {
-        // желтая грань у входа вспыхивает, когда знак втягивает грани
-        g.globalAlpha = Math.min(0.55, A.glow * 0.09);
-        g.fillStyle = '#FFFFFF'; poly(FACETS[4][1]);
+        // знак светлеет, когда втягивает грани
+        g.globalAlpha = Math.min(0.4, A.glow * 0.025);
+        g.fillStyle = '#FFFFFF'; FACETS.forEach(function (f) { if (f[0] === GOLD) poly(f[1]); });
         g.globalAlpha = 1;
       }
     };
-    // ровные ряды из правого угла: одинаковые грани с одним шагом, как на конвейере
+    // ровный поток из правого угла: одинаковые грани с одним шагом, как на конвейере
     var drawRows = function () {
-      var lanes = A.mobile ? 3 : 5, gap = Math.max(26, A.R * 0.3), sp = 60, size = Math.max(4.5, A.R * 0.042);
+      var lanes = A.mobile ? 3 : 5, gap = Math.max(26, A.R * 0.3), sp = 60 + Math.min(40, A.glow * 3), size = Math.max(4.5, A.R * 0.042);
       var x0 = A.out[0] + 10, laneGap = Math.max(14, A.R * 0.15);
+      A.flow = (A.flow || 0) + sp * (A.dt || 0);
       for (var l = 0; l < lanes; l++) {
         var y = A.out[1] + (l - (lanes - 1) / 2) * laneGap;
-        var off = (A.t * sp + l * gap * 0.5) % gap;
+        var off = (A.flow + l * gap * 0.5) % gap;
         g.fillStyle = l === (lanes - 1) / 2 ? GOLD : '#5B8DFF';
         for (var x = x0 + off; x < A.W + 10; x += gap) {
           var f = Math.min(1, (A.W - x) / (A.W * 0.2), (x - x0) / (A.R * 0.3));
-          g.globalAlpha = Math.max(0, f) * 0.95;
+          g.globalAlpha = Math.max(0, f);
           tri(x, y, size, 0, null);
         }
       }
       g.globalAlpha = 1;
     };
     var step = function (dt) {
+      A.dt = dt;
       var want = A.mobile ? 60 : 130;
       for (var q = 0; q < 2 && A.bits.length < want; q++) if (Math.random() < 0.35) spawn(false);
-      var mx = A.mouth[0], my = A.mouth[1];
       A.bits = A.bits.filter(function (b) {
         b.age += dt;
-        var dx = mx - b.x, dy = my - b.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
-        // тяга растет к входу, рядом с ним грани закручиваются воронкой
-        var pull = 70 + 9000 / (d + 60);
-        // закрутка только на подлете; на последнем отрезке грань идет прямо в угол
-        var zone = A.R * 1.4, cap = A.R * 0.45;
-        var swirl = d < zone && d > cap ? pull * 0.35 * Math.sin(Math.PI * (d - cap) / (zone - cap)) * b.spin : 0;
+        if (b.gone) { b.gone += dt; return b.gone < 0.12; }
+        var dx = b.tx - b.x, dy = b.ty - b.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+        // тяга растет к знаку: чем ближе, тем сильнее разгон
+        var pull = 50 + 26000 / (d + 40);
+        var zone = A.R * 1.8;
+        var swirl = d < zone ? pull * 0.3 * Math.sin(Math.PI * Math.min(1, d / zone)) * b.spin : 0;
         b.vx += (ux * pull - uy * swirl) * dt;
         b.vy += (uy * pull + ux * swirl) * dt;
-        var damp = 1 - Math.min(0.9, 0.6 * dt);
+        var damp = 1 - Math.min(0.9, 0.5 * dt);
         b.vx *= damp; b.vy *= damp;
-        // знак обходят снаружи: внутрь попадают только через левый угол
-        var ox = b.x - A.cx, oy = b.y - A.cy, od = Math.hypot(ox, oy) || 1;
-        if (od < A.R * 1.25 && d > cap) {
-          var push = 900 * (1 - od / (A.R * 1.25));
-          b.vx += ox / od * push * dt; b.vy += oy / od * push * dt;
+        // текст грани обтекают: отталкиваются от его краев и идут к знаку в обход
+        var T = A.text, pad = 36;
+        if (T && b.x > T.l - pad && b.x < T.r + pad && b.y > T.t - pad && b.y < T.b + pad) {
+          var dl = b.x - (T.l - pad), dr = T.r + pad - b.x, dtp = b.y - (T.t - pad), db = T.b + pad - b.y, m = Math.min(dl, dr, dtp, db);
+          var f = 2600 * (1 - Math.min(1, m / (pad * 2.5)));
+          if (m === dl) b.vy += (dtp < db ? -f : f) * dt; else if (m === dr) b.vx += f * dt; else if (m === dtp) b.vy -= f * dt; else b.vy += f * dt;
         }
-        if (d < cap) {
-          var want2 = 120 + 380 * (1 - d / cap), mix = Math.min(1, 6 * dt);
-          b.vx += (ux * want2 - b.vx) * mix; b.vy += (uy * want2 - b.vy) * mix;
-        }
-        var v = Math.hypot(b.vx, b.vy), vmax = 520;
+        // под меню грани не заходят
+        if (b.y < A.top) b.vy += 2400 * Math.min(1, (A.top - b.y) / 40) * dt;
+        var v = Math.hypot(b.vx, b.vy), vmax = 1100;
         if (v > vmax) { b.vx *= vmax / v; b.vy *= vmax / v; }
         b.x += b.vx * dt; b.y += b.vy * dt;
-        b.a += b.va * dt * (1 + 3 * Math.max(0, 1 - d / A.R));
-        b.d = d;
-        if (d < Math.max(8, A.R * 0.05)) { A.glow += 1; A.got = (A.got || 0) + 1; return false; }
-        // по дороге грани не теряются: каждая долетает до входа; предел только на случай зависшей орбиты
+        b.a += b.va * dt * (1 + 4 * Math.max(0, 1 - d / zone));
+        // коснулась знака: уходит внутрь, цвет до конца свой
+        if (inside(b.x, b.y, A.hull) || d < 6) { b.gone = 0.001; A.glow += 1; A.got = (A.got || 0) + 1; return true; }
         if (b.age >= 60) { A.lost = (A.lost || 0) + 1; return false; }
         return true;
       });
       A.glow *= Math.pow(0.03, dt);
+      // знак дышит в такт работе и чуть подается вперед, когда втягивает
+      A.pk = 1 + 0.01 * Math.sin(A.t * 3) + Math.min(0.035, A.glow * 0.003);
+      A.out = L(453, 172);
     };
     var draw = function () {
       g.clearRect(0, 0, A.W, A.H);
       drawRows();
+      drawPull();
       A.bits.forEach(function (b) {
-        var near = Math.max(0, Math.min(1, b.d / (A.R * 0.7)));
-        var a = Math.min(1, b.age / 1.2) * (0.35 + 0.6 * (1 - near * 0.5));
-        if (inText(b.x, b.y)) a *= 0.22;
-        // короткий след показывает, куда летит грань
-        var sp2 = Math.hypot(b.vx, b.vy);
-        if (sp2 > 60) {
-          var len = Math.min(26, sp2 * 0.06);
-          g.globalAlpha = a * 0.35; g.strokeStyle = 'rgb(' + b.c + ')'; g.lineWidth = Math.max(1, b.r * 0.25);
+        var sp2 = Math.hypot(b.vx, b.vy), scale = b.gone ? 1 - b.gone / 0.12 : 1;
+        // след растет с разгоном
+        if (sp2 > 50 && !b.gone) {
+          var len = Math.min(90, sp2 * 0.09);
+          var grd = g.createLinearGradient(b.x, b.y, b.x - b.vx / sp2 * len, b.y - b.vy / sp2 * len);
+          grd.addColorStop(0, b.c); grd.addColorStop(1, 'rgba(0,0,0,0)');
+          g.globalAlpha = 0.55; g.strokeStyle = grd; g.lineWidth = Math.max(1, b.r * 0.35);
           g.beginPath(); g.moveTo(b.x, b.y); g.lineTo(b.x - b.vx / sp2 * len, b.y - b.vy / sp2 * len); g.stroke();
         }
-        g.globalAlpha = a;
-        g.fillStyle = 'rgb(' + b.c + ')';
-        tri(b.x, b.y, b.r * (0.2 + 0.8 * near), b.a, b.p);
+        g.globalAlpha = Math.min(1, b.age / 0.6);
+        g.fillStyle = b.c;
+        tri(b.x, b.y, b.r * scale, b.a, b.p);
       });
       g.globalAlpha = 1;
       drawMark();
@@ -282,7 +318,7 @@
     if (/debug-hero/.test(location.search)) window.__hero = A;
     layout();
     for (var n = 0; n < (A.mobile ? 60 : 130); n++) spawn(true);
-    A.bits.forEach(function (b) { b.d = Math.hypot(A.mouth[0] - b.x, A.mouth[1] - b.y); b.age = 2; });
+    A.bits.forEach(function (b) { b.age = 2; });
     window.addEventListener('resize', function () { layout(); if (reduce) draw(); });
     if (reduce) { A.t = 0.4; draw(); }
     else {
