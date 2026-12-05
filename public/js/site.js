@@ -250,74 +250,47 @@
       for (var i = 0; i < pts.length; i += 2) { var q = L(pts[i], pts[i + 1], sc); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }
       g.closePath(); g.fill();
     };
-    // ядро в середине знака: втянутая грань влетает в него, ядро вспыхивает, от него расходится
-    // контур, а вправо выходит уже ровная грань и встает в свой ряд. Внутри одновременно две-три грани.
+    // середина знака: втянутые грани копятся, и срабатывает защита. Проем вспыхивает голубым щитом
+    // с яркой кромкой, от знака наружу расходится волна его формы. Удар двойной, второй слабее.
     var HOLLOW = [[125,152],[255,118],[385,152],[345,285],[255,378],[155,280]], HC = [253, 236];
+    var OUTER = [[102,80],[398,80],[453,172],[303,430],[202,430],[52,172]], OC = [252, 255];
     var LANES = 7;
-    var laneAt = function (l) {
-      var ly = 140 + (360 - 140) * l / (LANES - 1);
-      var lx = ly < 172 ? 398 + (453 - 398) * (ly - 80) / 92 : 453 - (453 - 303) * (ly - 172) / 258;
-      return L(lx, ly);
-    };
-    // контур формы проема вокруг центра: sc доля размера проема, rot поворот
-    var hollowPath = function (sc, rot) {
-      var c = L(HC[0], HC[1]), cs = Math.cos(rot), sn = Math.sin(rot);
+    var shape = function (pts, c, sc) {
       g.beginPath();
-      HOLLOW.forEach(function (q, i) {
-        var p = L(HC[0] + (q[0] - HC[0]) * sc, HC[1] + (q[1] - HC[1]) * sc), dx = p[0] - c[0], dy = p[1] - c[1];
-        var x = c[0] + dx * cs - dy * sn, y = c[1] + dx * sn + dy * cs;
-        i ? g.lineTo(x, y) : g.moveTo(x, y);
-      });
+      pts.forEach(function (q, i) { var p = L(c[0] + (q[0] - c[0]) * sc, c[1] + (q[1] - c[1]) * sc); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); });
       g.closePath();
     };
-    var ease = function (k) { return k * k * (3 - 2 * k); };
     var drawSpin = function () {
-      var dt = A.dt || 0, c = L(HC[0], HC[1]), rot = A.t * 0.25, size = Math.max(4.5, A.R * 0.042);
-      A.flash = Math.max(0, (A.flash || 0) - dt * 2.2);
-      // контуры от вспышек
-      A.rip = (A.rip || []).filter(function (r) {
-        r.k += dt / 1.3;
-        if (r.k >= 1) return false;
-        g.globalAlpha = 0.55 * (1 - r.k); g.strokeStyle = r.c; g.lineWidth = 1.5;
-        hollowPath(0.2 + 0.68 * ease(r.k), rot); g.stroke();
-        return true;
-      });
-      // грань летит в ядро, сжимаясь
-      A.ins = (A.ins || []).filter(function (m) {
-        m.k += dt / 0.6;
-        if (m.k >= 1) {
-          A.flash = 1; A.flashC = m.c;
-          A.rip.push({ k: 0, c: m.c });
-          var gold = m.c === GOLD, opts = gold ? [2, 3, 4] : [0, 1, 5, 6];
-          (A.outs = A.outs || []).push({ k: -0.35, c: gold ? GOLD : '#5B8DFF', lane: opts[Math.floor(Math.random() * opts.length)] });
-          return false;
+      if ((A.charge || 0) >= 6 && A.t - (A.lastBeat || 0) > 1.6) { A.lastBeat = A.t; A.charge = 0; A.sq += 3; }
+      var since = A.t - (A.lastBeat || -9);
+      g.globalCompositeOperation = 'lighter';
+      [[0, 1], [0.22, 0.6]].forEach(function (b) {
+        var k = since - b[0];
+        if (k < 0) return;
+        // щит в проеме: быстро загорается и гаснет
+        if (k < 0.5) {
+          var a = b[1] * Math.pow(1 - k / 0.5, 2), c = L(HC[0], HC[1]);
+          var gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], A.R * 0.6);
+          gr.addColorStop(0, 'rgba(200,220,255,' + a * 0.95 + ')');
+          gr.addColorStop(0.55, 'rgba(70,120,255,' + a * 0.6 + ')');
+          gr.addColorStop(1, 'rgba(40,90,240,' + a * 0.5 + ')');
+          g.globalAlpha = 1; g.fillStyle = gr; shape(HOLLOW, HC, 1.04); g.fill();
+          g.globalAlpha = a; g.strokeStyle = '#FFFFFF'; g.lineWidth = 2.5; g.lineJoin = 'round'; shape(HOLLOW, HC, 0.88); g.stroke();
         }
-        var e = ease(m.k), x = m.x + (c[0] - m.x) * e, y = m.y + (c[1] - m.y) * e;
-        g.globalAlpha = 1; g.fillStyle = m.c;
-        g.save(); g.translate(x, y); g.rotate(m.a + e * 4); tri(m.r * (1 - 0.6 * e), 0, m.p); g.restore();
-        return true;
+        // волна формы знака уходит наружу
+        if (k < 1.1) {
+          var w = k / 1.1, e = 1 - Math.pow(1 - w, 3);
+          g.globalAlpha = b[1] * 0.8 * (1 - w); g.strokeStyle = '#8FB0FF'; g.lineWidth = Math.max(1, 3.5 * (1 - w)); g.lineJoin = 'round';
+          shape(OUTER, OC, 1.04 + 0.55 * e); g.stroke();
+        }
       });
-      // ядро: дышит, медленно поворачивается, при вспышке толкается и светится обводкой цвета пришедшей грани
-      var br = 1 + Math.sin(A.t * 1.6) * 0.035 + (A.flash || 0) * 0.12;
-      g.globalAlpha = 1; g.fillStyle = GOLD; hollowPath(0.2 * br, rot); g.fill();
-      if (A.flash > 0) { g.globalAlpha = A.flash; g.strokeStyle = A.flashC === GOLD ? '#FFFFFF' : '#8FB0FF'; g.lineWidth = 2; hollowPath(0.2 * br, rot); g.stroke(); }
-      g.globalAlpha = 0.5; g.strokeStyle = GOLD; g.lineWidth = 1; hollowPath(0.3, -rot * 0.6); g.stroke();
-      // из ядра вправо выходит ровная грань и уходит за край знака в свой ряд
-      A.outs = (A.outs || []).filter(function (o) {
-        o.k += dt / 0.8;
-        if (o.k >= 1) return false;
-        if (o.k < 0) return true;
-        var e = ease(o.k), p = laneAt(o.lane), x = c[0] + (p[0] - c[0]) * e, y = c[1] + (p[1] - c[1]) * e;
-        g.globalAlpha = Math.min(1, o.k * 5); g.fillStyle = o.c;
-        g.save(); g.translate(x, y); g.rotate(Math.atan2(p[1] - c[1], p[0] - c[0]) * (1 - e)); tri(size, 0, null); g.restore();
-        return true;
-      });
-      g.globalAlpha = 1;
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
     };
     var drawMark = function () {
       // знак сжимается, когда глотает грани, и пружинит обратно
       var sc = 1 - Math.min(0.06, A.sq * 0.012);
-      FACETS.forEach(function (f) { g.fillStyle = f[0]; poly(f[1], sc); });
+      g.lineJoin = 'round'; g.lineWidth = 8 * A.k * sc;
+      FACETS.forEach(function (f) { g.fillStyle = g.strokeStyle = f[0]; poly(f[1], sc); g.stroke(); });
       if (A.glow > 0.02) {
         g.globalAlpha = Math.min(0.5, A.glow * 0.05);
         g.fillStyle = '#FFFFFF'; poly(FACETS[4][1], sc);
@@ -356,7 +329,7 @@
         if (b.y < A.top) b.y += (A.top - b.y) * Math.min(1, 8 * dt);
         b.a += b.va * dt * Math.max(0.1, 1 - (1 - Math.min(1, f[2] / A.R)));
         b.d = f[2];
-        if (f[2] < 3) { if ((A.ins || []).length < 3 && A.t - (A.lastIn || 0) > 0.3) { A.lastIn = A.t; (A.ins = A.ins || []).push({ x: b.x, y: b.y, c: b.c, r: b.r, a: b.a, p: b.p, k: 0}); }
+        if (f[2] < 3) { A.charge = (A.charge || 0) + 1;
           A.glow += 1; A.sq += 1; A.got = (A.got || 0) + 1; return false; }
         if (b.age > 40) { A.lost = (A.lost || 0) + 1; return false; }
         return true;
