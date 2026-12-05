@@ -120,11 +120,12 @@
     window.addEventListener('resize', update);
   }
 
-  // Первый экран: разрозненные грани стекаются к знаку компании и выходят из него ровными рядами
+  // Первый экран: знак компании работает как пылесос. Разрозненные грани летят со всех сторон,
+  // левый угол знака их втягивает, из правого угла выходят ровные ряды.
   var art = document.querySelector('[data-hero-art]');
   if (art && art.getContext) {
-    var cx2 = art.getContext('2d');
-    // грани знака из /img/logo.svg, центр около (252, 255)
+    var g = art.getContext('2d');
+    // грани знака из /img/logo.svg, центр около (252, 255); вход: левый угол (52, 172), выход: правый (453, 172)
     var BLUE = '#1A5CF0', GOLD = '#FFC23E';
     var FACETS = [
       [BLUE, [52,172, 102,80, 398,80, 255,118, 125,152]],
@@ -134,115 +135,142 @@
       [GOLD, [52,172, 125,152, 155,280]],
       [GOLD, [255,378, 345,285, 303,430]]
     ];
-    var A = { W: 0, H: 0, cx: 0, cy: 0, k: 1, R: 0, mobile: false, bits: [], t: 0, glow: 0, last: 0, on: true };
+    var A = { W: 0, H: 0, cx: 0, cy: 0, k: 1, R: 0, mobile: false, bits: [], t: 0, glow: 0, last: 0, on: true, text: null };
+    var L = function (x, y) { return [A.cx + (x - 252) * A.k, A.cy + (y - 255) * A.k]; };
     var layout = function () {
       var r = art.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
       A.W = r.width; A.H = r.height;
       art.width = Math.round(A.W * dpr); art.height = Math.round(A.H * dpr);
-      cx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
       A.mobile = A.W < 980;
-      var size = A.mobile ? Math.min(A.W * 0.5, A.H * 0.26) : Math.min(A.H * 0.46, A.W * 0.27);
+      var size = A.mobile ? Math.min(A.W * 0.5, A.H * 0.26) : Math.min(A.H * 0.44, A.W * 0.26);
       A.k = size / 370; A.R = size / 2;
-      A.cx = A.mobile ? A.W * 0.62 : A.W * 0.72;
-      A.cy = A.mobile ? A.H * 0.3 : A.H * 0.5;
-      // грани рождаются правее текста, чтобы не идти по заголовку
-      var copy = document.querySelector('.s-hero .hero-copy h1');
+      A.cx = A.mobile ? A.W * 0.6 : A.W * 0.73;
+      A.cy = A.mobile ? A.H * 0.28 : A.H * 0.5;
+      A.mouth = L(52, 172); A.out = L(453, 172);
       var box = document.querySelector('.s-hero .hero-copy');
-      A.left = A.mobile ? -10 : A.W * 0.3;
       A.text = null;
-      if (box && !A.mobile) { var br = box.getBoundingClientRect(); A.text = { l: br.left - r.left - 30, r: br.right - r.left + 30, t: br.top - r.top - 40, b: br.bottom - r.top + 40 }; }
+      if (box) { var br = box.getBoundingClientRect(); A.text = { l: br.left - r.left - 24, r: br.right - r.left + 24, t: br.top - r.top - 24, b: br.bottom - r.top + 24 }; }
     };
     var rnd = function (a, b) { return a + Math.random() * (b - a); };
+    var inText = function (x, y) { var t = A.text; return t && x > t.l && x < t.r && y > t.t && y < t.b; };
     var spawn = function (anywhere) {
-      var x0 = A.left, x1 = Math.max(A.left + 40, A.cx - A.R * 1.1);
-      var y0 = A.mobile ? A.H * 0.04 : A.H * 0.08, y1 = A.mobile ? A.H * 0.56 : A.H * 0.92;
-      var tone = Math.random(), x, y, tries = 0;
-      do { x = anywhere ? rnd(x0, x1) : rnd(x0, x0 + (x1 - x0) * 0.45); y = rnd(y0, y1); tries++; }
-      while (A.text && tries < 30 && x > A.text.l && x < A.text.r && y > A.text.t && y < A.text.b);
+      var x, y, tries = 0;
+      do {
+        if (anywhere) { x = rnd(0, A.W * 0.92); y = rnd(0, A.H); }
+        else {
+          var e = Math.random();
+          // со всех сторон: сверху и снизу по всей ширине, слева по всей высоте, справа выше и ниже рядов
+          if (e < 0.32) { x = rnd(0, A.W); y = -12; }
+          else if (e < 0.64) { x = rnd(0, A.W); y = A.H + 12; }
+          else if (e < 0.86) { x = -12; y = rnd(0, A.H); }
+          else { x = A.W + 12; y = Math.random() < 0.5 ? rnd(0, A.out[1] - A.R * 0.6) : rnd(A.out[1] + A.R * 0.6, A.H); }
+        }
+        tries++;
+      } while (anywhere && tries < 30 && (inText(x, y) || Math.hypot(x - A.cx, y - A.cy) < A.R * 1.2));
+      var tone = Math.random(), ang = Math.atan2(A.mouth[1] - y, A.mouth[0] - x);
       A.bits.push({
-        x: x, y: y,
-        vx: rnd(18, 46), vy: rnd(-14, 14), a: rnd(0, Math.PI * 2), va: rnd(-1.6, 1.6),
-        r: rnd(3, 9), age: 0, c: tone < 0.16 ? '255,194,62' : tone < 0.6 ? '91,141,255' : '168,190,240',
-        p: [rnd(0, 1), rnd(0, 1), rnd(0, 1)]
+        x: x, y: y, vx: Math.cos(ang) * rnd(10, 30) + rnd(-12, 12), vy: Math.sin(ang) * rnd(10, 30) + rnd(-12, 12),
+        a: rnd(0, Math.PI * 2), va: rnd(-1.8, 1.8), r: rnd(3, 9.5), age: 0, spin: Math.random() < 0.5 ? 1 : -1,
+        c: tone < 0.16 ? '255,194,62' : tone < 0.6 ? '91,141,255' : '168,190,240', p: [rnd(0, 1), rnd(0, 1), rnd(0, 1)]
       });
     };
     var tri = function (x, y, r, a, p) {
-      cx2.beginPath();
+      g.beginPath();
       for (var i = 0; i < 3; i++) {
         var ang = a + i * 2.094 + (p ? (p[i] - 0.5) * 0.9 : 0), rr = r * (p ? 0.7 + p[i] * 0.6 : 1);
         var px = x + Math.cos(ang) * rr, py = y + Math.sin(ang) * rr;
-        i ? cx2.lineTo(px, py) : cx2.moveTo(px, py);
+        i ? g.lineTo(px, py) : g.moveTo(px, py);
       }
-      cx2.closePath(); cx2.fill();
+      g.closePath(); g.fill();
+    };
+    var poly = function (pts) {
+      g.beginPath();
+      for (var i = 0; i < pts.length; i += 2) { var q = L(pts[i], pts[i + 1]); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }
+      g.closePath(); g.fill();
     };
     var drawMark = function () {
-      FACETS.forEach(function (f) {
-        var pts = f[1];
-        cx2.fillStyle = f[0];
-        cx2.beginPath();
-        for (var i = 0; i < pts.length; i += 2) {
-          var x = A.cx + (pts[i] - 252) * A.k, y = A.cy + (pts[i + 1] - 255) * A.k;
-          i ? cx2.lineTo(x, y) : cx2.moveTo(x, y);
-        }
-        cx2.closePath(); cx2.fill();
-      });
-      if (A.glow > 0.01) {
-        // грань светлеет, когда в знак вошли новые части
-        cx2.globalAlpha = Math.min(0.35, A.glow * 0.12);
-        cx2.fillStyle = '#FFFFFF';
-        var pts2 = FACETS[3][1];
-        cx2.beginPath();
-        for (var j = 0; j < pts2.length; j += 2) {
-          var gx = A.cx + (pts2[j] - 252) * A.k, gy = A.cy + (pts2[j + 1] - 255) * A.k;
-          j ? cx2.lineTo(gx, gy) : cx2.moveTo(gx, gy);
-        }
-        cx2.closePath(); cx2.fill();
-        cx2.globalAlpha = 1;
+      FACETS.forEach(function (f) { g.fillStyle = f[0]; poly(f[1]); });
+      if (A.glow > 0.02) {
+        // желтая грань у входа вспыхивает, когда знак втягивает грани
+        g.globalAlpha = Math.min(0.55, A.glow * 0.09);
+        g.fillStyle = '#FFFFFF'; poly(FACETS[4][1]);
+        g.globalAlpha = 1;
       }
     };
-    // ровные ряды справа от знака: одинаковые грани с одним шагом, как на конвейере
+    // ровные ряды из правого угла: одинаковые грани с одним шагом, как на конвейере
     var drawRows = function () {
-      var lanes = A.mobile ? 3 : 5, gap = Math.max(26, A.R * 0.3), sp = 54, size = Math.max(4.5, A.R * 0.04);
-      var x0 = A.cx + A.R * 0.98, laneGap = A.R * 0.2;
+      var lanes = A.mobile ? 3 : 5, gap = Math.max(26, A.R * 0.3), sp = 60, size = Math.max(4.5, A.R * 0.042);
+      var x0 = A.out[0] + 10, laneGap = Math.max(14, A.R * 0.15);
       for (var l = 0; l < lanes; l++) {
-        var y = A.cy + (l - (lanes - 1) / 2) * laneGap;
+        var y = A.out[1] + (l - (lanes - 1) / 2) * laneGap;
         var off = (A.t * sp + l * gap * 0.5) % gap;
-        cx2.fillStyle = l === (lanes - 1) / 2 ? GOLD : '#5B8DFF';
+        g.fillStyle = l === (lanes - 1) / 2 ? GOLD : '#5B8DFF';
         for (var x = x0 + off; x < A.W + 10; x += gap) {
-          var fade = Math.min(1, (A.W - x) / (A.W * 0.22), (x - x0) / (A.R * 0.35));
-          cx2.globalAlpha = Math.max(0, fade) * 0.95;
+          var f = Math.min(1, (A.W - x) / (A.W * 0.2), (x - x0) / (A.R * 0.3));
+          g.globalAlpha = Math.max(0, f) * 0.95;
           tri(x, y, size, 0, null);
         }
       }
-      cx2.globalAlpha = 1;
+      g.globalAlpha = 1;
     };
     var step = function (dt) {
-      var want = A.mobile ? 34 : 70;
-      while (A.bits.length < want) spawn(false);
+      var want = A.mobile ? 60 : 130;
+      for (var q = 0; q < 2 && A.bits.length < want; q++) if (Math.random() < 0.35) spawn(false);
+      var mx = A.mouth[0], my = A.mouth[1];
       A.bits = A.bits.filter(function (b) {
         b.age += dt;
-        var d = Math.max(0, Math.min(1, 1 - (A.cx - b.x) / (A.cx * 0.9)));
-        b.vy += (A.cy - b.y) * 1.6 * d * d * dt;
-        b.vy *= 1 - 0.6 * d * dt;
-        b.vx += 26 * d * dt;
-        b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.va * dt * (1 - d * 0.7);
-        var dx = b.x - A.cx, dy = b.y - A.cy;
-        if (dx > -A.R * 0.95 && Math.abs(dy) < A.R * 0.8) { A.glow += 1; return false; }
-        return b.x < A.W && b.y > -40 && b.y < A.H + 40;
+        var dx = mx - b.x, dy = my - b.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+        // тяга растет к входу, рядом с ним грани закручиваются воронкой
+        var pull = 70 + 9000 / (d + 60);
+        // закрутка только на подлете; на последнем отрезке грань идет прямо в угол
+        var zone = A.R * 1.4, cap = A.R * 0.45;
+        var swirl = d < zone && d > cap ? pull * 0.35 * Math.sin(Math.PI * (d - cap) / (zone - cap)) * b.spin : 0;
+        b.vx += (ux * pull - uy * swirl) * dt;
+        b.vy += (uy * pull + ux * swirl) * dt;
+        var damp = 1 - Math.min(0.9, 0.6 * dt);
+        b.vx *= damp; b.vy *= damp;
+        // знак обходят снаружи: внутрь попадают только через левый угол
+        var ox = b.x - A.cx, oy = b.y - A.cy, od = Math.hypot(ox, oy) || 1;
+        if (od < A.R * 1.25 && d > cap) {
+          var push = 900 * (1 - od / (A.R * 1.25));
+          b.vx += ox / od * push * dt; b.vy += oy / od * push * dt;
+        }
+        if (d < cap) {
+          var want2 = 120 + 380 * (1 - d / cap), mix = Math.min(1, 6 * dt);
+          b.vx += (ux * want2 - b.vx) * mix; b.vy += (uy * want2 - b.vy) * mix;
+        }
+        var v = Math.hypot(b.vx, b.vy), vmax = 520;
+        if (v > vmax) { b.vx *= vmax / v; b.vy *= vmax / v; }
+        b.x += b.vx * dt; b.y += b.vy * dt;
+        b.a += b.va * dt * (1 + 3 * Math.max(0, 1 - d / A.R));
+        b.d = d;
+        if (d < Math.max(8, A.R * 0.05)) { A.glow += 1; A.got = (A.got || 0) + 1; return false; }
+        // по дороге грани не теряются: каждая долетает до входа; предел только на случай зависшей орбиты
+        if (b.age >= 60) { A.lost = (A.lost || 0) + 1; return false; }
+        return true;
       });
-      A.glow *= Math.pow(0.04, dt);
+      A.glow *= Math.pow(0.03, dt);
     };
     var draw = function () {
-      cx2.clearRect(0, 0, A.W, A.H);
+      g.clearRect(0, 0, A.W, A.H);
       drawRows();
       A.bits.forEach(function (b) {
-        var fadeIn = Math.min(1, b.age / 1.2);
-        var near = Math.max(0, Math.min(1, (A.cx - A.R - b.x) / (A.R * 0.6)));
-        cx2.globalAlpha = fadeIn * (0.45 + 0.45 * Math.min(1, b.age / 3)) * (0.25 + 0.75 * near);
-        cx2.fillStyle = 'rgb(' + b.c + ')';
-        tri(b.x, b.y, b.r, b.a, b.p);
+        var near = Math.max(0, Math.min(1, b.d / (A.R * 0.7)));
+        var a = Math.min(1, b.age / 1.2) * (0.35 + 0.6 * (1 - near * 0.5));
+        if (inText(b.x, b.y)) a *= 0.22;
+        // короткий след показывает, куда летит грань
+        var sp2 = Math.hypot(b.vx, b.vy);
+        if (sp2 > 60) {
+          var len = Math.min(26, sp2 * 0.06);
+          g.globalAlpha = a * 0.35; g.strokeStyle = 'rgb(' + b.c + ')'; g.lineWidth = Math.max(1, b.r * 0.25);
+          g.beginPath(); g.moveTo(b.x, b.y); g.lineTo(b.x - b.vx / sp2 * len, b.y - b.vy / sp2 * len); g.stroke();
+        }
+        g.globalAlpha = a;
+        g.fillStyle = 'rgb(' + b.c + ')';
+        tri(b.x, b.y, b.r * (0.2 + 0.8 * near), b.a, b.p);
       });
-      cx2.globalAlpha = 1;
+      g.globalAlpha = 1;
       drawMark();
     };
     var loop = function (now) {
@@ -251,8 +279,10 @@
       A.t += dt; step(dt); draw();
       requestAnimationFrame(loop);
     };
+    if (/debug-hero/.test(location.search)) window.__hero = A;
     layout();
-    for (var n = 0; n < (A.mobile ? 34 : 70); n++) spawn(true);
+    for (var n = 0; n < (A.mobile ? 60 : 130); n++) spawn(true);
+    A.bits.forEach(function (b) { b.d = Math.hypot(A.mouth[0] - b.x, A.mouth[1] - b.y); b.age = 2; });
     window.addEventListener('resize', function () { layout(); if (reduce) draw(); });
     if (reduce) { A.t = 0.4; draw(); }
     else {

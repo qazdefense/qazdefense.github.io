@@ -18,13 +18,13 @@
 .hero-art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
 
 .s-hero .hero-grid { grid-template-columns: minmax(0, 1fr); }
-.s-hero .hero-copy { max-width: 720px; }
+.s-hero .hero-copy { max-width: 800px; }
 .s-hero h1 {
   color: var(--h-ink); margin-top: 0;
-  font-size: clamp(2.6rem, 4.4vw, 4.2rem); line-height: 1.02; letter-spacing: -0.035em;
+  font-size: clamp(2.8rem, 5.4vw, 5.2rem); line-height: 1; letter-spacing: -0.04em; font-weight: 600;
   text-wrap: balance;
 }
-.s-hero .hero-sub { color: var(--h-soft); font-size: 19px; line-height: 1.5; margin-top: 22px; max-width: 26em; }
+.s-hero .hero-sub { color: var(--h-soft); font-size: 18px; line-height: 1.5; margin-top: 26px; max-width: 26em; opacity: .9; }
 .s-hero .hero-cta { margin-top: 36px; }
 
 @media (max-width: 980px) {
