@@ -155,9 +155,9 @@
       A.out = L(453, 172);
       var hd = document.querySelector('.site-header');
       A.top = hd ? Math.max(0, hd.getBoundingClientRect().bottom - r.top + 10) : 0;
-      // препятствия: каждая строка заголовка и кнопка отдельно, поток идет вплотную и между ними
+      // преграда только заголовок: каждая его строка, поток идет вплотную к тексту
       A.obs = [];
-      var h1 = document.querySelector('.s-hero h1'), cta = document.querySelector('.s-hero .hero-cta .btn');
+      var h1 = document.querySelector('.s-hero h1');
       var add = function (q, pad) { A.obs.push({ x: (q.left + q.right) / 2 - r.left, y: (q.top + q.bottom) / 2 - r.top, hw: (q.right - q.left) / 2 + pad, hh: (q.bottom - q.top) / 2 + pad }); };
       if (h1) {
         var rg = document.createRange(); rg.selectNodeContents(h1);
@@ -174,7 +174,7 @@
         if (lines.length > 1) add({ left: Math.min.apply(null, lines.map(function (q) { return q.left; })), right: Math.min.apply(null, lines.map(function (q) { return q.right; })),
           top: Math.min.apply(null, lines.map(function (q) { return q.top; })), bottom: Math.max.apply(null, lines.map(function (q) { return q.bottom; })) }, 14);
       }
-      if (cta) add(cta.getBoundingClientRect(), 14);
+      // кнопка не преграда: грани проходят за ней
       // середина текстового блока: выше нее обходят сверху, ниже снизу
       A.tcy = A.obs.length ? (Math.min.apply(null, A.obs.map(function (o) { return o.y - o.hh; })) + Math.max.apply(null, A.obs.map(function (o) { return o.y + o.hh; }))) / 2 : A.H / 2;
     };
@@ -250,6 +250,48 @@
       for (var i = 0; i < pts.length; i += 2) { var q = L(pts[i], pts[i + 1], sc); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }
       g.closePath(); g.fill();
     };
+    // многоуворот в середине знака: дорожки повторяют форму проема знака
+    var HOLLOW = [[125,152],[255,118],[385,152],[345,285],[255,378],[155,280]], HC = [253, 230];
+    var track = function (sc) {
+      var pts = HOLLOW.map(function (q) { return L(HC[0] + (q[0] - HC[0]) * sc, HC[1] + (q[1] - HC[1]) * sc); });
+      var len = [0], tot = 0;
+      for (var i = 0; i < pts.length; i++) { var a = pts[i], b = pts[(i + 1) % pts.length]; tot += Math.hypot(b[0] - a[0], b[1] - a[1]); len.push(tot); }
+      return { pts: pts, len: len, tot: tot };
+    };
+    var along = function (tr, f) {
+      var s = ((f % 1) + 1) % 1 * tr.tot, i = 0;
+      while (i < tr.pts.length - 1 && tr.len[i + 1] < s) i++;
+      var a = tr.pts[i], b = tr.pts[(i + 1) % tr.pts.length], k = (s - tr.len[i]) / ((tr.len[i + 1] - tr.len[i]) || 1);
+      return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, Math.atan2(b[1] - a[1], b[0] - a[0])];
+    };
+    var drawSpin = function () {
+      var size = Math.max(4.5, A.R * 0.05);
+      [[0.7, 22, 1, '#5B8DFF', 0.06], [0.38, 11, -1, GOLD, 0.09]].forEach(function (ring) {
+        var tr = track(ring[0]), n = ring[1];
+        for (var i = 0; i < n; i++) {
+          var f = i / n + A.t * ring[4] * ring[2], q = along(tr, ring[2] > 0 ? f : -f);
+          // слот вспыхивает, когда в него влили новую грань
+          var hit = A.slots && A.slots[ring[3] + i] || 0;
+          g.globalAlpha = 0.95; g.fillStyle = hit > 0 ? '#FFFFFF' : ring[3];
+          g.save(); g.translate(q[0], q[1]); g.rotate(q[2] + (ring[2] < 0 ? Math.PI : 0)); tri(size * (1 + hit * 0.8), 0, null); g.restore();
+        }
+      });
+      g.globalAlpha = 1;
+      // грани, которые только что втянуло: летят внутрь, выравниваются и вливаются в дорожку
+      A.ins = (A.ins || []).filter(function (m) {
+        m.k += (A.dt || 0) / 0.55;
+        if (m.k >= 1) {
+          var key = (m.ring ? GOLD : '#5B8DFF') + m.slot; A.slots = A.slots || {}; A.slots[key] = 1; return false;
+        }
+        var ring = m.ring ? [0.38, 11, -1, 0.09] : [0.7, 22, 1, 0.06];
+        var f = m.slot / ring[1] + A.t * ring[3] * ring[2], q = along(track(ring[0]), ring[2] > 0 ? f : -f);
+        var e = m.k * m.k * (3 - 2 * m.k), x = m.x + (q[0] - m.x) * e, y = m.y + (q[1] - m.y) * e;
+        g.globalAlpha = 1; g.fillStyle = m.c;
+        g.save(); g.translate(x, y); g.rotate(m.a + (q[2] - m.a) * e); tri(m.r + (size - m.r) * e, 0, e < 1 ? m.p : null); g.restore();
+        return true;
+      });
+      if (A.slots) for (var key in A.slots) { A.slots[key] -= (A.dt || 0) * 3; if (A.slots[key] <= 0) delete A.slots[key]; }
+    };
     var drawMark = function () {
       // знак сжимается, когда глотает грани, и пружинит обратно
       var sc = 1 - Math.min(0.06, A.sq * 0.012);
@@ -292,7 +334,8 @@
         if (b.y < A.top) b.y += (A.top - b.y) * Math.min(1, 8 * dt);
         b.a += b.va * dt * Math.max(0.1, 1 - (1 - Math.min(1, f[2] / A.R)));
         b.d = f[2];
-        if (f[2] < 3) { A.glow += 1; A.sq += 1; A.got = (A.got || 0) + 1; return false; }
+        if (f[2] < 3) { if ((A.ins || []).length < 24) { var ring = b.c === GOLD ? 1 : 0; (A.ins = A.ins || []).push({ x: b.x, y: b.y, c: b.c, r: b.r, a: b.a, p: b.p, k: 0, ring: ring, slot: Math.floor(Math.random() * (ring ? 11 : 22)) }); }
+          A.glow += 1; A.sq += 1; A.got = (A.got || 0) + 1; return false; }
         if (b.age > 40) { A.lost = (A.lost || 0) + 1; return false; }
         return true;
       });
@@ -321,6 +364,7 @@
         tri(b.r, b.a - dir, b.p); g.restore();
       });
       g.globalAlpha = 1;
+      drawSpin();
       drawMark();
     };
     var loop = function (now) {
