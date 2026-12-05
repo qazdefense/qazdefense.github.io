@@ -250,47 +250,69 @@
       for (var i = 0; i < pts.length; i += 2) { var q = L(pts[i], pts[i + 1], sc); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }
       g.closePath(); g.fill();
     };
-    // многоуворот в середине знака: дорожки повторяют форму проема знака
-    var HOLLOW = [[125,152],[255,118],[385,152],[345,285],[255,378],[155,280]], HC = [253, 230];
-    var track = function (sc) {
-      var pts = HOLLOW.map(function (q) { return L(HC[0] + (q[0] - HC[0]) * sc, HC[1] + (q[1] - HC[1]) * sc); });
-      var len = [0], tot = 0;
+    // многоуворот в середине знака: водоворот из множества граней. Каждая идет по многоугольнику
+    // в форме проема знака, который сужается к центру, поэтому получается многоугольная спираль.
+    // Ближе к центру грани мельче и быстрее, в центре исчезают, а справа выходят ровные ряды.
+    var HOLLOW = [[125,152],[255,118],[385,152],[345,285],[255,378],[155,280]], HC = [253, 236];
+    var UT = (function () {
+      var pts = HOLLOW.map(function (q) { return [q[0] - HC[0], q[1] - HC[1]]; }), len = [0], tot = 0;
       for (var i = 0; i < pts.length; i++) { var a = pts[i], b = pts[(i + 1) % pts.length]; tot += Math.hypot(b[0] - a[0], b[1] - a[1]); len.push(tot); }
       return { pts: pts, len: len, tot: tot };
+    })();
+    // точка на сужающемся многоугольнике: f доля пути по кругу, s размер от 1 (проем) до 0 (центр)
+    var whirl = function (f, s) {
+      var d = ((f % 1) + 1) % 1 * UT.tot, i = 0;
+      while (i < UT.pts.length - 1 && UT.len[i + 1] < d) i++;
+      var a = UT.pts[i], b = UT.pts[(i + 1) % UT.pts.length], k = (d - UT.len[i]) / ((UT.len[i + 1] - UT.len[i]) || 1);
+      var p = L(HC[0] + (a[0] + (b[0] - a[0]) * k) * s, HC[1] + (a[1] + (b[1] - a[1]) * k) * s);
+      return [p[0], p[1], Math.atan2(b[1] - a[1], b[0] - a[0])];
     };
-    var along = function (tr, f) {
-      var s = ((f % 1) + 1) % 1 * tr.tot, i = 0;
-      while (i < tr.pts.length - 1 && tr.len[i + 1] < s) i++;
-      var a = tr.pts[i], b = tr.pts[(i + 1) % tr.pts.length], k = (s - tr.len[i]) / ((tr.len[i + 1] - tr.len[i]) || 1);
-      return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, Math.atan2(b[1] - a[1], b[0] - a[0])];
+    var S0 = 0.86, ARMS = 3;
+    var swirlAdd = function (f, s, c, r) {
+      (A.sw = A.sw || []).push({ f: f, s: s, c: c, r: r || rnd(0.75, 1.25), p: [rnd(0, 1), rnd(0, 1), rnd(0, 1)] });
+    };
+    var swirlSeed = function () {
+      // грани идут рукавами: рукав задается начальной долей пути, спираль закручивает его сама
+      var tone = Math.random(), arm = Math.floor(Math.random() * ARMS);
+      swirlAdd(arm / ARMS + rnd(-0.05, 0.05) + (A.t || 0) * 0.02, S0, tone < 0.26 ? GOLD : tone < 0.8 ? '#5B8DFF' : '#A8BEF0');
+    };
+    var swirlStep = function (dt) {
+      var want = A.mobile ? 140 : 280;
+      A.sw = A.sw || [];
+      if (A.sw.length < want) { var need = Math.min(4, want - A.sw.length); for (var i = 0; i < need; i++) if (Math.random() < 0.5) swirlSeed(); }
+      A.sw = A.sw.filter(function (m) {
+        m.s -= dt * 0.075 * (0.3 + m.s);
+        m.f += dt * 0.09 / (m.s + 0.15);
+        return m.s > 0.035;
+      });
     };
     var drawSpin = function () {
-      var size = Math.max(4.5, A.R * 0.05);
-      [[0.7, 22, 1, '#5B8DFF', 0.06], [0.38, 11, -1, GOLD, 0.09]].forEach(function (ring) {
-        var tr = track(ring[0]), n = ring[1];
-        for (var i = 0; i < n; i++) {
-          var f = i / n + A.t * ring[4] * ring[2], q = along(tr, ring[2] > 0 ? f : -f);
-          // слот вспыхивает, когда в него влили новую грань
-          var hit = A.slots && A.slots[ring[3] + i] || 0;
-          g.globalAlpha = 0.95; g.fillStyle = hit > 0 ? '#FFFFFF' : ring[3];
-          g.save(); g.translate(q[0], q[1]); g.rotate(q[2] + (ring[2] < 0 ? Math.PI : 0)); tri(size * (1 + hit * 0.8), 0, null); g.restore();
-        }
+      var base = Math.max(3, A.R * 0.04);
+      (A.sw || []).forEach(function (m) {
+        var q = whirl(m.f, m.s), t = m.s / S0;
+        // хвост по ходу вращения
+        var pv = whirl(m.f - 0.012 / (m.s + 0.2), m.s + 0.004);
+        g.globalAlpha = 0.28 * Math.min(1, t * 3); g.strokeStyle = m.c; g.lineWidth = Math.max(1, base * 0.35 * (0.4 + t));
+        g.beginPath(); g.moveTo(pv[0], pv[1]); g.lineTo(q[0], q[1]); g.stroke();
+        g.globalAlpha = Math.min(1, t * 4); g.fillStyle = m.c;
+        g.save(); g.translate(q[0], q[1]); g.rotate(q[2] - 0.35); g.scale(1.35, 0.8);
+        tri(base * m.r * (0.35 + 0.75 * t), 0, m.p); g.restore();
       });
-      g.globalAlpha = 1;
-      // грани, которые только что втянуло: летят внутрь, выравниваются и вливаются в дорожку
+      // втянутые грани долетают до края водоворота своим цветом и уходят в него
       A.ins = (A.ins || []).filter(function (m) {
-        m.k += (A.dt || 0) / 0.55;
-        if (m.k >= 1) {
-          var key = (m.ring ? GOLD : '#5B8DFF') + m.slot; A.slots = A.slots || {}; A.slots[key] = 1; return false;
-        }
-        var ring = m.ring ? [0.38, 11, -1, 0.09] : [0.7, 22, 1, 0.06];
-        var f = m.slot / ring[1] + A.t * ring[3] * ring[2], q = along(track(ring[0]), ring[2] > 0 ? f : -f);
-        var e = m.k * m.k * (3 - 2 * m.k), x = m.x + (q[0] - m.x) * e, y = m.y + (q[1] - m.y) * e;
+        m.k += (A.dt || 0) / 0.45;
+        if (m.k >= 1) { if ((A.sw || []).length < (A.mobile ? 170 : 330)) swirlAdd(m.f, S0, m.c, 1.3); return false; }
+        var q = whirl(m.f, S0), e = m.k * m.k * (3 - 2 * m.k), x = m.x + (q[0] - m.x) * e, y = m.y + (q[1] - m.y) * e;
         g.globalAlpha = 1; g.fillStyle = m.c;
-        g.save(); g.translate(x, y); g.rotate(m.a + (q[2] - m.a) * e); tri(m.r + (size - m.r) * e, 0, e < 1 ? m.p : null); g.restore();
+        g.save(); g.translate(x, y); g.rotate(m.a + (q[2] - m.a) * e); tri(m.r + (base * 1.3 - m.r) * e, 0, m.p); g.restore();
         return true;
       });
-      if (A.slots) for (var key in A.slots) { A.slots[key] -= (A.dt || 0) * 3; if (A.slots[key] <= 0) delete A.slots[key]; }
+      // сердцевина: маленький многоугольник, вспыхивает, когда знак глотает грани
+      var core = Math.min(1, 0.55 + A.glow * 0.06 + Math.sin(A.t * 3) * 0.08);
+      g.globalAlpha = core; g.fillStyle = GOLD; g.beginPath();
+      UT.pts.forEach(function (o, i) { var p = L(HC[0] + o[0] * 0.07, HC[1] + o[1] * 0.07); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); });
+      g.closePath(); g.fill();
+      g.globalAlpha = 1;
     };
     var drawMark = function () {
       // знак сжимается, когда глотает грани, и пружинит обратно
@@ -334,11 +356,12 @@
         if (b.y < A.top) b.y += (A.top - b.y) * Math.min(1, 8 * dt);
         b.a += b.va * dt * Math.max(0.1, 1 - (1 - Math.min(1, f[2] / A.R)));
         b.d = f[2];
-        if (f[2] < 3) { if ((A.ins || []).length < 24) { var ring = b.c === GOLD ? 1 : 0; (A.ins = A.ins || []).push({ x: b.x, y: b.y, c: b.c, r: b.r, a: b.a, p: b.p, k: 0, ring: ring, slot: Math.floor(Math.random() * (ring ? 11 : 22)) }); }
+        if (f[2] < 3) { if ((A.ins || []).length < 24) { (A.ins = A.ins || []).push({ x: b.x, y: b.y, c: b.c, r: b.r, a: b.a, p: b.p, k: 0, f: 1 - b.u * 0.3 }); }
           A.glow += 1; A.sq += 1; A.got = (A.got || 0) + 1; return false; }
         if (b.age > 40) { A.lost = (A.lost || 0) + 1; return false; }
         return true;
       });
+      swirlStep(dt);
       A.glow *= Math.pow(0.04, dt);
       A.sq *= Math.pow(0.002, dt);
     };
@@ -376,6 +399,8 @@
     if (/debug-hero/.test(location.search)) { window.__hero = A; A.field = field; }
     layout();
     for (var n = 0; n < (A.mobile ? 55 : 120); n++) spawn(true);
+    // водоворот сразу заполнен: грани на разной глубине
+    for (var n2 = 0; n2 < (A.mobile ? 140 : 280); n2++) { swirlSeed(); var w = A.sw[A.sw.length - 1]; w.s = rnd(0.05, S0); w.f += Math.random(); }
     window.addEventListener('resize', function () { layout(); if (reduce) draw(); });
     if (reduce) { draw(); }
     else {
