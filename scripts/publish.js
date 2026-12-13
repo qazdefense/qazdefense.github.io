@@ -16,7 +16,6 @@ const out = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: 'utf8'
 
 run(process.execPath, [path.join(root, 'src', 'build-static.js')]);
 
-const url = out('git', ['remote', 'get-url', remote], { cwd: root });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'qazdefense-pages-'));
 fs.cpSync(path.join(root, 'dist'), tmp, { recursive: true });
 
@@ -28,6 +27,8 @@ git(['config', 'user.name', name]);
 git(['config', 'user.email', email]);
 git(['add', '-A']);
 git(['commit', '-q', '-m', `Публикация сайта ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`]);
-git(['push', '-q', '--force', url, 'gh-pages']);
+// Отправка идет из папки сайта, а не из временной: там настроен вход под нужным аккаунтом GitHub.
+run('git', ['fetch', '-q', tmp, 'gh-pages'], { cwd: root });
+run('git', ['push', '-q', '--force', remote, 'FETCH_HEAD:refs/heads/gh-pages'], { cwd: root });
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`Опубликовано в ветку gh-pages (${remote}).`);
