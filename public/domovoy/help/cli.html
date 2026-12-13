@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q5">
-<link rel="stylesheet" href="../assets/help.css?v=mxlpy7l1">
+<link rel="stylesheet" href="../assets/help.css?v=mxlqr3kp">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -55,19 +55,19 @@
 <article class="hart">
 
 <p>Задания расписания и действия с базой можно запускать из командной строки и из других программ: планировщика Windows, скриптов, системы мониторинга. Запускает их служба программы «Домовой», командная строка только передает просьбу.</p>
-<h3>Включить</h3>
+<h2>Включить</h2>
 <p>Настройки, раздел «Общие», группа «Командная строка»: задайте «Ключ доступа». Придумайте длинный ключ и храните его как пароль. Пока ключ пустой, командная строка выключена.</p>
-<h3>Команды</h3>
+<h2>Команды</h2>
 <table class="htbl"><thead><tr><th>Команда</th><th>Что делает</th></tr></thead><tbody>
-<tr><td>Domovoy.App.exe --job "Ночное обновление"</td><td>Запускает задание расписания по имени, как кнопка «Запустить сейчас».</td></tr>
-<tr><td>Domovoy.App.exe --base "Бухгалтерия" --action backup</td><td>Действие с одной базой: backup, update, release, repo, test, check, version, dumpdt или dumpcf. Вместо имени можно указать номер базы.</td></tr>
-<tr><td>--wait</td><td>Ждать, пока закончатся все базы. Код выхода 1, если есть ошибки.</td></tr>
-<tr><td>--key КЛЮЧ</td><td>Ключ доступа. Вместо него можно задать переменную окружения DOMOVOY_KEY.</td></tr>
-<tr><td>--port 8765</td><td>Порт службы, если он другой.</td></tr>
+<tr><td><code>Domovoy.App.exe --job "Ночное обновление"</code></td><td>Запускает задание расписания по имени, как кнопка «Запустить сейчас».</td></tr>
+<tr><td><code>Domovoy.App.exe --base "Бухгалтерия" --action backup</code></td><td>Действие с одной базой: backup, update, release, repo, test, check, version, dumpdt или dumpcf. Вместо имени можно указать номер базы.</td></tr>
+<tr><td><code>--wait</code></td><td>Ждать, пока закончатся все базы. Код выхода 1, если есть ошибки.</td></tr>
+<tr><td><code>--key КЛЮЧ</code></td><td>Ключ доступа. Вместо него можно задать переменную окружения DOMOVOY_KEY.</td></tr>
+<tr><td><code>--port 8765</code></td><td>Порт службы, если он другой.</td></tr>
 </tbody></table>
 <p>Коды выхода: 0 готово, 1 есть ошибки, 2 запрос не принят или служба не отвечает. Domovoy.App.exe лежит в папке программы, обычно C:\Program Files\Domovoy.</p>
-<h3>Из других программ</h3>
-<p>Те же действия доступны по адресам службы с заголовком X-Domovoy-Key: POST /api/ext/job с телом {"job": "имя"}, POST /api/ext/base с телом {"base": "имя", "action": "backup"}, GET /api/ext/runs/номер.</p>
+<h2>Из других программ</h2>
+<p>Те же действия доступны по адресам службы с заголовком X-Domovoy-Key: <code>POST /api/ext/job</code> с телом <code>{"job": "имя"}</code>, <code>POST /api/ext/base</code> с телом <code>{"base": "имя", "action": "backup"}</code>, <code>GET /api/ext/runs/номер</code>.</p>
 </article>
 <nav class="hpn" aria-label="Соседние статьи"><a class="pv" href="err-cloud.html"><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></g></svg></span><span class="ht"><small>Назад</small>Копия не ушла в облако</span></a><a class="nx" href="settings.html"><span class="ht"><small>Дальше</small>Настройки</span><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g></svg></span></a></nav>
 </div>
@@ -89,6 +89,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mxlpy7l1"></script>
+<script src="../assets/help.js?v=mxlqr3kp"></script>
 </body>
 </html>

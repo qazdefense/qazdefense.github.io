@@ -148,7 +148,7 @@ ${toc(a.id)}
 ${SEARCH}
 <div class="hp-prog" aria-hidden="true"><i></i></div>
 <article class="hart">
-${body(a)}
+${body(a).replace(/<(\/?)h3\b/g, '<$1h2')}
 </article>
 ${pn}
 </div>

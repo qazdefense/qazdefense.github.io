@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q5">
-<link rel="stylesheet" href="../assets/help.css?v=mxlpy7l1">
+<link rel="stylesheet" href="../assets/help.css?v=mxlqr3kp">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -55,7 +55,7 @@
 <article class="hart">
 
 <p>Серверную базу 1С быстрее копировать средствами самой СУБД, чем выгрузкой .dt: на больших базах это минуты вместо часов, конфигуратор не нужен. Так программа «Домовой» делает копию перед обновлением, по команде «Сделать копию сейчас» и по расписанию.</p>
-<h3>Что настроить</h3>
+<h2>Что настроить</h2>
 <ol>
 <li>Настройки, раздел «Архивация», группа «Способ копирования»: «Серверная база», вариант «Средствами СУБД».</li>
 <li>Ниже включите, какие СУБД у вас есть: «Есть базы на MS SQL Server» и «Есть базы на PostgreSQL». Поля каждой видны, только пока она включена. Если СУБД выключена, копии ее баз делаются выгрузкой .dt.</li>
@@ -64,16 +64,16 @@
 <li>Где база в СУБД, программа «Домовой» узнает у сервера 1С при первом запуске. В свойствах базы, группа «Архивация», это видно и можно поправить. Кнопка «Узнать у сервера 1С» заполняет поля сразу.</li>
 <li>Если у отдельной базы другой вход, задайте его в ее свойствах. Подписи там следуют выбранной СУБД: «Пользователь SQL Server» или «Пользователь PostgreSQL».</li>
 </ol>
-<h3>Где лежат копии</h3>
+<h2>Где лежат копии</h2>
 <table class="htbl"><thead><tr><th>СУБД</th><th>Копия</th></tr></thead><tbody>
 <tr><td>MS SQL</td><td>Файл .bak пишет сам SQL Server на своем диске: в папку копий SQL Server или в «Папку копий на сервере MS SQL» из настроек. Как в плане обслуживания SQL, у каждой базы там своя папка с ее именем в СУБД: например, R:\BACKUP SQL\DAILY\bk_aaq. Имя файла: имя базы, дата и время. Копия делается с отметкой COPY_ONLY, поэтому обычные копии и копии журналов, настроенные у вас, не нарушаются. Если SQL Server на этом компьютере, старые копии удаляются по сроку хранения.</td></tr>
 <tr><td>PostgreSQL</td><td>Файл .backup (pg_dump, сжатый формат) в папке копий базы, рядом с остальными копиями. Нужен pg_dump.exe: он есть в установке PostgreSQL, программа «Домовой» находит его сама.</td></tr>
 </tbody></table>
-<h3>Если обновление не удалось</h3>
+<h2>Если обновление не удалось</h2>
 <p>Программа «Домовой» завершает оставшиеся сеансы, возвращает базу из копии средствами СУБД и проверяет, что в нее можно войти. В отчете это шаг «Откат из резервной копии» со временем и версией базы после возврата.</p>
-<h3>Когда делается .dt</h3>
+<h2>Когда делается .dt</h2>
 <p>Если вход в СУБД не задан, не подошел, база не на MS SQL или PostgreSQL или копия СУБД не получилась, программа «Домовой» делает выгрузку .dt, а причину пишет в шаге «Резервная копия». Всегда делать .dt можно выбрать в настройках или в свойствах базы.</p>
-<h3>Права в СУБД</h3>
+<h2>Права в СУБД</h2>
 <ul>
 <li>MS SQL: роль sysadmin или владелец базы. Служба программы «Домовой» работает от учетной записи «Система»; если входить ею, у этой записи в SQL Server должны быть такие права.</li>
 <li>PostgreSQL: владелец базы или суперпользователь.</li>
@@ -99,6 +99,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mxlpy7l1"></script>
+<script src="../assets/help.js?v=mxlqr3kp"></script>
 </body>
 </html>

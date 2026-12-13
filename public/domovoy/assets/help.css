@@ -49,9 +49,9 @@
 /* Текст статьи: те же элементы, что в справке программы */
 .hart { font-size: 17px; line-height: 1.65; }
 .hart > :first-child { margin-top: 0; }
-.hart > p, .hart > ul, .hart > ol:not(.hlegend), .hart > h3, .hart > .hcall, .hart > .herr { max-width: 70ch; }
+.hart > p, .hart > ul, .hart > ol:not(.hlegend), .hart > h2, .hart > .hcall, .hart > .herr { max-width: 70ch; }
 .hart p { margin: 0 0 14px; }
-.hart h3 { font-size: 21px; line-height: 1.3; margin: 36px 0 12px; text-wrap: balance; }
+.hart h2 { font-size: 21px; line-height: 1.3; margin: 36px 0 12px; text-wrap: balance; }
 .hart a { color: var(--h-acc); text-underline-offset: 3px; }
 .hart b { font-weight: 600; }
 .hart ul { padding-left: 22px; margin: 0 0 16px; display: grid; gap: 6px; }
@@ -197,9 +197,9 @@
 @media (prefers-reduced-motion: reduce) { .harr, .hp-start a { transition: none; } .hpn a:hover .harr, .hp-start a:hover { transform: none; } }
 
 /* Номер раздела статьи совпадает с номером на общем снимке; крупный снимок одного блока */
-.hart h3 { display: flex; align-items: center; gap: 12px; padding-top: 28px; border-top: 1px solid var(--line); margin-top: 40px; }
-.hart > h3:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
-.hart h3 .hno { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--h-acc); color: var(--h-acc-ink); font: 700 15px/1 var(--font); }
+.hart h2 { display: flex; align-items: center; gap: 12px; padding-top: 28px; border-top: 1px solid var(--line); margin-top: 40px; }
+.hart > h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.hart h2 .hno { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--h-acc); color: var(--h-acc-ink); font: 700 15px/1 var(--font); }
 .hart figure.hcrop { margin: 16px 0 20px; }
 .hcrop .hshot { box-shadow: 0 1px 0 var(--line), 0 16px 36px -24px rgba(15, 25, 45, .45); }
 .htbl td:first-child { white-space: normal; min-width: 150px; }
@@ -224,3 +224,9 @@
 .hp-part.cur .hp-ico { background: var(--h-acc); color: var(--h-acc-ink); }
 .hp-part.cur ul { border-left-color: color-mix(in srgb, var(--h-acc) 45%, var(--line)); }
 @media (max-width: 900px) { .hp-toc details > .hp-part + .hp-part { margin-top: 12px; } }
+
+/* Команды и адреса в тексте: моноширинно, перенос только между частями команды */
+.hart code { font-family: "Cascadia Mono", Consolas, monospace; font-size: .88em; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--fg) 8%, transparent); white-space: nowrap; }
+.hart .htbl code { white-space: normal; font-weight: 400; }
+.hart code.cmd { display: block; width: fit-content; max-width: 100%; box-sizing: border-box; margin-top: 8px; padding: 10px 14px; border-radius: 10px; white-space: normal; }
+.hart code.cmd span { white-space: nowrap; }

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q5">
-<link rel="stylesheet" href="../assets/help.css?v=mxlpy7l1">
+<link rel="stylesheet" href="../assets/help.css?v=mxlqr3kp">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -54,29 +54,29 @@
 <div class="hp-prog" aria-hidden="true"><i></i></div>
 <article class="hart">
 
-<h3>Автоматически при ошибке обновления</h3>
+<h2>Автоматически при ошибке обновления</h2>
 <p>Если в настройках (раздел «Архивация», группа «Восстановление») включено «Восстанавливать базу из копии при ошибке обновления», база возвращается из копии, сделанной перед обновлением. В отчете это видно отдельным шагом.</p>
 <p>Копию MS SQL или PostgreSQL программа «Домовой» перед восстановлением проверяет целиком: если копия битая или недописанная, база остается как есть, а в шаге написано, что копия не годится. Восстановление PostgreSQL идет одной транзакцией, и при ошибке база тоже не меняется. Если сервер PostgreSQL не вмещает такую транзакцию (параметр max_locks_per_transaction, у базы 1С десятки тысяч таблиц), восстановление идет по частям, и это видно в ходе шага.</p>
-<h3>Вручную: копия MS SQL (.bak)</h3>
+<h2>Вручную: копия MS SQL (.bak)</h2>
 <ol>
 <li>Заблокируйте вход в базу и завершите сеансы (окно «Пользователи и сеансы» в меню базы).</li>
 <li>В SQL Server Management Studio: база → «Задачи» → «Восстановить» → «База данных», выберите файл .bak, на странице «Параметры» отметьте «Перезаписать существующую базу данных».</li>
 </ol>
-<h3>Вручную: копия PostgreSQL (.backup)</h3>
+<h2>Вручную: копия PostgreSQL (.backup)</h2>
 <ol>
-<li>Если копия лежит частями (файл.backup.001, .002 …), склейте их: copy /b файл.backup.001+файл.backup.002 файл.backup</li>
-<li>Проверьте копию: pg_restore -f NUL файл.backup. Если есть ошибка, из этой копии не восстанавливайте.</li>
+<li>Если копия лежит частями (файл.backup.001, .002 …), склейте их: <code class="cmd"><span>copy</span> <span>/b</span> <span>файл.backup.001+файл.backup.002</span> <span>файл.backup</span></code></li>
+<li>Проверьте копию: <code>pg_restore -f NUL файл.backup</code>. Если есть ошибка, из этой копии не восстанавливайте.</li>
 <li>Заблокируйте вход в базу и завершите сеансы.</li>
-<li>Выполните: pg_restore --clean --if-exists --single-transaction -h сервер -U postgres -d имя_базы файл.backup</li>
-<li>Если появилась ошибка про max_locks_per_transaction, база не изменилась. Повторите ту же команду без --single-transaction.</li>
+<li>Выполните: <code class="cmd"><span>pg_restore</span> <span>--clean</span> <span>--if-exists</span> <span>--single-transaction</span> <span>-h</span> <span>сервер</span> <span>-U</span> <span>postgres</span> <span>-d</span> <span>имя_базы</span> <span>файл.backup</span></code></li>
+<li>Если появилась ошибка про max_locks_per_transaction, база не изменилась. Повторите ту же команду без <code>--single-transaction</code>.</li>
 </ol>
-<h3>Вручную: копия .dt</h3>
+<h2>Вручную: копия .dt</h2>
 <ol>
 <li>Меню базы → «Опасные действия» → «Загрузить из файла .cf или .dt…».</li>
 <li>Выберите файл .dt из папки копий базы.</li>
 <li>Подтвердите загрузку. Текущие данные базы будут заменены данными из файла.</li>
 </ol>
-<h3>Вручную: копия .zip файловой базы</h3>
+<h2>Вручную: копия .zip файловой базы</h2>
 <ol>
 <li>Убедитесь, что с базой никто не работает, и закройте конфигуратор.</li>
 <li>Переименуйте текущий файл 1Cv8.1CD в каталоге базы, например в 1Cv8.1CD.old.</li>
@@ -105,6 +105,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mxlpy7l1"></script>
+<script src="../assets/help.js?v=mxlqr3kp"></script>
 </body>
 </html>
