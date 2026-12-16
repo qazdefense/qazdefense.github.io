@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q5">
-<link rel="stylesheet" href="../assets/help.css?v=mxm3lgxb">
+<link rel="stylesheet" href="../assets/help.css?v=mxqd533t">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -78,6 +78,21 @@
 <li>MS SQL: роль sysadmin или владелец базы. Служба программы «Домовой» работает от учетной записи «Система»; если входить ею, у этой записи в SQL Server должны быть такие права.</li>
 <li>PostgreSQL: владелец базы или суперпользователь.</li>
 </ul>
+<h2>Если копии уже делает сам SQL Server</h2>
+<p>Ночные копии плана обслуживания SQL Server или своего задания программа «Домовой» может не делать заново, а только следить за ними. Тогда предупреждения «нет резервной копии за 7 дней» по этой базе не будет, пока копии SQL свежие.</p>
+<ol>
+<li>Узнайте папку копий. В SQL Server Management Studio выполните запрос, путь к файлу будет в колонке <code>physical_device_name</code>:
+<pre class="cmd">SELECT TOP 20 bs.database_name, bmf.physical_device_name, bs.backup_finish_date
+FROM msdb.dbo.backupset bs
+JOIN msdb.dbo.backupmediafamily bmf ON bs.media_set_id = bmf.media_set_id
+WHERE bs.type = 'D'
+ORDER BY bs.backup_finish_date DESC;</pre></li>
+<li>Если программа «Домовой» стоит не на сервере SQL, откройте эту папку в сеть на чтение для учетной записи компьютера с программой «Домовой»: <code>ДОМЕН\ИМЯКОМПЬЮТЕРА$</code>. Служба работает от учетной записи «Система» и ходит в сеть под учетной записью компьютера.</li>
+<li>Свойства базы, группа «Архивация», «Папка копий MS SQL или PostgreSQL»: укажите папку базы, например <code>R:\BACKUP SQL\DAILY\bk_aaq</code> или <code>\\sql01\backup\bk_aaq</code>. Вложенные папки тоже просматриваются.</li>
+<li>«Часть имени файла копии» нужна, только если в папке лежат копии нескольких баз: впишите имя базы, например <code>bk_aaq_</code>.</li>
+</ol>
+<p>Копии журнала <code>.trn</code> в той же папке не мешают: программа «Домовой» смотрит только полные копии (<code>.bak</code>, <code>.backup</code>, архивы). Она проверяет, что последняя копия не старше суток, что есть копия за последний месяц и что последняя копия не стала резко меньше предыдущей. Если что-то не так, на главной и в утренней сводке появится строка «копия СУБД» с причиной.</p>
+<p class="hcall tip">Копия перед обновлением делается все равно: она нужна для отката, если обновление не удастся. Ваши ночные копии она не нарушает, потому что делается с отметкой COPY_ONLY.</p>
 </article>
 <nav class="hpn" aria-label="Соседние статьи"><a class="pv" href="backup.html"><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></g></svg></span><span class="ht"><small>Назад</small>Резервные копии</span></a><a class="nx" href="restore.html"><span class="ht"><small>Дальше</small>Восстановление из копии</span><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g></svg></span></a></nav>
 </div>
@@ -99,6 +114,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mxm3lgxb"></script>
+<script src="../assets/help.js?v=mxqd533t"></script>
 </body>
 </html>

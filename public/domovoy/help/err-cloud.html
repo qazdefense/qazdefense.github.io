@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q5">
-<link rel="stylesheet" href="../assets/help.css?v=mxm3lgxb">
+<link rel="stylesheet" href="../assets/help.css?v=mxqd533t">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -62,6 +62,24 @@
 <li>Если проверка не прошла, нажмите «Подключить облако» и войдите заново.</li>
 <li>Откройте «Отчеты» → «Облако»: у неотправленной копии указана причина, ее можно отправить повторно.</li>
 </ol>
+<h2>Не проходит вход в облако</h2>
+<table class="htbl"><thead><tr><th>Что видно</th><th>Что сделать</th></tr></thead><tbody>
+<tr><td>«порт 53682 на этом компьютере занят программой …»</td><td>Через этот порт облако возвращает ответ после входа. Закройте названную программу на время подключения (часто это Radmin VPN) и нажмите «Войти в облако» снова. После подключения программу можно включить: порт нужен только во время входа.</td></tr>
+<tr><td>Google пишет «Ошибка 403: rate_limit_exceeded» или «достигнута максимальная частота запросов на вход»</td><td>Это лимит общего ключа rclone: им входят все пользователи rclone в мире. Подключите Google Drive со своим ключом, как написано ниже.</td></tr>
+<tr><td>Вход не закончился за 10 минут</td><td>Мастер отменяет вход. Нажмите «Войти в облако» еще раз.</td></tr>
+</tbody></table>
+<h2>Google не пускает: свой ключ Google</h2>
+<p>Свой ключ делается один раз, примерно за 10 минут, бесплатно. Лимит входов у него свой, только для вас.</p>
+<ol>
+<li>Откройте <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a> под аккаунтом Google, на Диск которого пойдут копии, и создайте проект, например «Домовой».</li>
+<li>«API и сервисы» → «Библиотека»: найдите <b>Google Drive API</b> и нажмите «Включить».</li>
+<li>«Google Auth Platform» (экран согласия OAuth): тип «Внешний», название приложения и ваша почта.</li>
+<li>Там же, «Аудитория»: нажмите «Опубликовать приложение». Без этого Google отключает вход через 7 дней.</li>
+<li>«Клиенты» → «Создать клиента»: тип «Приложение для компьютера». Скопируйте <b>ID клиента</b> и <b>секрет клиента</b>.</li>
+<li>В программе «Домовой»: «Подключить облако» → Google Drive, вставьте ID клиента и секрет, нажмите «Войти в облако».</li>
+<li>Google предупредит, что приложение не проверено: это ваше собственное приложение. Нажмите «Дополнительно» → «Перейти на страницу» и разрешите доступ.</li>
+</ol>
+<p class="hcall tip">Ключ и секрет хранятся только в настройках rclone программы «Домовой» на этом компьютере и никуда не отправляются.</p>
 </article>
 <nav class="hpn" aria-label="Соседние статьи"><a class="pv" href="err-space.html"><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></g></svg></span><span class="ht"><small>Назад</small>Недостаточно места для резервной копии</span></a><a class="nx" href="cli.html"><span class="ht"><small>Дальше</small>Командная строка</span><span class="harr"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></g></svg></span></a></nav>
 </div>
@@ -83,6 +101,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mxm3lgxb"></script>
+<script src="../assets/help.js?v=mxqd533t"></script>
 </body>
 </html>
