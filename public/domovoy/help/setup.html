@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q5">
-<link rel="stylesheet" href="../assets/help.css?v=mxr41ji0">
+<link rel="stylesheet" href="../assets/help.css?v=mxr9bykd">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -71,7 +71,15 @@
 <ul>
 <li>Пользователь 1С с правами администратора, который заведен во всех базах.</li>
 <li>Если в какой-то базе пользователь другой, задайте его в свойствах этой базы.</li>
+<li>Заводите его из самой базы (Администрирование → Пользователи) в группе «Администраторы». Из конфигуратора дайте роль «Полные права».</li>
+<li>У этого пользователя выключите «Защиту от опасных действий», иначе запуск может остановиться на вопросе 1С.</li>
 <li>«Проверить» входит в выбранную базу и показывает результат.</li>
+</ul>
+<p>Для серверных баз там же группа «Кластер серверов 1С». Через службу RAS программа блокирует вход в базы, завершает сеансы и получает список баз.</p>
+<ul>
+<li>«Администратор кластера» и пароль нужны, только если в кластере заданы администраторы.</li>
+<li>«Адрес RAS» оставьте пустым, если RAS работает на том же компьютере, что сервер 1С, на порту 1545. Другой порт укажите числом, например 1645, а RAS на другом компьютере — именем, например ras01:1545.</li>
+<li>Если на сервере несколько кластеров, укажите порт кластера в строке сервера базы, например srv1c:1641. Без порта берется кластер на стандартном порту 1541.</li>
 </ul>
 
 <h2><span class="hno">2</span>Портал 1С:ИТС</h2>
@@ -138,6 +146,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mxr41ji0"></script>
+<script src="../assets/help.js?v=mxr9bykd"></script>
 </body>
 </html>
