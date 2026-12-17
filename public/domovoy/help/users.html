@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q5">
-<link rel="stylesheet" href="../assets/help.css?v=mxr25zf9">
+<link rel="stylesheet" href="../assets/help.css?v=mxr41ji0">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -63,6 +63,14 @@
 <tr><td>Без прав</td><td>Только просмотр.</td></tr>
 </tbody></table>
 <p class="hcall warn">Вход с других компьютеров сети всегда требует пароль.</p>
+<h2>Вход с других компьютеров</h2>
+<p>Доступ включается в настройках, раздел «Панель в браузере». С других компьютеров панель открывается только по https, например https://192.168.1.10:8765: пароль и вход не идут по сети открытым текстом. Адрес с http браузер сам переведет на https. Окно программы на компьютере со службой работает как раньше.</p>
+<p>Сертификат для https программа «Домовой» делает сама, поэтому при первом входе браузер предупредит, что подключение не защищено:</p>
+<ol>
+<li>Нажмите «Дополнительные», затем «Перейти на сайт».</li>
+<li>Чтобы убедиться, что это ваш сервер, сравните отпечаток сертификата в браузере (значок слева от адреса) с отпечатком в настройках, раздел «Панель в браузере».</li>
+</ol>
+<p class="hcall tip">Чтобы предупреждения не было, сделайте сертификат доверенным на компьютерах организации: файл скачивается в том же разделе настроек или по адресу https://сервер:порт/panel.cer, его добавляют групповой политикой в «Доверенные корневые центры сертификации». Открывайте панель по имени компьютера или адресу, которые есть в сертификате.</p>
 <h2>Неверный пароль</h2>
 <p>После 5 неверных паролей подряд вход для этого пользователя с этого компьютера закрывается на 15 минут, на окне входа видно, сколько ждать. С других компьютеров и для других пользователей вход открыт. Так пароль нельзя подобрать перебором.</p>
 <h2>Когда программа сама выходит</h2>
@@ -88,6 +96,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mxr25zf9"></script>
+<script src="../assets/help.js?v=mxr41ji0"></script>
 </body>
 </html>
