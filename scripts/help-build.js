@@ -61,7 +61,7 @@ function page({ file, title, desc, head, main }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=q6">
+<link rel="stylesheet" href="../assets/site.css?v=q7">
 <link rel="stylesheet" href="../assets/help.css?v=${VER}">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
