@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q7">
-<link rel="stylesheet" href="../assets/help.css?v=mxy8jnpc">
+<link rel="stylesheet" href="../assets/help.css?v=mxya4jgf">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -67,6 +67,9 @@
 <li>Ниже все базы: способ копии, когда была последняя копия и какие планы ее делают. Сначала базы без копий и со старыми копиями. «Архивировать» делает копию сразу.</li>
 </ul>
 <p>Если копии делает сама СУБД своими заданиями, модуль можно выключить: вкладка, планы и команда «Архивировать» пропадут. Копия перед обновлением останется, это шаг обновления, он включается в «Запуске» и в задании.</p>
+<h2>Папки и файлы вместе с базой</h2>
+<p>Кроме самой базы можно копировать нужные ей папки и файлы: внешние обработки и отчеты, «Документы», файлы обмена. Укажите их в свойствах базы, группа «Архивация», поле «Папки и файлы вместе с базой», по одному пути в строке («Обзор» добавляет папку). При каждой копии базы, ручной, перед обновлением или по расписанию, программа «Домовой» упаковывает их в отдельный архив в подпапке «Файлы» папки копий базы. Срок хранения, пароль архивов и отправка в облако те же, что у копий базы, в облаке архивы лежат в папке «Файлы» базы.</p>
+<p>Занятые другой программой файлы пропускаются, в отчете написано, сколько их. Если копия файлов не получилась совсем, шаг заканчивается предупреждением, а обновление базы все равно продолжается.</p>
 <h2>Хранение</h2>
 <p>Для каждой базы создается отдельная папка в каталоге резервных копий. Сколько копий хранить, задается в настройках, раздел «Архивация»: последние копии, а также недельные, месячные, квартальные и годовые. Лишние копии удаляются после создания новой. Для отдельной базы число последних копий можно задать в ее свойствах, группа «Архивация».</p>
 <figure class="hfig"><div class="hshot">
@@ -119,6 +122,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mxy8jnpc"></script>
+<script src="../assets/help.js?v=mxya4jgf"></script>
 </body>
 </html>
