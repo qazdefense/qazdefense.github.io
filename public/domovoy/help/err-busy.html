@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q7">
-<link rel="stylesheet" href="../assets/help.css?v=mxvunz1g">
+<link rel="stylesheet" href="../assets/help.css?v=mxy8jnpc">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -64,6 +64,8 @@
 <li>Для файловой базы проверьте, не открыт ли конфигуратор и не осталось ли зависших процессов 1cv8.exe на компьютерах пользователей.</li>
 <li>Запускайте обновление вне рабочего времени через расписание.</li>
 </ul>
+<h2>Спящие сеансы</h2>
+<p>Если клиент 1С закрылся без выхода (выключили компьютер, оборвалась сеть), сервер 1С держит его сеанс спящим до суток. В консоли кластера он виден, но монопольному доступу не мешает, поэтому программа «Домовой» его не ждет и не завершает. В отчете при этом написано «спящих сеансов N» с именами пользователей, чтобы было понятно, откуда они.</p>
 <h2>Предупреждение пользователей</h2>
 <p>Если «Пропускать базы с активными сеансами» выключено, в той же группе можно задать «Предупреждать пользователей, минут». Тогда в серверной базе, где работают люди, вход закрывается не сразу:</p>
 <ol>
@@ -93,6 +95,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=mxvunz1g"></script>
+<script src="../assets/help.js?v=mxy8jnpc"></script>
 </body>
 </html>
