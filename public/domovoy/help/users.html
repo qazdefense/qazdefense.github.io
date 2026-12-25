@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Пользователи и права: справка программы «Домовой»</title>
-<meta name="description" content="Пока в программе один администратор без пароля, вход не запрашивается.">
+<meta name="description" content="Пока в программе один администратор без пароля, вход не запрашивается, но только у администраторов Windows на этом компьютере.">
 <meta name="theme-color" content="#1F5FD1">
 <link rel="icon" href="../assets/mark.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=q7">
-<link rel="stylesheet" href="../assets/help.css?v=my28xp1p">
+<link rel="stylesheet" href="../assets/help.css?v=my2kuc3o">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="help-page">
@@ -54,7 +54,9 @@
 <div class="hp-prog" aria-hidden="true"><i></i></div>
 <article class="hart">
 
-<p>Пока в программе один администратор без пароля, вход не запрашивается. Чтобы с программой «Домовой» работали несколько человек, заведите пользователей в настройках, раздел «Пользователи».</p>
+<p>Пока в программе один администратор без пароля, вход не запрашивается, но только у администраторов Windows на этом компьютере. Обычный пользователь Windows, например пользователь 1С, вошедший на сервер по удаленному рабочему столу, без пароля не войдет: программа «Домовой» работает от имени системы, и ее права ему давать нельзя. На сервере, куда заходят другие люди, задайте администратору пароль.</p>
+<p>Панель на этом компьютере открывается только по адресу localhost (или 127.0.0.1), а изменения принимает только со своих страниц. Так сторонний сайт, открытый в браузере на сервере, не может управлять программой.</p>
+<p>Чтобы с программой «Домовой» работали несколько человек, заведите пользователей в настройках, раздел «Пользователи».</p>
 <h2>Права</h2>
 <table class="htbl"><thead><tr><th>Право</th><th>Что разрешает</th></tr></thead><tbody>
 <tr><td>Администратор</td><td>Все: настройки, базы, хранилища, пароли, пользователи.</td></tr>
@@ -96,6 +98,6 @@
 <div class="hp-zoom" id="zoom" hidden><button type="button" class="hp-zoom-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button><div class="hp-zoom-box"></div></div>
 <button type="button" class="to-top" id="toTop" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="../assets/deck.js?v=2"></script>
-<script src="../assets/help.js?v=my28xp1p"></script>
+<script src="../assets/help.js?v=my2kuc3o"></script>
 </body>
 </html>
